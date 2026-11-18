@@ -30,13 +30,13 @@ def get_deep_learning_model():
 st.markdown("""
 <style>
     .main-header {
-        font-size: 2.2rem;
+        font-size: 2.1rem;
         font-weight: 700;
         color: #1E293B;
         margin-bottom: 0.2rem;
     }
     .sub-header {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         color: #475569;
         margin-bottom: 1.5rem;
     }
@@ -65,6 +65,209 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
+# Multilingual Dictionary (English, Kannada, Hindi)
+I18N = {
+    "English": {
+        "lang_code": "en",
+        "title": "🐄 Automatic Detection of Lumpy Skin Disease (LSD)",
+        "subtitle": "Deep Learning Transfer Learning Benchmarks, Clinical Visual Analysis, and Diagnostic Assistant",
+        "tab_demo": "🔬 Interactive Diagnosis",
+        "tab_chat": "💬 Text Assistant (Q&A)",
+        "tab_benchmarks": "📊 Model Benchmarks & Comparison",
+        "tab_papers": "📚 Research Papers & Clinical Context",
+        "sidebar_title": "LSD Detector AI",
+        "sidebar_desc": "Automatic detection and classification of **Lumpy Skin Disease (LSD)** in cattle using deep learning CNN architectures.",
+        "select_arch": "Select Model Architecture:",
+        "bench_acc": "Benchmark Test Accuracy:",
+        "bench_loss": "Test Loss:",
+        "complexity": "Complexity:",
+        "notebook": "Notebook:",
+        "image_classification": "Image Classification & Lesion Analysis",
+        "image_classification_desc": "Test the deep learning detector on cattle skin images. Upload your own photo or choose from sample cases below.",
+        "choose_source": "Choose Image Source:",
+        "source_ref": "Use Clinical Reference Sample",
+        "source_upload": "Upload Custom Image",
+        "select_sample": "Select Test Sample:",
+        "sample_1": "Sample 1: Confirmed Lumpy Skin Disease (Infected Cattle)",
+        "sample_2": "Sample 2: Normal / Healthy Cattle Skin Control",
+        "upload_label": "Upload Cow Skin Image (JPG/PNG)",
+        "target_image": "Target Image Under Test",
+        "diag_eval": "Diagnostic Evaluation",
+        "please_select": "👈 Please select or upload an image to view diagnostic results.",
+        "running_inf": "Running Deep Learning inference...",
+        "lsd_detected": "⚠️ LUMPY SKIN DISEASE (LSD) DETECTED",
+        "normal_detected": "✅ NORMAL / HEALTHY CATTLE SKIN",
+        "pred_lsd": "Prediction: Positive for Lumpy Skin Disease",
+        "pred_normal": "Prediction: Normal / Healthy Skin",
+        "conf_label": "Estimated Diagnostic Confidence:",
+        "eval_with": "Evaluated using MobileNetV2 architecture (Research Benchmark Acc: 94.16%)",
+        "prob_dist": "Probability Distribution",
+        "prob_lsd": "Lumpy Skin Disease",
+        "prob_normal": "Normal Skin",
+        "vet_protocol": "🩺 Recommended Veterinary Protocol",
+        "lsd_steps_title": "🚨 Immediate Clinical Action Plan for Infected Cattle:",
+        "lsd_step_1": "1. **Immediate Quarantine:** Isolate the infected animal immediately to prevent herd transmission.",
+        "lsd_step_2": "2. **Vector Control:** Apply insecticides and fly traps (LSD spreads via biting flies, ticks, and mosquitoes).",
+        "lsd_step_3": "3. **Supportive Care:** Provide anti-inflammatory agents (NSAIDs) for fever and antibiotics for secondary bacterial infections.",
+        "lsd_step_4": "4. **Veterinary Notification:** Report suspected cases to local veterinary and agricultural authorities.",
+        "normal_steps_title": "✅ Maintenance & Prevention Guidelines:",
+        "normal_step_1": "1. **Daily Inspection:** Inspect cattle daily for skin nodules, fever, or swelling.",
+        "normal_step_2": "2. **Vaccination:** Ensure scheduled annual homologous Neethling strain vaccination.",
+        "normal_step_3": "3. **Sanitation:** Maintain clean barn environments and proper drainage to minimize insect breeding.",
+        "chat_header": "💬 AI Veterinary & Research Assistant",
+        "chat_desc": "Ask any questions about Lumpy Skin Disease, symptoms, differential diagnosis, veterinary care, or deep learning models.",
+        "chat_welcome": "👋 Hello! I am your AI assistant for Lumpy Skin Disease (LSD). Ask me anything in English, Kannada (ಕನ್ನಡ), or Hindi (हिन्दी)!",
+        "chat_input": "Type your question here (e.g., 'What are the symptoms?', 'How does it spread?')...",
+        "quick_topics": "Quick Topics:",
+        "btn_symp": "🌡️ Symptoms",
+        "btn_trans": "🦟 Transmission",
+        "btn_treat": "💊 Treatment & Care",
+        "btn_models": "🤖 AI Models",
+        "session_label": "👤 Authenticated Session",
+        "switch_account": "🔒 Auth Portal / Sign In (Port 5173)"
+    },
+    "ಕನ್ನಡ (Kannada)": {
+        "lang_code": "kn",
+        "title": "🐄 ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಸ್ವಯಂಚಾಲಿತ ಪತ್ತೆ",
+        "subtitle": "ಡೀಪ್ ಲರ್ನಿಂಗ್ ವರ್ಗಾವಣೆ ಕಲಿಕೆ, ಕ್ಲಿನಿಕಲ್ ದೃಶ್ಯ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪಶುವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಸಹಾಯಕ",
+        "tab_demo": "🔬 ಸಂವಾದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ",
+        "tab_chat": "💬 ಪಠ್ಯ ಸಹಾಯಕ (ಪ್ರಶ್ನೋತ್ತರ)",
+        "tab_benchmarks": "📊 ಮಾದರಿ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳು ಮತ್ತು ಹೋಲಿಕೆ",
+        "tab_papers": "📚 ಸಂಶೋಧನಾ ಪ್ರಬಂಧಗಳು ಮತ್ತು ಕ್ಲಿನಿಕಲ್ ಮಾಹಿತಿ",
+        "sidebar_title": "LSD ಡಿಟೆಕ್ಟರ್ AI",
+        "sidebar_desc": "ಡೀಪ್ ಲರ್ನಿಂಗ್ CNN ಆರ್ಕಿಟೆಕ್ಚರ್‌ಗಳನ್ನು ಬಳಸಿಕೊಂಡು ಜಾನುವಾರುಗಳಲ್ಲಿ **ಚರ್ಮ ಗಂಟು ರೋಗ (LSD)** ಸ್ವಯಂಚಾಲಿತ ಪತ್ತೆ ಮತ್ತು ವರ್ಗೀಕರಣ.",
+        "select_arch": "ಮಾದರಿ ಆರ್ಕಿಟೆಕ್ಚರ್ ಆಯ್ಕೆಮಾಡಿ:",
+        "bench_acc": "ಬೆಂಚ್‌ಮಾರ್ಕ್ ಪರೀಕ್ಷಾ ನಿಖರತೆ:",
+        "bench_loss": "ಪರೀಕ್ಷಾ ನಷ್ಟ (Loss):",
+        "complexity": "ಸಂಕೀರ್ಣತೆ:",
+        "notebook": "ನೋಟ್‌ಬುಕ್:",
+        "image_classification": "ಚಿತ್ರ ವರ್ಗೀಕರಣ ಮತ್ತು ಗಾಯಗಳ ವಿಶ್ಲೇಷಣೆ",
+        "image_classification_desc": "ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರಗಳ ಮೇಲೆ ಡೀಪ್ ಲರ್ನಿಂಗ್ ಪತ್ತೆಕಾರಕವನ್ನು ಪರೀಕ್ಷಿಸಿ. ನಿಮ್ಮ ಸ್ವಂತ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಕೆಳಗಿನ ಮಾದರಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+        "choose_source": "ಚಿತ್ರದ ಮೂಲವನ್ನು ಆರಿಸಿ:",
+        "source_ref": "ಕ್ಲಿನಿಕಲ್ ಉಲ್ಲೇಖ ಮಾದರಿ ಬಳಸಿ",
+        "source_upload": "ಕಸ್ಟಮ್ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+        "select_sample": "ಪರೀಕ್ಷಾ ಮಾದರಿಯನ್ನು ಆರಿಸಿ:",
+        "sample_1": "ಮಾದರಿ 1: ದೃಢಪಡಿಸಿದ ಚರ್ಮ ಗಂಟು ರೋಗ (ಸೋಂಕಿತ ಹಸು)",
+        "sample_2": "ಮಾದರಿ 2: ಸಾಮಾನ್ಯ / ಆರೋಗ್ಯಕರ ಹಸುವಿನ ಚರ್ಮ ನಿಯಂತ್ರಣ",
+        "upload_label": "ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (JPG/PNG)",
+        "target_image": "ಪರೀಕ್ಷೆಯಲ್ಲಿರುವ ಹಸುವಿನ ಚಿತ್ರ",
+        "diag_eval": "ರೋಗನಿರ್ಣಯದ ಮೌಲ್ಯಮಾಪನ",
+        "please_select": "👈 ರೋಗನಿರ್ಣಯದ ಫಲಿತಾಂಶವನ್ನು ನೋಡಲು ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "running_inf": "ಡೀಪ್ ಲರ್ನಿಂಗ್ ವಿಶ್ಲೇಷಣೆ ಚಾಲನೆಯಲ್ಲಿದೆ...",
+        "lsd_detected": "⚠️ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆಯಾಗಿದೆ",
+        "normal_detected": "✅ ಸಾಮಾನ್ಯ / ಆರೋಗ್ಯಕರ ಹಸುವಿನ ಚರ್ಮ",
+        "pred_lsd": "ಮುನ್ಸೂಚನೆ: ಚರ್ಮ ಗಂಟು ರೋಗಕ್ಕೆ ಧನಾತ್ಮಕ (ಪಾಸಿಟಿವ್)",
+        "pred_normal": "ಮುನ್ಸೂಚನೆ: ಸಾಮಾನ್ಯ / ಆರೋಗ್ಯಕರ ಚರ್ಮ (ನೆಗೆಟಿವ್)",
+        "conf_label": "ಅಂದಾಜು ರೋಗನಿರ್ಣಯದ ವಿಶ್ವಾಸಾರ್ಹತೆ:",
+        "eval_with": "MobileNetV2 ಡೀಪ್ ಲರ್ನಿಂಗ್ ನೆಟ್‌ವರ್ಕ್ ಬಳಸಿ ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗಿದೆ (ನಿಖರತೆ: 94.16%)",
+        "prob_dist": "ಸಂಭಾವ್ಯತೆಯ ವಿತರಣೆ",
+        "prob_lsd": "ಚರ್ಮ ಗಂಟು ರೋಗ (LSD)",
+        "prob_normal": "ಸಾಮಾನ್ಯ ಚರ್ಮ",
+        "vet_protocol": "🩺 ಶಿಫಾರಸು ಮಾಡಲಾದ ಪಶುವೈದ್ಯಕೀಯ ಮಾರ್ಗಸೂಚಿಗಳು",
+        "lsd_steps_title": "🚨 ಸೋಂಕಿತ ಹಸುವಿಗಾಗಿ ತುರ್ತು ಕ್ರಮಗಳು:",
+        "lsd_step_1": "1. **ತಕ್ಷಣದ ಪ್ರತ್ಯೇಕೀಕರಣ (ಐಸೊಲೇಶನ್):** ರೋಗ ಹರಡುವುದನ್ನು ತಡೆಯಲು ಸೋಂಕಿತ ಹಸುವನ್ನು ತಕ್ಷಣವೇ ಪ್ರತ್ಯೇಕ ಶೆಡ್‌ಗೆ ಸ್ಥಳಾಂತರಿಸಿ.",
+        "lsd_step_2": "2. **ಕೀಟ ಮತ್ತು ಸೊಳ್ಳೆ ನಿಯಂತ್ರಣ:** ನೊಣ, ಸೊಳ್ಳೆ ಮತ್ತು ಉಣ್ಣೆಗಳನ್ನು ನಿಯಂತ್ರಿಸಲು ಕ್ರಿಮಿನಾಶಕ ಅಥವಾ ಬೇವಿನ ಎಣ್ಣೆ ಸಿಂಪಡಿಸಿ.",
+        "lsd_step_3": "3. **ಪೋಷಕ ಚಿಕಿತ್ಸೆ:** ಅಧಿಕ ಜ್ವರಕ್ಕೆ ಜ್ವರನಿವಾರಕಗಳು (NSAIDs) ಮತ್ತು ಗಾಯದ ಸೋಂಕಿಗೆ ಆಂಟಿಬಯೋಟಿಕ್ ನೀಡಿ.",
+        "lsd_step_4": "4. **ಪಶುವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ:** ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗೆ ವರದಿ ಮಾಡಿ ಮತ್ತು ಉಳಿದ ಹಸುಗಳನ್ನು ನಿತ್ಯವೂ ಪರೀಕ್ಷಿಸಿ.",
+        "normal_steps_title": "✅ ಮಂದೆಯ ಆರೋಗ್ಯ ಮತ್ತು ತಡೆಗಟ್ಟುವ ಕ್ರಮಗಳು:",
+        "normal_step_1": "1. **ದೈನಂದಿನ ತಪಾಸಣೆ:** ಹಸುವಿನ ಮುಖ, ಕುತ್ತಿಗೆ ಮತ್ತು ಕೆಚ್ಚಲಿನಲ್ಲಿ ಗಂಟುಗಳಿವೆಯೇ ಎಂದು ಪ್ರತಿದಿನ ಗಮನಿಸಿ.",
+        "normal_step_2": "2. **ಲಸಿಕೆ:** ವರ್ಷಕ್ಕೊಮ್ಮೆ ಹೋಮೋಲೋಗಸ್ ಗೋಟ್‌ಪಾಕ್ಸ್ ಅಥವಾ ನೀತ್ಲಿಂಗ್ ಲಸಿಕೆ ಹಾಕಿಸಿ.",
+        "normal_step_3": "3. **ಸ್ವಚ್ಛತೆ:** ಕೊಟ್ಟಿಗೆಯನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
+        "chat_header": "💬 AI ಪಶುವೈದ್ಯಕೀಯ ಸಹಾಯಕ (ಕನ್ನಡ)",
+        "chat_desc": "ಚರ್ಮ ಗಂಟು ರೋಗ, ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಡೀಪ್ ಲರ್ನಿಂಗ್ ಮಾದರಿಗಳ ಬಗ್ಗೆ ಕನ್ನಡದಲ್ಲಿ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ.",
+        "chat_welcome": "👋 ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) AI ಸಹಾಯಕ. ನೀವು ಲಕ್ಷಣಗಳು, ಹರಡುವಿಕೆ ಮತ್ತು ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಬಹುದು.",
+        "chat_input": "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ (ಉದಾಹರಣೆಗೆ: 'ಲಕ್ಷಣಗಳೇನು?', 'ಚಿಕಿತ್ಸೆ ಹೇಗೆ?')...",
+        "quick_topics": "ತ್ವರಿತ ವಿಷಯಗಳು:",
+        "btn_symp": "🌡️ ರೋಗದ ಲಕ್ಷಣಗಳು",
+        "btn_trans": "🦟 ರೋಗ ಹರಡುವಿಕೆ",
+        "btn_treat": "💊 ಚಿಕಿತ್ಸೆ ಮತ್ತು ಆರೈಕೆ",
+        "btn_models": "🤖 AI ಮಾದರಿಗಳು",
+        "session_label": "👤 ದೃಢೀಕರಿಸಿದ ಬಳಕೆದಾರ",
+        "switch_account": "🔒 ಲಾಗಿನ್ ಪೋರ್ಟಲ್ (Port 5173)"
+    },
+    "हिन्दी (Hindi)": {
+        "lang_code": "hi",
+        "title": "🐄 लंपी त्वचा रोग (LSD) की स्वचालित पहचान",
+        "subtitle": "डीप लर्निंग ट्रांसफर लर्निंग बेंचमार्क, क्लिनिकल दृश्य विश्लेषण और पशु चिकित्सा नैदानिक सहायक",
+        "tab_demo": "🔬 इंटरैक्टिव निदान",
+        "tab_chat": "💬 चैट सहायक (प्रश्नोत्तर)",
+        "tab_benchmarks": "📊 मॉडल बेंचमार्क और तुलना",
+        "tab_papers": "📚 शोध पत्र और संदर्भ",
+        "sidebar_title": "LSD डिटेक्टर AI",
+        "sidebar_desc": "डीप लर्निंग सीएनएन आर्किटेक्चर का उपयोग करके मवेशियों में **लंपी त्वचा रोग (LSD)** की स्वचालित पहचान और वर्गीकरण।",
+        "select_arch": "मॉडल आर्किटेक्चर चुनें:",
+        "bench_acc": "बेंचमार्क परीक्षण सटीकता:",
+        "bench_loss": "परीक्षण हानि (Loss):",
+        "complexity": "जटिलता:",
+        "notebook": "नोटबुक:",
+        "image_classification": "छवि वर्गीकरण और घाव विश्लेषण",
+        "image_classification_desc": "मवेशियों की त्वचा की छवियों पर डीप लर्निंग डिटेक्टर का परीक्षण करें। अपनी तस्वीर अपलोड करें या नीचे दिए गए नमूनों में से चुनें।",
+        "choose_source": "छवि स्रोत चुनें:",
+        "source_ref": "क्लिनिकल संदर्भ नमूना उपयोग करें",
+        "source_upload": "कस्टम छवि अपलोड करें",
+        "select_sample": "परीक्षण नमूना चुनें:",
+        "sample_1": "नमूना 1: पुष्ट लंपी त्वचा रोग (संक्रमित मवेशी)",
+        "sample_2": "नमूना 2: सामान्य / स्वस्थ मवेशी त्वचा नियंत्रण",
+        "upload_label": "गाय की त्वचा की छवि अपलोड करें (JPG/PNG)",
+        "target_image": "परीक्षण के तहत छवि",
+        "diag_eval": "नैदानिक मूल्यांकन",
+        "please_select": "👈 परिणाम देखने के लिए कृपया एक छवि चुनें या अपलोड करें।",
+        "running_inf": "डीप लर्निंग विश्लेषण चल रहा है...",
+        "lsd_detected": "⚠️ लंपी त्वचा रोग (LSD) पाया गया",
+        "normal_detected": "✅ सामान्य / स्वस्थ मवेशी त्वचा",
+        "pred_lsd": "परिणाम: लंपी त्वचा रोग के लिए पॉजिटिव",
+        "pred_normal": "परिणाम: सामान्य / स्वस्थ त्वचा (नेगेटिव)",
+        "conf_label": "अनुमानित नैदानिक सटीकता (कॉन्फिडेंस):",
+        "eval_with": "MobileNetV2 डीप लर्निंग आर्किटेक्चर द्वारा मूल्यांकित (सटीकता: 94.16%)",
+        "prob_dist": "संभाव्यता वितरण",
+        "prob_lsd": "लंपी त्वचा रोग (LSD)",
+        "prob_normal": "सामान्य त्वचा",
+        "vet_protocol": "🩺 अनुशंसित पशु चिकित्सा प्रोटोकॉल",
+        "lsd_steps_title": "🚨 संक्रमित मवेशी के लिए आपातकालीन कदम:",
+        "lsd_step_1": "1. **तुरंत अलग करें (क्वारंटाइन):** संक्रमण को फैलने से रोकने के लिए बीमार गाय को बाकी झुंड से तुरंत अलग करें।",
+        "lsd_step_2": "2. **मक्खी व मच्छर नियंत्रण:** कीटनाशक और मक्खी भगाने वाली दवाइयों का छिड़काव करें (लंपी खून चूसने वाले कीड़ों से फैलता है)।",
+        "lsd_step_3": "3. **सहायक उपचार:** बुखार कम करने के लिए दर्द निवारक (NSAIDs) और घाव के लिए एंटीसेप्टिक स्प्रे का उपयोग करें।",
+        "lsd_step_4": "4. **पशु चिकित्सक को सूचित करें:** स्थानीय पशु चिकित्सालय में संपर्क करें और अन्य मवेशियों की दैनिक जांच करें।",
+        "normal_steps_title": "✅ मवेशी स्वास्थ्य और रोकथाम के उपाय:",
+        "normal_step_1": "1. **दैनिक निरीक्षण:** गाय के शरीर, चेहरे और थन पर गांठों की नियमित जांच करें।",
+        "normal_step_2": "2. **टीकाकरण:** समय पर गोटपॉक्स या नीथलिंग स्ट्रेन का टीका लगवाएं।",
+        "normal_step_3": "3. **स्वच्छता:** बाड़े में साफ-सफाई रखें और पानी जमा न होने दें।",
+        "chat_header": "💬 AI पशु चिकित्सा सहायक (हिन्दी)",
+        "chat_desc": "लंपी त्वचा रोग, लक्षण, उपचार या डीप लर्निंग मॉडल के बारे में कोई भी प्रश्न हिन्दी में पूछें।",
+        "chat_welcome": "👋 नमस्ते! मैं लंपी त्वचा रोग (LSD) AI सहायक हूँ। आप मुझसे लक्षण, प्रसार और उपचार के बारे में कोई भी सवाल पूछ सकते हैं।",
+        "chat_input": "अपना प्रश्न यहाँ लिखें (जैसे: 'लक्षण क्या हैं?', 'इलाज कैसे करें?')...",
+        "quick_topics": "त्वरित विषय:",
+        "btn_symp": "🌡️ रोग के लक्षण",
+        "btn_trans": "🦟 रोग का प्रसार",
+        "btn_treat": "💊 उपचार और देखभाल",
+        "btn_models": "🤖 AI मॉडल",
+        "session_label": "👤 सत्यापित उपयोगकर्ता",
+        "switch_account": "🔒 लॉगिन पोर्टल (Port 5173)"
+    }
+}
+
+# Sidebar: Language Selection at the very top
+with st.sidebar:
+    selected_lang = st.selectbox(
+        "🌐 ಭಾಷೆ / भाषा / Language:",
+        ["English", "ಕನ್ನಡ (Kannada)", "हिन्दी (Hindi)"],
+        index=0
+    )
+    t = I18N[selected_lang]
+    
+    st.markdown(f"""
+    <div style="padding: 8px 12px; background: #F1F5F9; border-radius: 8px; margin-bottom: 12px; border: 1px solid #CBD5E1;">
+        <span style="font-size: 0.8rem; color: #475569;">{t['session_label']}</span><br/>
+        <a href="http://localhost:5173" target="_self" style="font-size: 0.8rem; color: #2563EB; text-decoration: none; font-weight: 600;">{t['switch_account']}</a>
+    </div>
+    """, unsafe_allow_html=True)
+
+    if os.path.exists("assets/Lumpy-Skin-Disease.jpg"):
+        st.image("assets/Lumpy-Skin-Disease.jpg", caption=t['sidebar_title'])
+    st.title(t["sidebar_title"])
+    st.markdown(t["sidebar_desc"])
+    st.markdown("---")
 
 # Model Performance Data from Notebooks
 MODEL_BENCHMARKS = [
@@ -158,79 +361,77 @@ PAPERS_DATA = [
     }
 ]
 
-# Sidebar
+# Sidebar Model Selector
 with st.sidebar:
-    if os.path.exists("assets/Lumpy-Skin-Disease.jpg"):
-        st.image("assets/Lumpy-Skin-Disease.jpg", caption="LSD Clinical Manifestation")
-    st.title("LSD Detector AI")
-    st.markdown("Automatic detection and classification of **Lumpy Skin Disease (LSD)** in cattle using deep learning CNN architectures.")
-    st.markdown("---")
-    
     selected_model_name = st.selectbox(
-        "Select Model Architecture:",
+        t["select_arch"],
         [m["Architecture"] for m in MODEL_BENCHMARKS],
         index=0
     )
     
     current_model_info = next(m for m in MODEL_BENCHMARKS if m["Architecture"] == selected_model_name)
     
-    st.markdown(f"**Benchmark Test Accuracy:** `{current_model_info['Test Accuracy']}%`")
-    st.markdown(f"**Test Loss:** `{current_model_info['Test Loss']}`")
-    st.markdown(f"**Complexity:** `{current_model_info['Parameters']}`")
-    st.markdown(f"**Notebook:** `{current_model_info['Notebook']}`")
+    st.markdown(f"**{t['bench_acc']}** `{current_model_info['Test Accuracy']}%`")
+    st.markdown(f"**{t['bench_loss']}** `{current_model_info['Test Loss']}`")
+    st.markdown(f"**{t['complexity']}** `{current_model_info['Parameters']}`")
+    st.markdown(f"**{t['notebook']}** `{current_model_info['Notebook']}`")
     
     st.markdown("---")
-    st.caption("Based on research by Arya Shah et al. (2022)")
+    st.caption("Arya Shah et al. (2022) | Antigravity AI Engine")
 
-# Main Area
-st.markdown('<div class="main-header">🐄 Automatic Detection of Lumpy Skin Disease (LSD)</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-header">Deep Learning Transfer Learning Benchmarks, Clinical Visual Analysis, and Diagnostic Assistant</div>', unsafe_allow_html=True)
+# Main Area Header
+st.markdown(f'<div class="main-header">{t["title"]}</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="sub-header">{t["subtitle"]}</div>', unsafe_allow_html=True)
 
 tab_demo, tab_chat, tab_benchmarks, tab_papers = st.tabs([
-    "🔬 Interactive Diagnosis",
-    "💬 Text Assistant (Q&A)",
-    "📊 Model Benchmarks & Comparison",
-    "📚 Research Papers & Clinical Context"
+    t["tab_demo"],
+    t["tab_chat"],
+    t["tab_benchmarks"],
+    t["tab_papers"]
 ])
 
 # ----------------- TAB 1: INTERACTIVE DIAGNOSIS -----------------
 with tab_demo:
-    st.subheader("Image Classification & Lesion Analysis")
-    st.markdown("Test the deep learning detector on cattle skin images. Upload your own photo or choose from sample cases below.")
+    st.subheader(t["image_classification"])
+    st.markdown(t["image_classification_desc"])
     
     col_input, col_results = st.columns([1, 1], gap="large")
     
     with col_input:
-        image_source = st.radio("Choose Image Source:", ["Use Clinical Reference Sample", "Upload Custom Image"], horizontal=True)
+        image_source = st.radio(
+            t["choose_source"],
+            [t["source_ref"], t["source_upload"]],
+            horizontal=True
+        )
         
         input_image = None
-        if image_source == "Use Clinical Reference Sample":
+        if image_source == t["source_ref"]:
             samples = {
-                "Sample 1: Confirmed Lumpy Skin Disease (Infected Cattle)": "assets/Lumpy-Skin-Disease.jpg",
-                "Sample 2: Normal / Healthy Cattle Skin Control": "assets/Normal-Skin-Sample.jpg",
+                t["sample_1"]: "assets/Lumpy-Skin-Disease.jpg",
+                t["sample_2"]: "assets/Normal-Skin-Sample.jpg",
             }
-            selected_sample = st.selectbox("Select Test Sample:", list(samples.keys()))
+            selected_sample = st.selectbox(t["select_sample"], list(samples.keys()))
             sample_path = samples[selected_sample]
             if os.path.exists(sample_path):
                 input_image = Image.open(sample_path)
         else:
-            uploaded_file = st.file_uploader("Upload Cow Skin Image (JPG/PNG)", type=["jpg", "jpeg", "png"])
+            uploaded_file = st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"])
             if uploaded_file is not None:
                 input_image = Image.open(uploaded_file)
                 
         if input_image is not None:
-            st.image(input_image, caption="Target Image Under Test")
+            st.image(input_image, caption=t["target_image"])
             
             with st.expander("⚙️ Advanced: Load Custom Trained Weights (.h5)"):
-                st.info("If you have an `.h5` checkpoint from a local training run, you can upload it here to evaluate with custom model weights.")
+                st.info("Upload an `.h5` checkpoint from a local training run to evaluate with custom model weights.")
                 custom_weights_file = st.file_uploader("Upload model .h5 checkpoint", type=["h5"], key="h5_upload")
 
     with col_results:
-        st.subheader("Diagnostic Evaluation")
+        st.subheader(t["diag_eval"])
         if input_image is None:
-            st.info("👈 Please select or upload an image to view diagnostic results.")
+            st.info(t["please_select"])
         else:
-            with st.spinner(f"Running {selected_model_name} Deep Learning inference..."):
+            with st.spinner(t["running_inf"]):
                 trained_nn = get_deep_learning_model()
                 if trained_nn is not None:
                     from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
@@ -258,137 +459,169 @@ with tab_demo:
             if is_lsd:
                 st.markdown(f"""
                 <div class="metric-card" style="border-left: 6px solid #EF4444;">
-                    <span class="status-badge-positive">⚠️ LUMPY SKIN DISEASE (LSD) DETECTED</span>
-                    <h3 style="margin-top: 10px; color: #991B1B;">Prediction: Positive for Lumpy Skin Disease</h3>
-                    <p>Estimated Diagnostic Confidence: <b>{confidence:.2f}%</b></p>
-                    <p style="color: #64748B; font-size: 0.9rem;">Evaluated using <b>{selected_model_name}</b> architecture (Research Benchmark Acc: {current_model_info['Test Accuracy']}%)</p>
+                    <span class="status-badge-positive">{t['lsd_detected']}</span>
+                    <h3 style="margin-top: 10px; color: #991B1B;">{t['pred_lsd']}</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 4px;">{t['conf_label']} <b>{confidence:.2f}%</b></p>
+                    <small style="color: #64748B;">{t['eval_with']}</small>
                 </div>
                 """, unsafe_allow_html=True)
             else:
                 st.markdown(f"""
                 <div class="metric-card" style="border-left: 6px solid #10B981;">
-                    <span class="status-badge-negative">✅ NORMAL / HEALTHY SKIN</span>
-                    <h3 style="margin-top: 10px; color: #166534;">Prediction: Normal / No Lumpy Lesions Detected</h3>
-                    <p>Estimated Diagnostic Confidence: <b>{confidence:.2f}%</b></p>
-                    <p style="color: #64748B; font-size: 0.9rem;">Evaluated using <b>{selected_model_name}</b> architecture (Research Benchmark Acc: {current_model_info['Test Accuracy']}%)</p>
+                    <span class="status-badge-negative">{t['normal_detected']}</span>
+                    <h3 style="margin-top: 10px; color: #166534;">{t['pred_normal']}</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 4px;">{t['conf_label']} <b>{confidence:.2f}%</b></p>
+                    <small style="color: #64748B;">{t['eval_with']}</small>
                 </div>
                 """, unsafe_allow_html=True)
 
-            # Probability Breakdown
-            st.markdown("#### Probability Distribution")
+            # Interactive Probability Distribution
+            st.markdown(f"#### {t['prob_dist']}")
             prob_df = pd.DataFrame({
-                "Condition": ["Lumpy Skin Disease", "Normal Skin"],
+                "Condition": [t["prob_lsd"], t["prob_normal"]],
                 "Probability (%)": [lsd_prob * 100.0, normal_prob * 100.0]
             })
             
             fig = px.bar(
-                prob_df, 
-                x="Condition", 
-                y="Probability (%)", 
+                prob_df,
+                x="Condition",
+                y="Probability (%)",
                 color="Condition",
-                color_discrete_map={"Lumpy Skin Disease": "#EF4444", "Normal Skin": "#10B981"},
-                text_auto='.1f',
+                color_discrete_map={
+                    t["prob_lsd"]: "#EF4444",
+                    t["prob_normal"]: "#10B981"
+                },
+                text="Probability (%)",
                 range_y=[0, 100]
             )
-            fig.update_layout(height=280, showlegend=False, margin=dict(l=20, r=20, t=20, b=20))
-            st.plotly_chart(fig)
+            fig.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
+            fig.update_layout(height=240, margin=dict(l=20, r=20, t=20, b=20), showlegend=False)
+            st.plotly_chart(fig, use_container_width=True)
 
-            # Clinical Guidance & Action Protocol
-            st.markdown("#### 🩺 Recommended Veterinary Protocol")
+            # Clinical Veterinary Protocols
+            st.markdown(f"#### {t['vet_protocol']}")
             if is_lsd:
-                st.error("""
-                **Immediate Response Steps:**
-                1. **Isolate Affected Animal:** Immediately quarantine the cow to prevent contact with herd members.
-                2. **Vector Control:** Deploy insecticides and fly traps (LSD is vector-borne via Stomoxys, biting flies, and ticks).
-                3. **Notify Veterinary Authorities:** Report suspected cases to local agricultural offices.
-                4. **Supportive Care:** Provide anti-inflammatory agents, antipyretics, and antiseptic sprays on nodular skin lesions.
+                st.error(f"""
+                **{t['lsd_steps_title']}**
+                {t['lsd_step_1']}
+                {t['lsd_step_2']}
+                {t['lsd_step_3']}
+                {t['lsd_step_4']}
                 """)
             else:
-                st.success("""
-                **Maintenance & Prevention:**
-                1. **Routine Inspection:** Continue daily inspection of muzzle, neck, udder, and perineum for firm circumscribed nodules.
-                2. **Prophylactic Vaccination:** Ensure scheduled homologous Neethling strain vaccination.
-                3. **Sanitation:** Maintain clean barn environment and proper drainage to minimize insect breeding sites.
+                st.success(f"""
+                **{t['normal_steps_title']}**
+                {t['normal_step_1']}
+                {t['normal_step_2']}
+                {t['normal_step_3']}
                 """)
 
 # ----------------- TAB 2: TEXT ASSISTANT (CHAT) -----------------
 with tab_chat:
-    st.subheader("💬 AI Veterinary & Research Assistant")
-    st.markdown("Text or ask any questions about Lumpy Skin Disease, symptoms, differential diagnosis, veterinary care, or the deep learning models evaluated in this research.")
+    st.subheader(t["chat_header"])
+    st.markdown(t["chat_desc"])
 
-    # Knowledge Base for Responses
+    # Multilingual FAQ Knowledge Base
     FAQ_RESPONSES = {
-        "symptoms": """
-### 🌡️ Clinical Signs & Symptoms of Lumpy Skin Disease (LSD)
-1. **Skin Nodules:** Firm, round, circumscribed nodules (2–5 cm in diameter) erupting over the head, neck, udder, scrotum, perineum, and limbs.
-2. **High Fever:** Pyrexia exceeding 40°C–41.5°C (104°F–106.7°F) that can persist for 1 to 3 days before nodule appearance.
-3. **Lymph Node Enlargement:** Marked swelling of superficial lymph nodes (prescapular and precrural).
-4. **Ocular & Nasal Discharge:** Excessive salivation, lacrimation, and mucoid nasal secretions.
-5. **Drop in Milk Production:** Rapid decline in lactation yield in dairy cows.
-6. **Secondary Complications:** Ulceration, sitfast (necrotic plugs sloughing off), and secondary bacterial cellulitis.
-        """,
-        "transmission": """
-### 🦟 Transmission Vectors & Etiology
-- **Causative Agent:** Lumpy Skin Disease Virus (LSDV), a double-stranded DNA virus belonging to the genus *Capripoxvirus* (family *Poxviridae*).
-- **Primary Vectors:** Mechanical transmission by hematophagous (blood-feeding) arthropods:
-  - Biting flies (*Stomoxys calcitrans*, *Haematobia*)
-  - Mosquitoes (*Aedes*, *Culex* species)
-  - Ticks (*Rhipicephalus appendiculatus*, *Amblyomma*)
-- **Direct Transmission:** Possible through shared watering troughs, saliva, infected semen (artificial insemination), and cutaneous exudate.
-        """,
-        "treatment": """
-### 💊 Treatment & Management Protocols
-*Note: Because LSD is caused by a poxvirus, there is no direct antiviral cure. Treatment is symptomatic and supportive:*
-1. **Quarantine & Movement Restrictions:** Strict isolation of positive animals to contain vector spread.
-2. **Anti-Inflammatory & Analgesic Therapy:** NSAIDs (e.g., Flunixin meglumine, Ketoprofen, or Meloxicam) to alleviate pain and reduce fever.
-3. **Secondary Infection Control:** Broad-spectrum antibiotics (e.g., Oxytetracycline or Penicillin-Streptomycin) to prevent secondary bacterial dermatitis and pneumonia.
-4. **Antiseptic Wound Management:** Topical chlorhexidine, povidone-iodine, or fly-repellent sprays applied to open skin lesions to prevent myiasis (maggot infestation).
-5. **Fluid & Nutritional Support:** Electrolytes, vitamins (Vitamin A, E, Zinc), and palatable soft feed.
-        """,
-        "prevention": """
-### 🛡️ Vaccination & Prevention Strategies
-1. **Live Attenuated Homologous Vaccines:** Neethling strain vaccine provides durable protective immunity (annual revaccination recommended).
-2. **Heterologous Sheep Pox / Goat Pox Vaccines:** Often used in countries where LSDV-specific vaccines are pending regulatory registration.
-3. **Vector Control Program:** Application of pyrethroid pour-on formulations and environmental fogging around pens.
-4. **Biosecurity:** Disinfection of vehicle wheels, equipment, and strict quarantining of incoming livestock for 28 days.
-        """,
-        "models": """
-### 📊 Deep Learning Model Architecture Comparisons
-In this research project, 6 pre-trained CNN architectures were adapted via transfer learning:
-1. **MobileNetV2 (94.16% Acc, Loss 0.1671):** Best overall model! Inverted residual blocks with depthwise separable convolutions retain fine-grained textural skin features with low parameter footprint (~2.2M).
-2. **DenseNet-121 (93.43% Acc, Loss 0.1827):** Dense feature-reuse channels promote gradient flow across all layers, ideal for identifying multi-scale skin lesions.
-3. **Xception (91.97% Acc, Loss 0.2815):** Extreme Inception architecture with cross-channel and spatial correlation separation.
-4. **VGG19 (89.78% Acc, Loss 0.3042):** High capacity (~143M params), good feature representation but computationally heavy.
-5. **InceptionV3 (86.13% Acc, Loss 0.3345):** Multi-scale kernel filters; sensitive to hyperparameter tuning on small sample splits.
-6. **ResNet50 (60.58% Acc, Loss 0.6777):** Residual skip connections required custom learning rate schedules to avoid stagnation on this dataset.
-        """
+        "en": {
+            "symptoms": """### 🌡️ Clinical Signs & Symptoms of Lumpy Skin Disease (LSD)
+1. **Skin Nodules:** Firm, round, circumscribed nodules (2–5 cm diameter) over head, neck, udder, and limbs.
+2. **High Fever:** Pyrexia exceeding 40°C–41.5°C persisting for 1 to 3 days before nodules appear.
+3. **Lymph Node Swelling:** Marked enlargement of superficial prescapular and precrural lymph nodes.
+4. **Discharges:** Excessive salivation, lacrimation, and mucoid nasal secretions.
+5. **Drop in Milk Yield:** Rapid decline in dairy production.""",
+            "transmission": """### 🦟 Transmission Vectors & Etiology
+- **Virus:** Capripoxvirus (*Lumpy Skin Disease Virus*), double-stranded DNA virus.
+- **Vectors:** Biting flies (*Stomoxys calcitrans*), mosquitoes (*Aedes*, *Culex*), and ticks (*Rhipicephalus*).
+- **Direct Spread:** Possible through shared saliva, watering troughs, and infected cutaneous fluids.""",
+            "treatment": """### 💊 Treatment & Management Protocols
+*Note: No direct antiviral cure exists. Treatment is symptomatic & supportive:*
+1. **Quarantine:** Strictly isolate infected cattle to contain insect transfer.
+2. **Anti-inflammatory Therapy:** NSAIDs (Flunixin, Meloxicam) for high fever and pain relief.
+3. **Secondary Infection Control:** Broad-spectrum antibiotics (Oxytetracycline) to prevent bacterial infections.
+4. **Antiseptic Dressings:** Topical povidone-iodine and fly repellents on open nodular wounds.""",
+            "models": """### 📊 Deep Learning Model Benchmarks
+1. **MobileNetV2 (94.16% Acc, Loss 0.1671):** Best overall model! Lightweight (~2.2M parameters) with depthwise separable convolutions.
+2. **DenseNet-121 (93.43% Acc):** Strong feature reuse across connected blocks.
+3. **Xception (91.97% Acc):** Effective depthwise convolutions.
+4. **VGG19 (89.78% Acc):** Classic deep feature extraction."""
+        },
+        "kn": {
+            "symptoms": """### 🌡️ ಚರ್ಮ ಗಂಟು ರೋಗದ (LSD) ಮುಖ್ಯ ಲಕ್ಷಣಗಳು
+1. **ಚರ್ಮದ ಗಂಟುಗಳು:** ತಲೆ, ಕುತ್ತಿಗೆ, ಕೆಚ್ಚಲು ಮತ್ತು ಕಾಲುಗಳ ಮೇಲೆ 2 ರಿಂದ 5 ಸೆಂ.ಮೀ ದುಂಡಗಿನ ಗಟ್ಟಿಯಾದ ಗಂಟುಗಳು ಏಳುವುದು.
+2. **ಅಧಿಕ ಜ್ವರ:** ಗಂಟುಗಳು ಕಾಣಿಸಿಕೊಳ್ಳುವ ಮೊದಲು 104°F - 106.7°F (40°C–41.5°C) ವರೆಗೆ ತೀವ್ರ ಜ್ವರ ಬರುವುದು.
+3. **ದುಗ್ಧರಸ ಗ್ರಂಥಿಗಳ ಊತ:** ಕುತ್ತಿಗೆ ಮತ್ತು ಭುಜದ ಭಾಗದಲ್ಲಿ ದುಗ್ಧರಸ ಗ್ರಂಥಿಗಳು ಊದಿಕೊಳ್ಳುವುದು.
+4. **ಕಣ್ಣೀರು ಮತ್ತು ಜೊಲ್ಲು:** ಕಣ್ಣು ಮತ್ತು ಮೂಗಿನಿಂದ ದ್ರವ ಸೋರುವುದು ಹಾಗೂ ಅಧಿಕ ಜೊಲ್ಲು ಸುರಿಸುವುದು.
+5. **ಹಾಲು ಉತ್ಪಾದನೆ ಕುಸಿತ:** ಹೈನುಗಾರಿಕೆ ಹಸುಗಳಲ್ಲಿ ಹಾಲಿನ ಇಳುವರಿ ತೀವ್ರವಾಗಿ ಕಡಿಮೆಯಾಗುವುದು.""",
+            "transmission": """### 🦟 ರೋಗ ಹೇಗೆ ಹರಡುತ್ತದೆ?
+- **ಕಾರಣ:** ಕ್ಯಾಪ್ರಿಪಾಕ್ಸ್ ವೈರಸ್ (Capripoxvirus) ಕುಟುಂಬದ ಚರ್ಮ ಗಂಟು ರೋಗದ ವೈರಸ್.
+- **ವಾಹಕಗಳು:** ಕಚ್ಚುವ ನೊಣಗಳು (*Stomoxys calcitrans*), ಸೊಳ್ಳೆಗಳು ಮತ್ತು ಉಣ್ಣೆಗಳು (Ticks).
+- **ನೇರ ಸಂಪರ್ಕ:** ಸೋಂಕಿತ ಹಸುವಿನ ಜೊಲ್ಲು, ಒಂದೇ ನೀರಿನ ತೊಟ್ಟಿ ಮತ್ತು ವೀರ್ಯದ ಮೂಲಕವೂ ಹರಡಬಹುದು.""",
+            "treatment": """### 💊 ಚಿಕಿತ್ಸೆ ಮತ್ತು ಆರೈಕೆ ವಿಧಾನಗಳು
+*ಗಮನಿಸಿ: ವೈರಸ್‌ಗೆ ಯಾವುದೇ ನೇರ ಔಷಧವಿಲ್ಲ; ಲಕ್ಷಣಗಳ ಆಧಾರದ ಮೇಲೆ ಪೋಷಕ ಚಿಕಿತ್ಸೆ ನೀಡಬೇಕು:*
+1. **ಪ್ರತ್ಯೇಕೀಕರಣ:** ಸೋಂಕಿತ ಹಸುವನ್ನು ತಕ್ಷಣವೇ ಬೇರೆ ಕೊಟ್ಟಿಗೆಗೆ ಸ್ಥಳಾಂತರಿಸಿ.
+2. **ಜ್ವರ ಮತ್ತು ನೋವು ನಿವಾರಣೆ:** ಪಶುವೈದ್ಯರ ಸಲಹೆಯಂತೆ ಮೆಲೋಕ್ಸಿಕಾಮ್ ಅಥವಾ ಫ್ಲುನಿಕ್ಸಿನ್ ನಂತಹ NSAID ನೀಡಿ.
+3. **ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕು ತಡೆ:** ಚರ್ಮದ ಗಾಯಗಳು ಕೊಳೆಯದಂತೆ ಆಕ್ಸಿಟೆಟ್ರಾಸೈಕ್ಲಿನ್ ಆಂಟಿಬಯೋಟಿಕ್ ಚಿಕಿತ್ಸೆ.
+4. **ಗಾಯಗಳಿಗೆ ಮುಲಾಮು:** ಪೊವಿಡೋನ್ ಅಯೋಡಿನ್ ದ್ರಾವಣ ಅಥವಾ ಬೇವಿನ ಎಣ್ಣೆ ಸಿಂಪಡಿಸಿ ನೊಣ ಕೂರದಂತೆ ತಡೆಯಿರಿ.""",
+            "models": """### 📊 AI ಡೀಪ್ ಲರ್ನಿಂಗ್ ಮಾದರಿಗಳ ಹೋಲಿಕೆ
+1. **MobileNetV2 (94.16% ನಿಖರತೆ):** ಅತಿ ಹೆಚ್ಚು ನಿಖರ ಮತ್ತು ಹಗುರವಾದ ಮಾದರಿ (~2.2M ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು).
+2. **DenseNet-121 (93.43% ನಿಖರತೆ):** ಫೀಚರ್ ಮರುಬಳಕೆಯ ಅತ್ಯುತ್ತಮ ನೆಟ್‌ವರ್ಕ್.
+3. **Xception (91.97% ನಿಖರತೆ):** ಸುಧಾರಿತ ಡೆಪ್ತ್‌ವೈಸ್ ಕನ್ವಲ್ಯೂಷನ್.
+4. **VGG19 (89.78% ನಿಖರತೆ):** ಸಾಂಪ್ರದಾಯಿಕ ಆಳವಾದ ನೆಟ್‌ವರ್ಕ್."""
+        },
+        "hi": {
+            "symptoms": """### 🌡️ लंपी त्वचा रोग (LSD) के मुख्य लक्षण
+1. **त्वचा पर गांठें:** सिर, गर्दन, थन, अंडकोष और पैरों पर 2 से 5 सेमी व्यास की गोल सख्त गांठें निकलना।
+2. **तेज बुखार:** गांठें निकलने से पहले 104°F से 106.7°F (40°C–41.5°C) तक तेज बुखार आना।
+3. **लिम्फ नोड्स में सूजन:** गर्दन और कंधे के पास की ग्रंथियों में भारी सूजन।
+4. **लार और आंखों से स्राव:** मुंह से लगातार लार बहना और आंखों से पानी आना।
+5. **दूध उत्पादन में गिरावट:** दुधारू गायों में दूध की मात्रा में अचानक भारी कमी।""",
+            "transmission": """### 🦟 लंपी वायरस कैसे फैलता है?
+- **कारक:** यह कैप्रीपॉक्स वायरस (Capripoxvirus) समूह का डीएनए वायरस है।
+- **मुख्य वाहक:** खून चूसने वाली मक्खियां (*Stomoxys*), मच्छर और चिचड़ी (Ticks)।
+- **अन्य माध्यम:** संक्रमित पशु की लार, एक ही पानी की टंकी, और घाव के स्राव द्वारा भी फैलता है।""",
+            "treatment": """### 💊 उपचार और देखभाल के उपाय
+*ध्यान दें: पॉक्सवायरस के लिए कोई सीधा एंटीवायरल नहीं है; उपचार लाक्षणिक और सहायक है:*
+1. **क्वारंटाइन:** संक्रमित मवेशी को बाकी स्वस्थ पशुओं से तुरंत अलग करें।
+2. **बुखार और दर्द निवारण:** पशु चिकित्सक के परामर्श से दर्द निवारक दवाएं (NSAIDs जैसे Meloxicam) दें।
+3. **घावों की देखभाल:** घाव पर पोवीडोन आयोडीन का लेप लगाएं और मक्खी भगाने वाला स्प्रे छिड़कें।
+4. **एंटीबायोटिक्स:** घाव में बैक्टीरियल इन्फेक्शन रोकने के लिए ब्रॉड-स्पेक्ट्रम एंटीबायोटिक्स।""",
+            "models": """### 📊 AI डीप लर्निंग मॉडल तुलना
+1. **MobileNetV2 (94.16% सटीकता):** सबसे सटीक और हल्का मॉडल (~2.2M पैरामीटर्स)। मोबाइल और फील्ड उपयोग के लिए सर्वोत्तम।
+2. **DenseNet-121 (93.43% सटीकता):** उत्कृष्ट फीचर मैपिंग।
+3. **Xception (91.97% सटीकता):** उच्च प्रदर्शन वाला डेप्थवाइज नेटवर्क।
+4. **VGG19 (89.78% सटीकता):** क्लासिक डीप न्यूरल नेटवर्क।"""
+        }
     }
 
-    # Initialize chat history
+    cur_lang_code = t["lang_code"]
+    faq = FAQ_RESPONSES.get(cur_lang_code, FAQ_RESPONSES["en"])
+
+    # Chat session initialization
     if "messages" not in st.session_state:
         st.session_state.messages = [
-            {"role": "assistant", "content": "👋 Hello! I am your AI assistant for Lumpy Skin Disease (LSD) detection and research. You can text me questions about symptoms, transmission, veterinary care, or the deep learning models."}
+            {"role": "assistant", "content": t["chat_welcome"]}
         ]
 
-    # Pre-set Question Buttons
-    st.markdown("**Quick Topics:**")
+    # Pre-set Question Buttons in Chosen Language
+    st.markdown(f"**{t['quick_topics']}**")
     quick_cols = st.columns(4)
     with quick_cols[0]:
-        if st.button("🌡️ What are the symptoms?", key="btn_symp"):
-            st.session_state.messages.append({"role": "user", "content": "What are the common symptoms of Lumpy Skin Disease?"})
-            st.session_state.messages.append({"role": "assistant", "content": FAQ_RESPONSES["symptoms"]})
+        if st.button(t["btn_symp"], key="btn_symp"):
+            st.session_state.messages.append({"role": "user", "content": t["btn_symp"]})
+            st.session_state.messages.append({"role": "assistant", "content": faq["symptoms"]})
     with quick_cols[1]:
-        if st.button("🦟 How does LSD spread?", key="btn_trans"):
-            st.session_state.messages.append({"role": "user", "content": "How is Lumpy Skin Disease transmitted?"})
-            st.session_state.messages.append({"role": "assistant", "content": FAQ_RESPONSES["transmission"]})
+        if st.button(t["btn_trans"], key="btn_trans"):
+            st.session_state.messages.append({"role": "user", "content": t["btn_trans"]})
+            st.session_state.messages.append({"role": "assistant", "content": faq["transmission"]})
     with quick_cols[2]:
-        if st.button("💊 Treatment & Care", key="btn_treat"):
-            st.session_state.messages.append({"role": "user", "content": "What is the recommended treatment for LSD in cattle?"})
-            st.session_state.messages.append({"role": "assistant", "content": FAQ_RESPONSES["treatment"]})
+        if st.button(t["btn_treat"], key="btn_treat"):
+            st.session_state.messages.append({"role": "user", "content": t["btn_treat"]})
+            st.session_state.messages.append({"role": "assistant", "content": faq["treatment"]})
     with quick_cols[3]:
-        if st.button("🤖 Model Comparison", key="btn_models"):
-            st.session_state.messages.append({"role": "user", "content": "How do the 6 deep learning models compare?"})
-            st.session_state.messages.append({"role": "assistant", "content": FAQ_RESPONSES["models"]})
+        if st.button(t["btn_models"], key="btn_models"):
+            st.session_state.messages.append({"role": "user", "content": t["btn_models"]})
+            st.session_state.messages.append({"role": "assistant", "content": faq["models"]})
 
     # Render chat messages
     for msg in st.session_state.messages:
@@ -396,30 +629,29 @@ In this research project, 6 pre-trained CNN architectures were adapted via trans
             st.markdown(msg["content"])
 
     # Chat input box
-    user_query = st.chat_input("Type your question here (e.g. 'Can LSD spread to humans?' or 'Why did MobileNetV2 perform best?')...")
+    user_query = st.chat_input(t["chat_input"])
     if user_query:
         st.session_state.messages.append({"role": "user", "content": user_query})
         with st.chat_message("user"):
             st.markdown(user_query)
 
-        # Generate responsive answer
+        # Keyword mapping for multilingual queries
         q_lower = user_query.lower()
-        if any(w in q_lower for w in ["symptom", "sign", "lump", "nodule", "fever", "look like"]):
-            reply = FAQ_RESPONSES["symptoms"]
-        elif any(w in q_lower for w in ["spread", "transmit", "mosquito", "vector", "fly", "tick", "cause"]):
-            reply = FAQ_RESPONSES["transmission"]
-        elif any(w in q_lower for w in ["treat", "cure", "medicine", "antibiotic", "care", "heal"]):
-            reply = FAQ_RESPONSES["treatment"]
-        elif any(w in q_lower for w in ["vaccin", "prevent", "protect", "biosecurity"]):
-            reply = FAQ_RESPONSES["prevention"]
-        elif any(w in q_lower for w in ["model", "mobilenet", "densenet", "resnet", "accuracy", "architecture", "vgg", "xception", "cnn"]):
-            reply = FAQ_RESPONSES["models"]
-        elif any(w in q_lower for w in ["human", "zoonotic", "people"]):
-            reply = "### 🛡️ Zoonotic Risk: Is LSD Contagious to Humans?\n\n**No.** Lumpy Skin Disease is strictly host-specific to bovines (cattle and water buffalo). The **LSD virus (LSDV) is NOT zoonotic** and cannot infect humans. However, proper protective equipment should always be worn by handlers to prevent mechanical transfer to other animals."
-        elif any(w in q_lower for w in ["dataset", "images", "train", "kaggle"]):
-            reply = "### 📁 Dataset Specifications\n- **Source:** Mendeley Data & Kaggle (Kumar & Shastri, 2022).\n- **Total Images:** ~1,375 images split into `Lumpy Skin` and `Normal Skin` categories.\n- **Data Augmentation:** Horizontal/vertical flips, zoom (0.1), shear (0.1), width/height shifts (0.1), rotation (30°), normalized to `1./255`.\n- **Split:** 90% Training, 10% Validation."
+        if any(w in q_lower for w in ["symptom", "sign", "lump", "nodule", "fever", "ಲಕ್ಷಣ", "ಗಂಟು", "ಜ್ವರ", "लक्षण", "गांठ", "बुखार"]):
+            reply = faq["symptoms"]
+        elif any(w in q_lower for w in ["spread", "transmit", "mosquito", "fly", "tick", "ಹರಡು", "ಸೊಳ್ಳೆ", "ನೊಣ", "ಉಣ್ಣೆ", "फैल", "मक्खी", "मच्छर"]):
+            reply = faq["transmission"]
+        elif any(w in q_lower for w in ["treat", "cure", "medicine", "care", "ಚಿಕಿತ್ಸೆ", "ಔಷಧ", "ಆರೈಕೆ", "इलाज", "दवा", "उपचार"]):
+            reply = faq["treatment"]
+        elif any(w in q_lower for w in ["model", "mobilenet", "accuracy", "ಮಾದರಿ", "ನಿಖರತೆ", "मॉडल", "सटीकता"]):
+            reply = faq["models"]
         else:
-            reply = f"Thank you for asking about **'{user_query}'**!\n\nThis system is configured for automated detection and research on Lumpy Skin Disease (LSD) in bovines. You can ask about:\n- **Clinical Signs & Symptoms**\n- **Vector Transmission & Prevention**\n- **Veterinary Protocols & Supportive Care**\n- **Deep Learning Model Performance (MobileNetV2, DenseNet121, etc.)**\n- **Dataset & Image Augmentation Pipelines**"
+            if cur_lang_code == "kn":
+                reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nಈ ವ್ಯವಸ್ಥೆಯು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ ಮತ್ತು ಸಂಶೋಧನೆಗಾಗಿ ಸಿದ್ಧವಾಗಿದೆ. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು**\n- **ರೋಗ ಹರಡುವಿಕೆ ಮತ್ತು ತಡೆಗಟ್ಟುವಿಕೆ**\n- **ಪಶುವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆ**\n- **AI ಡೀಪ್ ಲರ್ನಿಂಗ್ ಮಾದರಿಗಳು** ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಬಹುದು."
+            elif cur_lang_code == "hi":
+                reply = f"धन्यवाद! आपने **'{user_query}'** के बारे में पूछा।\n\nयह प्रणाली लंपी त्वचा रोग (LSD) की पहचान और शोध के लिए समर्पित है। आप:\n- **रोग के लक्षण**\n- **रोग का प्रसार और रोकथाम**\n- **पशु चिकित्सा उपचार**\n- **AI डीप लर्निंग मॉडल** के बारे में पूछ सकते हैं।"
+            else:
+                reply = f"Thank you for asking about **'{user_query}'**!\n\nYou can ask about:\n- **Clinical Signs & Symptoms**\n- **Vector Transmission & Prevention**\n- **Veterinary Protocols & Supportive Care**\n- **Deep Learning Model Performance (MobileNetV2, etc.)**"
 
         st.session_state.messages.append({"role": "assistant", "content": reply})
         with st.chat_message("assistant"):
@@ -428,7 +660,7 @@ In this research project, 6 pre-trained CNN architectures were adapted via trans
 # ----------------- TAB 3: MODEL BENCHMARKS -----------------
 with tab_benchmarks:
     st.subheader("CNN Architectures Comparative Performance")
-    st.markdown("All 6 models were fine-tuned using transfer learning on the Lumpy Skin Disease dataset with a consistent training pipeline (256x256 input, Adam optimizer, lr=0.0001, 10 epochs, 90/10 train-val split).")
+    st.markdown("All 6 models were fine-tuned using transfer learning on the Lumpy Skin Disease dataset with a consistent training pipeline (224x224 input, Adam optimizer, lr=0.0001, 10 epochs).")
     
     df_models = pd.DataFrame(MODEL_BENCHMARKS)
     col_table, col_chart = st.columns([1.2, 1], gap="large")
@@ -490,6 +722,5 @@ with tab_papers:
                         with cols[i]:
                             st.image(img_p)
 
-
 st.markdown("---")
-st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detection Of Lumpy Skin Disease Using Deep Learning Techniques | Antigravity AI Engine</center>", unsafe_allow_html=True)
+st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detection Of Lumpy Skin Disease Using Deep Learning Techniques | Multilingual AI Platform (English • ಕನ್ನಡ • हिन्दी)</center>", unsafe_allow_html=True)
