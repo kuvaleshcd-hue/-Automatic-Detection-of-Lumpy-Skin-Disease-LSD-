@@ -8,13 +8,16 @@ An end-to-end deep learning system and interactive diagnostic web application fo
 
 ## 🌟 Key Features
 
-1. **🔬 Interactive Streamlit Diagnosis Dashboard (`app.py`):**
+1. **🔬 Interactive Diagnosis & Explainable AI (`app.py`):**
    - Real-time diagnostic evaluation of uploaded cow photos or preloaded clinical samples.
    - Outputs predicted class (`Positive for LSD` vs. `Normal / Healthy Skin`), confidence score, and interactive probability charts.
+   - **🔥 Grad-CAM Visual Heatmaps (Explainable AI):** Generates gradient-weighted class activation maps to visually localize nodular lesions directly on the cow's dermis, eliminating black-box opacity.
    - Automated clinical veterinary recommendation guidelines based on diagnostic output.
 
-2. **💬 Veterinary Text Assistant (Q&A):**
-   - Interactive Q&A chat interface providing instant information on clinical symptoms, viral transmission, prevention, biosecurity, and deep learning architectures.
+2. **🤖 Dr. Bovine AI Veterinary Chatbot & Chart Bot:**
+   - Trilingual interactive assistant (**English**, **ಕನ್ನಡ**, **हिन्दी**) for symptoms, transmission, care, and emergency helpline (`1962`).
+   - In-chat interactive Plotly chart generation (Accuracy comparisons, loss curves, vector distributions, and efficiency frontiers).
+   - 🩺 Interactive 5-question clinical symptom triage calculator.
 
 3. **📊 Model Benchmarks & Comparison:**
    - Evaluates and benchmarks 6 leading CNN transfer learning architectures tested on bovine dermis datasets.
@@ -22,12 +25,17 @@ An end-to-end deep learning system and interactive diagnostic web application fo
 
 4. **💻 Command-Line Tool (`predict.py`):**
    - Fast, headless inference tool for automated pipelines or field batch processing.
+   - `--gradcam` flag to generate and export Grad-CAM attention heatmap overlays.
 
 5. **🧠 Training & Fine-Tuning Pipeline (`train_model.py`):**
-   - MobileNetV2 transfer learning pipeline with heavy data augmentation (rotations, crops, flips, brightness) fine-tuned on real clinical LSD images and healthy bovine controls.
+   - MobileNetV2 transfer learning pipeline with heavy data augmentation fine-tuned on clinical LSD images and healthy bovine controls.
 
 6. **🔐 Modern React Authentication App (`frontend/`):**
-   - Responsive split-panel **Sign In** and **Sign Up (Register)** pages built with React, TypeScript, Tailwind CSS, `lucide-react`, and `react-router-dom` using shadcn project structure conventions.
+   - Responsive split-panel **Sign In** and **Sign Up** pages with Tailwind CSS, TypeScript, and shadcn folder conventions.
+   - Authenticated clinical dashboard (`/dashboard`) embedding the diagnostic suite with floating AI Chatbot & Chart Bot.
+
+7. **🚀 One-Click System Launcher (`run.sh`):**
+   - Single shell script to launch both Vite React frontend (Port 5173) and Streamlit backend (Port 8501) and open the browser automatically.
 
 ---
 
@@ -68,10 +76,10 @@ streamlit run app.py
 ```
 Open your browser at `http://localhost:8501`.
 
-### 4. Run CLI Predictions
+### 4. Run CLI Predictions with Grad-CAM Heatmaps
 ```bash
-# Test on an infected cow image
-python predict.py assets/Lumpy-Skin-Disease.jpg
+# Test on an infected cow image and generate Grad-CAM lesion heatmap
+python predict.py assets/Lumpy-Skin-Disease.jpg --gradcam
 
 # Test on a healthy cattle control
 python predict.py assets/Normal-Skin-Sample.jpg

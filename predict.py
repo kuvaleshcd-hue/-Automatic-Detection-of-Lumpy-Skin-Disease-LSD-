@@ -86,11 +86,63 @@ def analyze_image(image_path, model_name="mobilenetv2", weights_path=None):
     is_lsd = lsd_prob >= 0.5
     return is_lsd, lsd_prob, normal_prob
 
+def generate_cli_gradcam(image_path, output_path="gradcam_result.jpg", alpha=0.45):
+    """Computes and saves Grad-CAM attention heatmap overlay for CLI analysis."""
+    try:
+        import tensorflow as tf
+        from tensorflow import keras
+        from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
+        import matplotlib
+
+        model = get_model()
+        if model is None:
+            return None
+
+        base_model = model.get_layer("mobilenetv2_1.00_224")
+        last_conv_layer = base_model.get_layer("out_relu")
+        last_conv_model = keras.Model(base_model.inputs, last_conv_layer.output)
+
+        classifier_input = keras.Input(shape=last_conv_layer.output.shape[1:])
+        x = classifier_input
+        for layer in model.layers[1:]:
+            x = layer(x)
+        classifier_model = keras.Model(classifier_input, x)
+
+        pil_img = Image.open(image_path).convert("RGB")
+        img_res = pil_img.resize((224, 224))
+        batch = preprocess_input(np.expand_dims(np.array(img_res, dtype=np.float32), axis=0))
+
+        with tf.GradientTape() as tape:
+            conv_out = last_conv_model(batch)
+            tape.watch(conv_out)
+            preds = classifier_model(conv_out)
+            top_pred_index = tf.argmax(preds[0])
+            top_score = preds[:, top_pred_index]
+
+        grads = tape.gradient(top_score, conv_out)
+        pooled = tf.reduce_mean(grads, axis=(0, 1, 2))
+        heatmap = tf.squeeze(conv_out[0] @ pooled[..., tf.newaxis]).numpy()
+        heatmap = np.maximum(heatmap, 0)
+        if np.max(heatmap) > 0:
+            heatmap /= np.max(heatmap)
+
+        heatmap_img = Image.fromarray(np.uint8(255 * heatmap)).resize(pil_img.size, Image.Resampling.BICUBIC)
+        cmap = matplotlib.colormaps["jet"]
+        colored = np.uint8(255 * cmap(np.array(heatmap_img) / 255.0)[:, :, :3])
+        overlay = np.uint8(np.array(pil_img) * (1.0 - alpha) + colored * alpha)
+        Image.fromarray(overlay).save(output_path)
+        return output_path
+    except Exception as e:
+        print(f"Notice: Grad-CAM generation skipped ({e})")
+        return None
+
 def main():
     parser = argparse.ArgumentParser(description="Lumpy Skin Disease Detector")
     parser.add_argument("image", help="Path to cattle skin image")
     parser.add_argument("--model", default="mobilenetv2", choices=list(BENCHMARK_ACCURACIES.keys()), help="Model architecture")
     parser.add_argument("--weights", default=None, help="Optional path to trained .h5 weights")
+    parser.add_argument("--gradcam", action="store_true", help="Generate and save Grad-CAM explainability heatmap overlay")
+    parser.add_argument("--out-cam", default="gradcam_result.jpg", help="Output file path for Grad-CAM overlay image")
     args = parser.parse_args()
 
     acc, loss = BENCHMARK_ACCURACIES[args.model.lower()]
@@ -117,6 +169,12 @@ def main():
         print(f"Confidence (Normal)   : {normal_prob * 100:.2f}%")
         print(f"LSD Prob              : {lsd_prob * 100:.2f}%")
         print("\n[i] Status: No nodular lesions characteristic of LSD detected.")
+
+    if args.gradcam:
+        out_cam = generate_cli_gradcam(args.image, output_path=args.out_cam)
+        if out_cam:
+            print(f"\n🔥 Grad-CAM Heatmap   : Saved to '{out_cam}'")
+
     print("=" * 65)
 
 if __name__ == "__main__":
