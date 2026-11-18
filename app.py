@@ -211,7 +211,15 @@ I18N = {
         "gradcam_insight_normal": "✅ Diffuse, low-intensity activations confirm the absence of focal nodular lesion clusters on healthy bovine dermis.",
         "gradcam_settings": "🛠️ Heatmap Visualization Settings",
         "gradcam_alpha": "Overlay Transparency (Alpha):",
-        "gradcam_colormap": "Color Palette:"
+        "gradcam_colormap": "Color Palette:",
+        "pdf_report_title": "📑 Official Veterinary Clinical Diagnostic Certificate",
+        "pdf_report_desc": "Generate and download a certified 1-page veterinary clinical report containing the cattle photograph, Grad-CAM lesion heatmap, diagnostic metrics, biosecurity protocols, and helpline contacts.",
+        "btn_download_pdf": "📥 Download Official PDF Clinical Report",
+        "pdf_custom_title": "📝 Customize Report Metadata (Optional)",
+        "pdf_label_tag": "Animal Tag / Ear Tag ID:",
+        "pdf_label_owner": "Owner / Dairy Farm Name:",
+        "pdf_label_location": "Location / District:",
+        "pdf_label_doc": "Examining Officer / Clinician:"
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -284,7 +292,15 @@ I18N = {
         "gradcam_insight_normal": "✅ ಚರ್ಮದ ಮೇಲೆ ಯಾವುದೇ ಗಂಟುಗಳಿಲ್ಲದಿರುವುದನ್ನು ಏಕರೂಪದ ಕಡಿಮೆ ತೀವ್ರತೆಯ ಶಾಖ ನಕ್ಷೆ ದೃಢೀಕರಿಸುತ್ತದೆ.",
         "gradcam_settings": "🛠️ ಹೀಟ್‌ಮ್ಯಾಪ್ ಪ್ರದರ್ಶನ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
         "gradcam_alpha": "ಓವರ್‌ಲೇ ಪಾರದರ್ಶಕತೆ (Alpha):",
-        "gradcam_colormap": "ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್:"
+        "gradcam_colormap": "ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್:",
+        "pdf_report_title": "📑 ಅಧಿಕೃತ ಪಶುವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು PDF ವರದಿ",
+        "pdf_report_desc": "ಹಸುವಿನ ಫೋಟೋ, Grad-CAM ಶಾಖ ನಕ್ಷೆ, ರೋಗದ ವಿವರಗಳು ಮತ್ತು ಚಿಕಿತ್ಸಾ ಮಾರ್ಗಸೂಚಿಗಳನ್ನು ಒಳಗೊಂಡ ಅಧಿಕೃತ 1-ಪುಟದ PDF ಪ್ರಮಾಣಪತ್ರವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "btn_download_pdf": "📥 ಕ್ಲಿನಿಕಲ್ ರೋಗನಿರ್ಣಯ PDF ಪ್ರಮಾಣಪತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+        "pdf_custom_title": "📝 ಪ್ರಮಾಣಪತ್ರದ ವಿವರಗಳನ್ನು ಬದಲಾಯಿಸಿ (ಐಚ್ಛಿಕ)",
+        "pdf_label_tag": "ಹಸುವಿನ ಟ್ಯಾಗ್ / ಕಿವಿ ಟ್ಯಾಗ್ ಸಂಖ್ಯೆ:",
+        "pdf_label_owner": "ಮಾಲೀಕರು / ಡೈರಿ ಫಾರ್ಮ್ ಹೆಸರು:",
+        "pdf_label_location": "ಸ್ಥಳ / ಜಿಲ್ಲೆ:",
+        "pdf_label_doc": "ಪರೀಕ್ಷಿಸಿದ ಅಧಿಕಾರಿ / ವೈದ್ಯರು:"
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -357,7 +373,15 @@ I18N = {
         "gradcam_insight_normal": "✅ त्वचा पर गांठों की अनुपस्थिति की पुष्टि एक समान कम सक्रियता द्वारा होती है।",
         "gradcam_settings": "🛠️ हीटमैप विज़ुअलाइज़ेशन सेटिंग्स",
         "gradcam_alpha": "ओवरले पारदर्शिता (Alpha):",
-        "gradcam_colormap": "रंग पैलेट:"
+        "gradcam_colormap": "रंग पैलेट:",
+        "pdf_report_title": "📑 आधिकारिक पशु चिकित्सा नैदानिक प्रमाणपत्र एवं PDF रिपोर्ट",
+        "pdf_report_desc": "मवेशी की तस्वीर, Grad-CAM हीटमैप, नैदानिक मेट्रिक्स, बायोसिक्योरिटी प्रोटोकॉल और हेल्पलाइन से युक्त आधिकारिक 1-पेज का PDF प्रमाणपत्र डाउनलोड करें।",
+        "btn_download_pdf": "📥 आधिकारिक PDF क्लिनिकल रिपोर्ट डाउनलोड करें",
+        "pdf_custom_title": "📝 रिपोर्ट विवरण अनुकूलित करें (वैकल्पिक)",
+        "pdf_label_tag": "पशु टैग / ईयर टैग संख्या:",
+        "pdf_label_owner": "मालिक / डेयरी फार्म का नाम:",
+        "pdf_label_location": "स्थान / जिला:",
+        "pdf_label_doc": "परीक्षण अधिकारी / चिकित्सक:"
     }
 }
 
@@ -659,6 +683,50 @@ with tab_demo:
                 st.info(f"💡 **Clinical XAI Insight:** {t['gradcam_insight_lsd']}")
             else:
                 st.info(f"💡 **Clinical XAI Insight:** {t['gradcam_insight_normal']}")
+
+        # One-Click PDF Clinical Report Download Action
+        st.markdown("---")
+        st.markdown(f"### {t['pdf_report_title']}")
+        st.markdown(t["pdf_report_desc"])
+
+        with st.expander(f"{t['pdf_custom_title']}", expanded=False):
+            c_meta1, c_meta2 = st.columns(2)
+            with c_meta1:
+                rep_tag = st.text_input(t["pdf_label_tag"], value="COW-TAG-8421", key="pdf_animal_id")
+                rep_owner = st.text_input(t["pdf_label_owner"], value="Karnataka Milk Federation (KMF) Member", key="pdf_farmer")
+            with c_meta2:
+                rep_loc = st.text_input(t["pdf_label_location"], value="Haveri / Karnataka, India", key="pdf_location")
+                rep_doc = st.text_input(t["pdf_label_doc"], value="Dr. Veterinary Medical Officer", key="pdf_doc")
+
+        from clinical_report import generate_clinical_pdf
+        import datetime
+
+        pdf_bytes = generate_clinical_pdf(
+            raw_image=input_image,
+            gradcam_image=cam_overlay if (cam_overlay is not None) else None,
+            is_lsd=is_lsd,
+            confidence=confidence,
+            lsd_prob=lsd_prob,
+            normal_prob=normal_prob,
+            animal_id=rep_tag,
+            farmer_name=rep_owner,
+            location=rep_loc,
+            arch_name=f"{selected_model_name} CNN ({current_model_info['Test Accuracy']}% Benchmark Acc)"
+        )
+
+        now_ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+        pdf_file_name = f"LSD_Clinical_Report_{rep_tag}_{now_ts}.pdf"
+
+        col_dl, col_space = st.columns([1.5, 2])
+        with col_dl:
+            st.download_button(
+                label=t["btn_download_pdf"],
+                data=pdf_bytes,
+                file_name=pdf_file_name,
+                mime="application/pdf",
+                type="primary",
+                key="btn_dl_pdf_report"
+            )
 
 # ----------------- TAB 2: AI VETERINARY CHATBOT & CHART BOT -----------------
 with tab_chat:

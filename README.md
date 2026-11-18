@@ -12,6 +12,7 @@ An end-to-end deep learning system and interactive diagnostic web application fo
    - Real-time diagnostic evaluation of uploaded cow photos or preloaded clinical samples.
    - Outputs predicted class (`Positive for LSD` vs. `Normal / Healthy Skin`), confidence score, and interactive probability charts.
    - **🔥 Grad-CAM Visual Heatmaps (Explainable AI):** Generates gradient-weighted class activation maps to visually localize nodular lesions directly on the cow's dermis, eliminating black-box opacity.
+   - **📑 Downloadable PDF Clinical Reports (`clinical_report.py`):** Generates certified 1-page A4 veterinary diagnostic certificates complete with cattle photograph, Grad-CAM attention heatmap, ear tag ID, confidence metrics, biosecurity action plan, and emergency helpline (`1962`).
    - Automated clinical veterinary recommendation guidelines based on diagnostic output.
 
 2. **🤖 Dr. Bovine AI Veterinary Chatbot & Chart Bot:**
@@ -76,10 +77,13 @@ streamlit run app.py
 ```
 Open your browser at `http://localhost:8501`.
 
-### 4. Run CLI Predictions with Grad-CAM Heatmaps
+### 4. Run CLI Predictions with Grad-CAM & PDF Export
 ```bash
 # Test on an infected cow image and generate Grad-CAM lesion heatmap
 python predict.py assets/Lumpy-Skin-Disease.jpg --gradcam
+
+# Generate official PDF clinical diagnostic certificate
+python predict.py assets/Lumpy-Skin-Disease.jpg --pdf report.pdf --animal-id COW-9421
 
 # Test on a healthy cattle control
 python predict.py assets/Normal-Skin-Sample.jpg

@@ -143,6 +143,8 @@ def main():
     parser.add_argument("--weights", default=None, help="Optional path to trained .h5 weights")
     parser.add_argument("--gradcam", action="store_true", help="Generate and save Grad-CAM explainability heatmap overlay")
     parser.add_argument("--out-cam", default="gradcam_result.jpg", help="Output file path for Grad-CAM overlay image")
+    parser.add_argument("--pdf", default=None, help="Generate official PDF clinical diagnostic certificate (e.g. --pdf report.pdf)")
+    parser.add_argument("--animal-id", default="COW-TAG-CLI", help="Animal identification tag for clinical report")
     args = parser.parse_args()
 
     acc, loss = BENCHMARK_ACCURACIES[args.model.lower()]
@@ -170,10 +172,29 @@ def main():
         print(f"LSD Prob              : {lsd_prob * 100:.2f}%")
         print("\n[i] Status: No nodular lesions characteristic of LSD detected.")
 
-    if args.gradcam:
+    if args.gradcam or args.pdf:
         out_cam = generate_cli_gradcam(args.image, output_path=args.out_cam)
-        if out_cam:
+        if out_cam and args.gradcam:
             print(f"\n🔥 Grad-CAM Heatmap   : Saved to '{out_cam}'")
+
+    if args.pdf:
+        from clinical_report import generate_clinical_pdf
+        cam_img = None
+        if os.path.exists(args.out_cam):
+            cam_img = Image.open(args.out_cam)
+        pdf_bytes = generate_clinical_pdf(
+            raw_image=Image.open(args.image),
+            gradcam_image=cam_img,
+            is_lsd=is_lsd,
+            confidence=max(lsd_prob, normal_prob) * 100.0,
+            lsd_prob=lsd_prob,
+            normal_prob=normal_prob,
+            animal_id=args.animal_id,
+            arch_name=f"{args.model.upper()} CNN ({acc}% Benchmark Acc)"
+        )
+        with open(args.pdf, "wb") as f:
+            f.write(pdf_bytes)
+        print(f"📑 PDF Clinical Report: Saved to '{args.pdf}'")
 
     print("=" * 65)
 
