@@ -73,7 +73,7 @@ I18N = {
         "title": "🐄 Automatic Detection of Lumpy Skin Disease (LSD)",
         "subtitle": "Deep Learning Transfer Learning Benchmarks, Clinical Visual Analysis, and Diagnostic Assistant",
         "tab_demo": "🔬 Interactive Diagnosis",
-        "tab_chat": "💬 Text Assistant (Q&A)",
+        "tab_chat": "🤖 AI Chatbot & Chart Bot",
         "tab_benchmarks": "📊 Model Benchmarks & Comparison",
         "tab_papers": "📚 Research Papers & Clinical Context",
         "sidebar_title": "LSD Detector AI",
@@ -115,15 +115,19 @@ I18N = {
         "normal_step_1": "1. **Daily Inspection:** Inspect cattle daily for skin nodules, fever, or swelling.",
         "normal_step_2": "2. **Vaccination:** Ensure scheduled annual homologous Neethling strain vaccination.",
         "normal_step_3": "3. **Sanitation:** Maintain clean barn environments and proper drainage to minimize insect breeding.",
-        "chat_header": "💬 AI Veterinary & Research Assistant",
-        "chat_desc": "Ask any questions about Lumpy Skin Disease, symptoms, differential diagnosis, veterinary care, or deep learning models.",
-        "chat_welcome": "👋 Hello! I am your AI assistant for Lumpy Skin Disease (LSD). Ask me anything in English, Kannada (ಕನ್ನಡ), or Hindi (हिन्दी)!",
-        "chat_input": "Type your question here (e.g., 'What are the symptoms?', 'How does it spread?')...",
-        "quick_topics": "Quick Topics:",
+        "chat_header": "🤖 Dr. Bovine AI Chatbot & Chart Bot",
+        "chat_desc": "Ask any questions about Lumpy Skin Disease, symptoms, differential diagnosis, veterinary care, or generate interactive model & transmission charts on demand.",
+        "chat_welcome": "👋 Hello! I am Dr. Bovine AI, your veterinary chatbot & interactive chart generator. Ask me questions or request visual charts (e.g. 'Show accuracy chart', 'Plot vectors') in English, Kannada (ಕನ್ನಡ), or Hindi (हिन्दी)!",
+        "chat_input": "Ask a question or request a chart (e.g., 'What are symptoms?', 'Show accuracy chart', 'Plot vectors')...",
+        "quick_topics": "Quick Topics & Chart Generators:",
         "btn_symp": "🌡️ Symptoms",
         "btn_trans": "🦟 Transmission",
         "btn_treat": "💊 Treatment & Care",
         "btn_models": "🤖 AI Models",
+        "btn_chart_acc": "📊 Accuracy Chart",
+        "btn_chart_vectors": "🥧 Vector Breakdown",
+        "btn_chart_loss": "📉 Model Loss Curve",
+        "btn_chart_eff": "⚡ Efficiency Frontier",
         "session_label": "👤 Authenticated Session",
         "switch_account": "🔒 Auth Portal / Sign In (Port 5173)"
     },
@@ -132,7 +136,7 @@ I18N = {
         "title": "🐄 ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಸ್ವಯಂಚಾಲಿತ ಪತ್ತೆ",
         "subtitle": "ಡೀಪ್ ಲರ್ನಿಂಗ್ ವರ್ಗಾವಣೆ ಕಲಿಕೆ, ಕ್ಲಿನಿಕಲ್ ದೃಶ್ಯ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪಶುವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಸಹಾಯಕ",
         "tab_demo": "🔬 ಸಂವಾದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ",
-        "tab_chat": "💬 ಪಠ್ಯ ಸಹಾಯಕ (ಪ್ರಶ್ನೋತ್ತರ)",
+        "tab_chat": "🤖 AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್",
         "tab_benchmarks": "📊 ಮಾದರಿ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳು ಮತ್ತು ಹೋಲಿಕೆ",
         "tab_papers": "📚 ಸಂಶೋಧನಾ ಪ್ರಬಂಧಗಳು ಮತ್ತು ಕ್ಲಿನಿಕಲ್ ಮಾಹಿತಿ",
         "sidebar_title": "LSD ಡಿಟೆಕ್ಟರ್ AI",
@@ -174,15 +178,19 @@ I18N = {
         "normal_step_1": "1. **ದೈನಂದಿನ ತಪಾಸಣೆ:** ಹಸುವಿನ ಮುಖ, ಕುತ್ತಿಗೆ ಮತ್ತು ಕೆಚ್ಚಲಿನಲ್ಲಿ ಗಂಟುಗಳಿವೆಯೇ ಎಂದು ಪ್ರತಿದಿನ ಗಮನಿಸಿ.",
         "normal_step_2": "2. **ಲಸಿಕೆ:** ವರ್ಷಕ್ಕೊಮ್ಮೆ ಹೋಮೋಲೋಗಸ್ ಗೋಟ್‌ಪಾಕ್ಸ್ ಅಥವಾ ನೀತ್ಲಿಂಗ್ ಲಸಿಕೆ ಹಾಕಿಸಿ.",
         "normal_step_3": "3. **ಸ್ವಚ್ಛತೆ:** ಕೊಟ್ಟಿಗೆಯನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
-        "chat_header": "💬 AI ಪಶುವೈದ್ಯಕೀಯ ಸಹಾಯಕ (ಕನ್ನಡ)",
-        "chat_desc": "ಚರ್ಮ ಗಂಟು ರೋಗ, ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಡೀಪ್ ಲರ್ನಿಂಗ್ ಮಾದರಿಗಳ ಬಗ್ಗೆ ಕನ್ನಡದಲ್ಲಿ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ.",
-        "chat_welcome": "👋 ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) AI ಸಹಾಯಕ. ನೀವು ಲಕ್ಷಣಗಳು, ಹರಡುವಿಕೆ ಮತ್ತು ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಬಹುದು.",
-        "chat_input": "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ (ಉದಾಹರಣೆಗೆ: 'ಲಕ್ಷಣಗಳೇನು?', 'ಚಿಕಿತ್ಸೆ ಹೇಗೆ?')...",
-        "quick_topics": "ತ್ವರಿತ ವಿಷಯಗಳು:",
+        "chat_header": "🤖 ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್",
+        "chat_desc": "ಚರ್ಮ ಗಂಟು ರೋಗ, ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ AI ಮಾದರಿಗಳು ಮತ್ತು ಹರಡುವಿಕೆಯ ನಕ್ಷೆಗಳನ್ನು (Charts) ತಕ್ಷಣ ಪಡೆಯಲು ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ.",
+        "chat_welcome": "👋 ನಮಸ್ಕಾರ! ನಾನು ಡಾ. ಬೋವೈನ್ AI, ನಿಮ್ಮ ಪಶುವೈದ್ಯಕೀಯ ಚಾಟ್‌ಬಾಟ್ ಮತ್ತು ನಕ್ಷೆ (Chart) ಜನರೇಟರ್. ನೀವು ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ AI ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು!",
+        "chat_input": "ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ನಕ್ಷೆ ವಿನಂತಿಸಿ (ಉದಾ: 'ಲಕ್ಷಣಗಳೇನು?', 'ನಿಖರತೆ ನಕ್ಷೆ ತೋರಿಸಿ')...",
+        "quick_topics": "ತ್ವರಿತ ವಿಷಯಗಳು ಮತ್ತು ನಕ್ಷೆಗಳು:",
         "btn_symp": "🌡️ ರೋಗದ ಲಕ್ಷಣಗಳು",
         "btn_trans": "🦟 ರೋಗ ಹರಡುವಿಕೆ",
         "btn_treat": "💊 ಚಿಕಿತ್ಸೆ ಮತ್ತು ಆರೈಕೆ",
         "btn_models": "🤖 AI ಮಾದರಿಗಳು",
+        "btn_chart_acc": "📊 ನಿಖರತೆ ನಕ್ಷೆ",
+        "btn_chart_vectors": "🥧 ಹರಡುವಿಕೆ ನಕ್ಷೆ",
+        "btn_chart_loss": "📉 ನಷ್ಟ (Loss) ಗ್ರಾಫ್",
+        "btn_chart_eff": "⚡ ದಕ್ಷತೆ ನಕ್ಷೆ",
         "session_label": "👤 ದೃಢೀಕರಿಸಿದ ಬಳಕೆದಾರ",
         "switch_account": "🔒 ಲಾಗಿನ್ ಪೋರ್ಟಲ್ (Port 5173)"
     },
@@ -191,7 +199,7 @@ I18N = {
         "title": "🐄 लंपी त्वचा रोग (LSD) की स्वचालित पहचान",
         "subtitle": "डीप लर्निंग ट्रांसफर लर्निंग बेंचमार्क, क्लिनिकल दृश्य विश्लेषण और पशु चिकित्सा नैदानिक सहायक",
         "tab_demo": "🔬 इंटरैक्टिव निदान",
-        "tab_chat": "💬 चैट सहायक (प्रश्नोत्तर)",
+        "tab_chat": "🤖 AI चैटबॉट और चार्ट बॉट",
         "tab_benchmarks": "📊 मॉडल बेंचमार्क और तुलना",
         "tab_papers": "📚 शोध पत्र और संदर्भ",
         "sidebar_title": "LSD डिटेक्टर AI",
@@ -233,15 +241,19 @@ I18N = {
         "normal_step_1": "1. **दैनिक निरीक्षण:** गाय के शरीर, चेहरे और थन पर गांठों की नियमित जांच करें।",
         "normal_step_2": "2. **टीकाकरण:** समय पर गोटपॉक्स या नीथलिंग स्ट्रेन का टीका लगवाएं।",
         "normal_step_3": "3. **स्वच्छता:** बाड़े में साफ-सफाई रखें और पानी जमा न होने दें।",
-        "chat_header": "💬 AI पशु चिकित्सा सहायक (हिन्दी)",
-        "chat_desc": "लंपी त्वचा रोग, लक्षण, उपचार या डीप लर्निंग मॉडल के बारे में कोई भी प्रश्न हिन्दी में पूछें।",
-        "chat_welcome": "👋 नमस्ते! मैं लंपी त्वचा रोग (LSD) AI सहायक हूँ। आप मुझसे लक्षण, प्रसार और उपचार के बारे में कोई भी सवाल पूछ सकते हैं।",
-        "chat_input": "अपना प्रश्न यहाँ लिखें (जैसे: 'लक्षण क्या हैं?', 'इलाज कैसे करें?')...",
-        "quick_topics": "त्वरित विषय:",
+        "chat_header": "🤖 डॉ. बोवाइन AI चैटबॉट एवं चार्ट बॉट",
+        "chat_desc": "लंपी त्वचा रोग, लक्षण, उपचार या डीप लर्निंग मॉडल एवं रोग प्रसार के इंटरैक्टिव चार्ट तुरंत प्राप्त करने के लिए पूछें।",
+        "chat_welcome": "👋 नमस्ते! मैं डॉ. बोवाइन AI, आपका पशु चिकित्सा चैटबॉट एवं इंटरैक्टिव चार्ट जनरेटर। आप मुझसे लक्षण, उपचार या चार्ट (जैसे 'सटीकता चार्ट दिखाओ') के बारे में पूछ सकते हैं!",
+        "chat_input": "प्रश्न पूछें या चार्ट का अनुरोध करें (जैसे: 'लक्षण क्या हैं?', 'सटीकता चार्ट दिखाओ')...",
+        "quick_topics": "त्वरित विषय एवं चार्ट जनरेटर:",
         "btn_symp": "🌡️ रोग के लक्षण",
         "btn_trans": "🦟 रोग का प्रसार",
         "btn_treat": "💊 उपचार और देखभाल",
         "btn_models": "🤖 AI मॉडल",
+        "btn_chart_acc": "📊 सटीकता चार्ट",
+        "btn_chart_vectors": "🥧 रोग प्रसार चार्ट",
+        "btn_chart_loss": "📉 लॉस कर्व",
+        "btn_chart_eff": "⚡ दक्षता चार्ट",
         "session_label": "👤 सत्यापित उपयोगकर्ता",
         "switch_account": "🔒 लॉगिन पोर्टल (Port 5173)"
     }
@@ -516,10 +528,91 @@ with tab_demo:
                 {t['normal_step_3']}
                 """)
 
-# ----------------- TAB 2: TEXT ASSISTANT (CHAT) -----------------
+# ----------------- TAB 2: AI VETERINARY CHATBOT & CHART BOT -----------------
 with tab_chat:
     st.subheader(t["chat_header"])
     st.markdown(t["chat_desc"])
+
+    # Chatbot Modes and Controls
+    col_mode, col_clear = st.columns([3, 1])
+    with col_mode:
+        bot_modes = {
+            "en": ["🤖 Chatbot & In-Chat Chart Bot", "🩺 Interactive Symptom Checker", "📊 Interactive Chart Studio"],
+            "kn": ["🤖 ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್", "🩺 ಸಂವಾದಾತ್ಮಕ ರೋಗಲಕ್ಷಣ ತಪಾಸಣೆ", "📊 ಸಂವಾದಾತ್ಮಕ ಚಾರ್ಟ್ ಸ್ಟುಡಿಯೋ"],
+            "hi": ["🤖 चैटबॉट एवं इन-चैट चार्ट बॉट", "🩺 इंटरैक्टिव लक्षण परीक्षक", "📊 इंटरैक्टिव चार्ट स्टूडियो"]
+        }
+        active_modes = bot_modes.get(t["lang_code"], bot_modes["en"])
+        selected_mode = st.radio("🤖 Mode:", active_modes, horizontal=True)
+
+    with col_clear:
+        if st.button("🗑️ Clear Chat / ಮರುಹೊಂದಿಸಿ / रीसेट", key="btn_clear_chat"):
+            st.session_state.messages = [
+                {"role": "assistant", "content": t["chat_welcome"]}
+            ]
+            st.rerun()
+
+    # Reusable Chart Figure Generator for in-chat and studio charts
+    def create_chart_figure(chart_type):
+        df_bench = pd.DataFrame(MODEL_BENCHMARKS)
+        if chart_type == "accuracy":
+            fig = px.bar(
+                df_bench,
+                x="Architecture",
+                y="Test Accuracy",
+                color="Test Accuracy",
+                text="Test Accuracy",
+                color_continuous_scale="Tealgrn",
+                title="🎯 CNN Architectures - Benchmark Test Accuracy (%)"
+            )
+            fig.update_traces(texttemplate='%{text:.2f}%', textposition='outside')
+            fig.update_layout(yaxis_range=[50, 100], height=380, margin=dict(l=20, r=20, t=40, b=20))
+            return fig
+        elif chart_type == "loss":
+            fig = px.line(
+                df_bench.sort_values(by="Test Loss"),
+                x="Architecture",
+                y="Test Loss",
+                markers=True,
+                title="📉 Model Inference Test Loss (Lower is Better)"
+            )
+            fig.update_layout(height=350, margin=dict(l=20, r=20, t=40, b=20))
+            return fig
+        elif chart_type == "vectors":
+            df_vectors = pd.DataFrame({
+                "Transmission Vector": ["Biting Stable Flies (Stomoxys)", "Mosquitoes (Aedes/Culex)", "Ticks (Rhipicephalus)", "Direct Contact & Saliva"],
+                "Estimated Transmission Share (%)": [52, 28, 14, 6]
+            })
+            fig = px.pie(
+                df_vectors,
+                names="Transmission Vector",
+                values="Estimated Transmission Share (%)",
+                color_discrete_sequence=px.colors.sequential.RdBu,
+                title="🦟 Mechanical Vector Transmission Distribution"
+            )
+            fig.update_layout(height=380, margin=dict(l=20, r=20, t=40, b=20))
+            return fig
+        elif chart_type == "efficiency":
+            df_scatter = pd.DataFrame([
+                {"Model": "MobileNetV2", "Params (Millions)": 2.2, "Accuracy": 94.16, "Speed": "Ultra-Fast"},
+                {"Model": "DenseNet-121", "Params (Millions)": 7.0, "Accuracy": 93.43, "Speed": "Fast"},
+                {"Model": "Xception", "Params (Millions)": 20.8, "Accuracy": 91.97, "Speed": "Moderate"},
+                {"Model": "VGG19", "Params (Millions)": 143.6, "Accuracy": 89.78, "Speed": "Heavyweight"},
+                {"Model": "InceptionV3", "Params (Millions)": 21.8, "Accuracy": 86.13, "Speed": "Moderate"},
+                {"Model": "ResNet50", "Params (Millions)": 23.5, "Accuracy": 60.58, "Speed": "Moderate"},
+            ])
+            fig = px.scatter(
+                df_scatter,
+                x="Params (Millions)",
+                y="Accuracy",
+                color="Model",
+                size="Accuracy",
+                text="Model",
+                title="⚡ Efficiency Frontier: Model Parameters vs. Accuracy"
+            )
+            fig.update_traces(textposition='top center')
+            fig.update_layout(height=400, margin=dict(l=20, r=20, t=40, b=20))
+            return fig
+        return None
 
     # Multilingual FAQ Knowledge Base
     FAQ_RESPONSES = {
@@ -597,65 +690,244 @@ with tab_chat:
     cur_lang_code = t["lang_code"]
     faq = FAQ_RESPONSES.get(cur_lang_code, FAQ_RESPONSES["en"])
 
-    # Chat session initialization
-    if "messages" not in st.session_state:
-        st.session_state.messages = [
-            {"role": "assistant", "content": t["chat_welcome"]}
-        ]
+    # ---------------- MODE 2: INTERACTIVE SYMPTOM CHECKER ----------------
+    if selected_mode == active_modes[1]:
+        st.markdown("""
+        <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+            <h4 style="margin-top: 0; color: #1E293B;">🩺 Veterinary Triage & Clinical Symptom Checker</h4>
+            <p style="font-size: 0.9rem; color: #64748B;">Answer these 5 quick questions about the cow under observation to compute an instant clinical risk index:</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-    # Pre-set Question Buttons in Chosen Language
-    st.markdown(f"**{t['quick_topics']}**")
-    quick_cols = st.columns(4)
-    with quick_cols[0]:
-        if st.button(t["btn_symp"], key="btn_symp"):
-            st.session_state.messages.append({"role": "user", "content": t["btn_symp"]})
-            st.session_state.messages.append({"role": "assistant", "content": faq["symptoms"]})
-    with quick_cols[1]:
-        if st.button(t["btn_trans"], key="btn_trans"):
-            st.session_state.messages.append({"role": "user", "content": t["btn_trans"]})
-            st.session_state.messages.append({"role": "assistant", "content": faq["transmission"]})
-    with quick_cols[2]:
-        if st.button(t["btn_treat"], key="btn_treat"):
-            st.session_state.messages.append({"role": "user", "content": t["btn_treat"]})
-            st.session_state.messages.append({"role": "assistant", "content": faq["treatment"]})
-    with quick_cols[3]:
-        if st.button(t["btn_models"], key="btn_models"):
-            st.session_state.messages.append({"role": "user", "content": t["btn_models"]})
-            st.session_state.messages.append({"role": "assistant", "content": faq["models"]})
+        with st.form("symptom_triage_form"):
+            c1, c2 = st.columns(2)
+            with c1:
+                q_fever = st.radio("1. Has the cow had a high fever (>104°F / 40°C) recently? (ಅಧಿಕ ಜ್ವರ? / तेज बुखार?)", ["No", "Yes"], index=0)
+                q_nodules = st.radio("2. Are there firm round lumps (2-5cm) on head/neck/body? (ಚರ್ಮದಲ್ಲಿ ಗಂಟುಗಳಿವೆಯೇ? / त्वचा पर गांठें?)", ["No", "Yes"], index=0)
+                q_lymph = st.radio("3. Are superficial lymph nodes visibly swollen? (ದುಗ್ಧರಸ ಗ್ರಂಥಿಗಳ ಊತ? / ग्रंथियों में सूजन?)", ["No", "Yes"], index=0)
+            with c2:
+                q_discharge = st.radio("4. Is there excessive salivation or eye/nasal discharge? (ಜೊಲ್ಲು/ಕಣ್ಣೀರು ಸುರಿಯುವುದೇ? / लार व पानी बहना?)", ["No", "Yes"], index=0)
+                q_milk = st.radio("5. Has there been a sudden drop in daily milk yield? (ಹಾಲು ಉತ್ಪಾದನೆ ಇಳಿಕೆಯಾಗಿದೆಯೇ? / दूध में अचानक गिरावट?)", ["No", "Yes"], index=0)
+            
+            triage_submitted = st.form_submit_button("🔍 Calculate Clinical Risk / ರೋಗ ಅಪಾಯದ ಮೌಲ್ಯಮಾಪನ / जोखिम की जांच करें", type="primary")
 
-    # Render chat messages
-    for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-
-    # Chat input box
-    user_query = st.chat_input(t["chat_input"])
-    if user_query:
-        st.session_state.messages.append({"role": "user", "content": user_query})
-        with st.chat_message("user"):
-            st.markdown(user_query)
-
-        # Keyword mapping for multilingual queries
-        q_lower = user_query.lower()
-        if any(w in q_lower for w in ["symptom", "sign", "lump", "nodule", "fever", "ಲಕ್ಷಣ", "ಗಂಟು", "ಜ್ವರ", "लक्षण", "गांठ", "बुखार"]):
-            reply = faq["symptoms"]
-        elif any(w in q_lower for w in ["spread", "transmit", "mosquito", "fly", "tick", "ಹರಡು", "ಸೊಳ್ಳೆ", "ನೊಣ", "ಉಣ್ಣೆ", "फैल", "मक्खी", "मच्छर"]):
-            reply = faq["transmission"]
-        elif any(w in q_lower for w in ["treat", "cure", "medicine", "care", "ಚಿಕಿತ್ಸೆ", "ಔಷಧ", "ಆರೈಕೆ", "इलाज", "दवा", "उपचार"]):
-            reply = faq["treatment"]
-        elif any(w in q_lower for w in ["model", "mobilenet", "accuracy", "ಮಾದರಿ", "ನಿಖರತೆ", "मॉडल", "सटीकता"]):
-            reply = faq["models"]
-        else:
-            if cur_lang_code == "kn":
-                reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nಈ ವ್ಯವಸ್ಥೆಯು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ ಮತ್ತು ಸಂಶೋಧನೆಗಾಗಿ ಸಿದ್ಧವಾಗಿದೆ. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು**\n- **ರೋಗ ಹರಡುವಿಕೆ ಮತ್ತು ತಡೆಗಟ್ಟುವಿಕೆ**\n- **ಪಶುವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆ**\n- **AI ಡೀಪ್ ಲರ್ನಿಂಗ್ ಮಾದರಿಗಳು** ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಬಹುದು."
-            elif cur_lang_code == "hi":
-                reply = f"धन्यवाद! आपने **'{user_query}'** के बारे में पूछा।\n\nयह प्रणाली लंपी त्वचा रोग (LSD) की पहचान और शोध के लिए समर्पित है। आप:\n- **रोग के लक्षण**\n- **रोग का प्रसार और रोकथाम**\n- **पशु चिकित्सा उपचार**\n- **AI डीप लर्निंग मॉडल** के बारे में पूछ सकते हैं।"
+        if triage_submitted:
+            score = sum([1 for q in [q_fever, q_nodules, q_lymph, q_discharge, q_milk] if q == "Yes"])
+            
+            if score >= 3 or q_nodules == "Yes":
+                st.error(f"""
+                ### 🚨 HIGH RISK: Suspected Lumpy Skin Disease ({score}/5 Signs Present)
+                **Immediate Veterinary Emergency Actions:**
+                1. **Strict Herd Isolation:** Immediately quarantine the cow in a dedicated dry shelter to halt viral propagation.
+                2. **Deploy Pyrethroid Insecticide:** Spray pen perimeter with pyrethroid repellents to eliminate biting flies (*Stomoxys*) and mosquitoes.
+                3. **Antipyretic / NSAID Therapy:** Administer veterinary Meloxicam (0.5 mg/kg) or Flunixin to control pyrexia (>40°C).
+                4. **Topical Antiseptic:** Apply Povidone-iodine (5%) spray on nodular lesions to stop secondary pyogenic infection.
+                5. **Call Emergency Helpline:** 📞 National Veterinary Helpline: **1962** (24x7 Toll-Free).
+                """)
+            elif score >= 1:
+                st.warning(f"""
+                ### ⚠️ MODERATE RISK: Early Clinical Vigilance Recommended ({score}/5 Signs Present)
+                **Observation Guidelines:**
+                - Isolate the cow for 48 hours and take rectal temperature twice daily.
+                - Watch for cutaneous nodules erupting on muzzle, neck, and inner thighs.
+                - Keep fresh water and electrolytes available.
+                """)
             else:
-                reply = f"Thank you for asking about **'{user_query}'**!\n\nYou can ask about:\n- **Clinical Signs & Symptoms**\n- **Vector Transmission & Prevention**\n- **Veterinary Protocols & Supportive Care**\n- **Deep Learning Model Performance (MobileNetV2, etc.)**"
+                st.success("""
+                ### ✅ LOW RISK: No Primary Symptoms Detected (0/5 Signs Present)
+                - Continue regular daily herd inspection and annual preventative homologous goatpox/LSD vaccination.
+                """)
 
-        st.session_state.messages.append({"role": "assistant", "content": reply})
-        with st.chat_message("assistant"):
-            st.markdown(reply)
+    # ---------------- MODE 3: GENERATE MODEL & DISEASE CHARTS ----------------
+    elif selected_mode == active_modes[2]:
+        st.markdown("### 📊 Interactive Chart Studio")
+        st.markdown("Generate interactive visual charts and statistical comparisons on deep learning models and disease transmission:")
+
+        chart_choice = st.selectbox(
+            "Select Chart to Generate:",
+            [
+                "1. CNN Architectures Test Accuracy Comparison",
+                "2. Model Parameter Complexity vs Accuracy (Efficiency Frontier)",
+                "3. Model Inference Loss Comparison",
+                "4. Primary LSD Vector Transmission Distribution"
+            ]
+        )
+
+        if "Accuracy Comparison" in chart_choice:
+            fig_gen = create_chart_figure("accuracy")
+            st.plotly_chart(fig_gen, width="stretch")
+        elif "Complexity vs Accuracy" in chart_choice:
+            fig_scatter = create_chart_figure("efficiency")
+            st.plotly_chart(fig_scatter, width="stretch")
+        elif "Inference Loss" in chart_choice:
+            fig_loss = create_chart_figure("loss")
+            st.plotly_chart(fig_loss, width="stretch")
+        elif "Vector Transmission" in chart_choice:
+            fig_pie = create_chart_figure("vectors")
+            st.plotly_chart(fig_pie, width="stretch")
+
+    # ---------------- MODE 1: CONVERSATIONAL Q&A & IN-CHAT CHART BOT ----------------
+    else:
+        # Chat session initialization
+        if "messages" not in st.session_state:
+            st.session_state.messages = [
+                {"role": "assistant", "content": t["chat_welcome"]}
+            ]
+
+        # Row 1: Knowledge Topics
+        st.markdown(f"**{t['quick_topics']}**")
+        quick_cols_1 = st.columns(4)
+        with quick_cols_1[0]:
+            if st.button(t["btn_symp"], key="btn_symp"):
+                st.session_state.messages.append({"role": "user", "content": t["btn_symp"]})
+                st.session_state.messages.append({"role": "assistant", "content": faq["symptoms"]})
+                st.rerun()
+        with quick_cols_1[1]:
+            if st.button(t["btn_trans"], key="btn_trans"):
+                st.session_state.messages.append({"role": "user", "content": t["btn_trans"]})
+                st.session_state.messages.append({"role": "assistant", "content": faq["transmission"]})
+                st.rerun()
+        with quick_cols_1[2]:
+            if st.button(t["btn_treat"], key="btn_treat"):
+                st.session_state.messages.append({"role": "user", "content": t["btn_treat"]})
+                st.session_state.messages.append({"role": "assistant", "content": faq["treatment"]})
+                st.rerun()
+        with quick_cols_1[3]:
+            if st.button(t["btn_models"], key="btn_models"):
+                st.session_state.messages.append({"role": "user", "content": t["btn_models"]})
+                st.session_state.messages.append({"role": "assistant", "content": faq["models"]})
+                st.rerun()
+
+        # Row 2: Instant Chart Bot Triggers
+        quick_cols_2 = st.columns(4)
+        with quick_cols_2[0]:
+            if st.button(t["btn_chart_acc"], key="btn_chart_acc"):
+                chart_text = {
+                    "kn": "📊 **CNN ಮಾದರಿಗಳ ನಿಖರತೆಯ ನಕ್ಷೆ:** MobileNetV2 94.16% ನೊಂದಿಗೆ ಮೊದಲ ಸ್ಥಾನದಲ್ಲಿದೆ. ಕೆಳಗಿನ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಯನ್ನು ಪರಿಶೀಲಿಸಿ:",
+                    "hi": "📊 **CNN मॉडल सटीकता चार्ट:** MobileNetV2 94.16% सटीकता के साथ शीर्ष स्थान पर है। नीचे इंटरैक्टिव चार्ट देखें:",
+                    "en": "📊 **CNN Architecture Accuracy Chart:** Here is the comparative test accuracy. MobileNetV2 leads at 94.16% benchmark accuracy:"
+                }.get(cur_lang_code, "📊 **CNN Architecture Accuracy Chart:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_chart_acc"]})
+                st.session_state.messages.append({"role": "assistant", "content": chart_text, "chart": "accuracy"})
+                st.rerun()
+
+        with quick_cols_2[1]:
+            if st.button(t["btn_chart_vectors"], key="btn_chart_vectors"):
+                vec_text = {
+                    "kn": "🥧 **ರೋಗ ಹರಡುವ ವಾಹಕಗಳ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು (Stomoxys) ಶೇ. 52 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಹರಡುವಿಕೆಗೆ ಕಾರಣವಾಗಿವೆ.",
+                    "hi": "🥧 **रोग प्रसार वाहक चार्ट:** खून चूसने वाली मक्खियां (Stomoxys) 52% से अधिक प्रसार के लिए जिम्मेदार हैं।",
+                    "en": "🥧 **LSD Mechanical Transmission Vectors:** Biting stable flies (*Stomoxys calcitrans*) account for 52% of vector transmission:"
+                }.get(cur_lang_code, "🥧 **LSD Transmission Vectors Chart:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_chart_vectors"]})
+                st.session_state.messages.append({"role": "assistant", "content": vec_text, "chart": "vectors"})
+                st.rerun()
+
+        with quick_cols_2[2]:
+            if st.button(t["btn_chart_loss"], key="btn_chart_loss"):
+                loss_text = {
+                    "kn": "📉 **ಮಾದರಿ ಪರೀಕ್ಷಾ ನಷ್ಟ (Loss) ಗ್ರಾಫ್:** MobileNetV2 ಅತ್ಯಂತ ಕಡಿಮೆ ನಷ್ಟ (0.1671) ದಾಖಲಿಸಿದೆ.",
+                    "hi": "📉 **मॉडल परीक्षण हानि (Loss) कर्व:** MobileNetV2 का लॉस सबसे कम (0.1671) है।",
+                    "en": "📉 **Model Test Loss Comparison:** MobileNetV2 demonstrates superior convergence with the lowest test loss (0.1671):"
+                }.get(cur_lang_code, "📉 **Model Test Loss Comparison:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_chart_loss"]})
+                st.session_state.messages.append({"role": "assistant", "content": loss_text, "chart": "loss"})
+                st.rerun()
+
+        with quick_cols_2[3]:
+            if st.button(t["btn_chart_eff"], key="btn_chart_eff"):
+                eff_text = {
+                    "kn": "⚡ **ದಕ್ಷತೆ ನಕ್ಷೆ (Efficiency Frontier):** ಕೇವಲ 2.2M ಪ್ಯಾರಾಮೀಟರ್‌ಗಳೊಂದಿಗೆ MobileNetV2 ಹಗುರವಾದ ಅಂಚಿನ ಸಾಧನಗಳಿಗೆ ಅತ್ಯುತ್ತಮವಾಗಿದೆ.",
+                    "hi": "⚡ **दक्षता चार्ट (Efficiency Frontier):** केवल 2.2M पैरामीटर के साथ MobileNetV2 एज डिवाइस के लिए सबसे कुशल है।",
+                    "en": "⚡ **Efficiency Frontier (Complexity vs Accuracy):** With only ~2.2M parameters, MobileNetV2 strikes the optimal balance for edge inference:"
+                }.get(cur_lang_code, "⚡ **Efficiency Frontier:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_chart_eff"]})
+                st.session_state.messages.append({"role": "assistant", "content": eff_text, "chart": "efficiency"})
+                st.rerun()
+
+        # Render chat messages (including dynamic interactive charts)
+        for msg in st.session_state.messages:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+                if msg.get("chart"):
+                    c_fig = create_chart_figure(msg["chart"])
+                    if c_fig:
+                        st.plotly_chart(c_fig, width="stretch")
+
+        # Chat input box
+        user_query = st.chat_input(t["chat_input"])
+        if user_query:
+            st.session_state.messages.append({"role": "user", "content": user_query})
+            with st.chat_message("user"):
+                st.markdown(user_query)
+
+            # Keyword mapping for multilingual queries & chart generation
+            q_lower = user_query.lower()
+            chart_to_render = None
+
+            # 1. Chart Bot Intent Detection
+            if any(w in q_lower for w in ["chart", "graph", "plot", "ನಕ್ಷೆ", "ಗ್ರಾಫ್", "ಚಾರ್ಟ್", "चार्ट", "ग्राफ"]):
+                if any(w in q_lower for w in ["vector", "spread", "fly", "mosquito", "ಹರಡು", "ವಾಹಕ", "प्रसार"]):
+                    chart_to_render = "vectors"
+                    reply = {
+                        "kn": "📊 **ವಾಹಕಗಳ ವಿತರಣೆ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು ಮತ್ತು ಸೊಳ್ಳೆಗಳ ಪ್ರಭಾವದ ವಿಶ್ಲೇಷಣೆ ಇಲ್ಲಿದೆ:",
+                        "hi": "📊 **रोग प्रसार वाहक चार्ट:** मक्खियों और मच्छरों के प्रसार योगदान का विश्लेषण यहाँ है:",
+                        "en": "📊 **Transmission Vectors Chart:** Here is the breakdown of insect vector contributions to LSD transmission:"
+                    }.get(cur_lang_code, "📊 **Transmission Vectors Chart:**")
+                elif any(w in q_lower for w in ["loss", "ನಷ್ಟ", "लॉस"]):
+                    chart_to_render = "loss"
+                    reply = {
+                        "kn": "📉 **ಮಾದರಿ ನಷ್ಟದ (Loss) ಗ್ರಾಫ್:** MobileNetV2 0.1671 ನೊಂದಿಗೆ ಅತ್ಯಂತ ಕಡಿಮೆ ನಷ್ಟ ಹೊಂದಿದೆ:",
+                        "hi": "📉 **मॉडल परीक्षण हानि (Loss) चार्ट:** MobileNetV2 सबसे कम लॉस (0.1671) प्रदर्शित करता है:",
+                        "en": "📉 **Model Loss Chart:** Here is the comparative test loss curve across fine-tuned CNN models:"
+                    }.get(cur_lang_code, "📉 **Model Loss Chart:**")
+                elif any(w in q_lower for w in ["efficien", "param", "complex", "ದಕ್ಷತೆ", "ಪ್ಯಾರಾಮೀಟರ್", "दक्षता"]):
+                    chart_to_render = "efficiency"
+                    reply = {
+                        "kn": "⚡ **ದಕ್ಷತೆ ನಕ್ಷೆ (Parameters vs Accuracy):** MobileNetV2 ಕೇವಲ 2.2M ಪ್ಯಾರಾಮೀಟರ್‌ಗಳೊಂದಿಗೆ ಅತ್ಯುತ್ತಮ ಫಲಿತಾಂಶ ನೀಡುತ್ತದೆ:",
+                        "hi": "⚡ **दक्षता चार्ट (पैरामीटर्स बनाम सटीकता):** MobileNetV2 केवल 2.2M पैरामीटर्स के साथ सर्वाधिक कुशल है:",
+                        "en": "⚡ **Efficiency Frontier:** Scatter plot comparing model parameter footprint against test accuracy:"
+                    }.get(cur_lang_code, "⚡ **Efficiency Frontier:**")
+                else:
+                    chart_to_render = "accuracy"
+                    reply = {
+                        "kn": "📊 **CNN ಮಾದರಿಗಳ ನಿಖರತೆಯ ನಕ್ಷೆ:** MobileNetV2 94.16% ನಿಖರತೆಯೊಂದಿಗೆ ಅಗ್ರಸ್ಥಾನದಲ್ಲಿದೆ:",
+                        "hi": "📊 **CNN मॉडल सटीकता चार्ट:** MobileNetV2 94.16% सटीकता के साथ शीर्ष पर है:",
+                        "en": "📊 **CNN Architectures Accuracy Chart:** Here is the comparative test accuracy breakdown:"
+                    }.get(cur_lang_code, "📊 **CNN Architectures Accuracy Chart:**")
+
+            # 2. Domain & Clinical Intent Detection
+            elif any(w in q_lower for w in ["symptom", "sign", "lump", "nodule", "fever", "ಲಕ್ಷಣ", "ಗಂಟು", "ಜ್ವರ", "लक्षण", "गांठ", "बुखार"]):
+                reply = faq["symptoms"]
+            elif any(w in q_lower for w in ["spread", "transmit", "mosquito", "fly", "tick", "ಹರಡು", "ಸೊಳ್ಳೆ", "ನೊಣ", "ಉಣ್ಣೆ", "फैल", "मक्खी", "मच्छर"]):
+                reply = faq["transmission"]
+            elif any(w in q_lower for w in ["treat", "cure", "medicine", "care", "ಚಿಕಿತ್ಸೆ", "ಔಷಧ", "ಆರೈಕೆ", "इलाज", "दवा", "उपचार"]):
+                reply = faq["treatment"]
+            elif any(w in q_lower for w in ["model", "mobilenet", "accuracy", "ಮಾದರಿ", "ನಿಖರತೆ", "मॉडल", "सटीकता"]):
+                reply = faq["models"]
+                chart_to_render = "accuracy"
+            elif any(w in q_lower for w in ["helpline", "phone", "contact", "doctor", "ಸಹಾಯವಾಣಿ", "ಸಂಪರ್ಕ", "हेल्पलाइन"]):
+                reply = "### 📞 Emergency Veterinary Helplines\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- **OIE / DAHD Central Control Desk:** `011-23384190`"
+            elif any(w in q_lower for w in ["vaccin", "ಲಸಿಕೆ", "टीका", "shot"]):
+                reply = "### 💉 Vaccination Protocol\n- **Primary Vaccine:** Live attenuated Goat Pox / Homologous LSDV (Neethling strain).\n- **Dose:** 3ml subcutaneous injection annually before vector breeding season.\n- **Target Animals:** Healthy cattle > 4 months old."
+            else:
+                if cur_lang_code == "kn":
+                    reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nನಾನು ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು & ಚಿಕಿತ್ಸೆ**\n- **ತುರ್ತು ಸಹಾಯವಾಣಿ (1962)**\n- **ನಿಖರತೆ, ನಷ್ಟ, ವಾಹಕಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಗಳು (Charts)** ಬಗ್ಗೆ ಕೇಳಬಹುದು."
+                elif cur_lang_code == "hi":
+                    reply = f"धन्यवाद! आपने **'{user_query}'** के बारे में पूछा।\n\nमैं डॉ. बोवाइन AI चैटबॉट एवं चार्ट बॉट हूँ। आप मुझसे:\n- **रोग के लक्षण एवं उपचार**\n- **आपातकालीन हेल्पलाइन (1962)**\n- **सटीकता, लॉस और प्रसार के इंटरैक्टिव चार्ट** के बारे में पूछ सकते हैं।"
+                else:
+                    reply = f"Thank you for asking about **'{user_query}'**!\n\nI am Dr. Bovine AI Chatbot & Chart Bot. You can ask about:\n- **Clinical Signs, Symptoms & Treatment**\n- **Veterinary Protocols & Helplines (1962)**\n- **Interactive Charts (Type 'accuracy chart', 'vector chart', or 'loss graph')**"
+
+            resp_payload = {"role": "assistant", "content": reply}
+            if chart_to_render:
+                resp_payload["chart"] = chart_to_render
+
+            st.session_state.messages.append(resp_payload)
+            with st.chat_message("assistant"):
+                st.markdown(reply)
+                if chart_to_render:
+                    c_fig = create_chart_figure(chart_to_render)
+                    if c_fig:
+                        st.plotly_chart(c_fig, width="stretch")
 
 # ----------------- TAB 3: MODEL BENCHMARKS -----------------
 with tab_benchmarks:
