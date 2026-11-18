@@ -26,6 +26,9 @@ An end-to-end deep learning system and interactive diagnostic web application fo
 5. **🧠 Training & Fine-Tuning Pipeline (`train_model.py`):**
    - MobileNetV2 transfer learning pipeline with heavy data augmentation (rotations, crops, flips, brightness) fine-tuned on real clinical LSD images and healthy bovine controls.
 
+6. **🔐 Modern React Authentication App (`frontend/`):**
+   - Responsive split-panel **Sign In** and **Sign Up (Register)** pages built with React, TypeScript, Tailwind CSS, `lucide-react`, and `react-router-dom` using shadcn project structure conventions.
+
 ---
 
 ## 📊 Model Benchmark Results
@@ -79,6 +82,14 @@ python predict.py assets/Normal-Skin-Sample.jpg
 python train_model.py
 ```
 
+### 6. Launch the React Authentication Frontend (Optional)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open your browser at `http://localhost:5173`.
+
 ---
 
 ## 📁 Repository Structure
@@ -88,6 +99,13 @@ python train_model.py
 ├── predict.py                  # Standalone CLI prediction tool
 ├── train_model.py              # MobileNetV2 transfer learning training script
 ├── requirements.txt            # Python dependencies
+├── components/ui/              # shadcn UI components (sign-in-page)
+├── frontend/                   # React + TypeScript + Tailwind Vite frontend
+│   ├── src/components/ui/      # Sign-in and sign-up page components
+│   ├── src/demo.tsx            # Auth routes & demo container
+│   ├── package.json
+│   ├── tailwind.config.js
+│   └── vite.config.ts
 ├── assets/                     # Diagnostic reference samples and visual assets
 │   ├── Lumpy-Skin-Disease.jpg  # Confirmed clinical LSD reference
 │   └── Normal-Skin-Sample.jpg  # Confirmed healthy control
