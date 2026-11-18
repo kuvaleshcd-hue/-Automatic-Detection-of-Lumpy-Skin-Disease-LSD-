@@ -522,7 +522,7 @@ with tab_demo:
         input_image = None
         if uploaded_file is not None:
             input_image = Image.open(uploaded_file)
-            st.image(input_image, caption=t["target_image"], use_container_width=True)
+            st.image(input_image, caption=t["target_image"], width="stretch")
             
             with st.expander("⚙️ Advanced: Load Custom Trained Weights (.h5)"):
                 st.info("Upload an `.h5` checkpoint from a local training run to evaluate with custom model weights.")
