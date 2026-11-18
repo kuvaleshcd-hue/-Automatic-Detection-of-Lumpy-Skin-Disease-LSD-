@@ -156,17 +156,11 @@ I18N = {
         "complexity": "Complexity:",
         "notebook": "Notebook:",
         "image_classification": "Image Classification & Lesion Analysis",
-        "image_classification_desc": "Test the deep learning detector on cattle skin images. Upload your own photo or choose from sample cases below.",
-        "choose_source": "Choose Image Source:",
-        "source_ref": "Use Clinical Reference Sample",
-        "source_upload": "Upload Custom Image",
-        "select_sample": "Select Test Sample:",
-        "sample_1": "Sample 1: Confirmed Lumpy Skin Disease (Infected Cattle)",
-        "sample_2": "Sample 2: Normal / Healthy Cattle Skin Control",
+        "image_classification_desc": "Upload a cattle skin photograph below to perform real-time deep learning lesion classification, Grad-CAM visual heatmaps, and download clinical PDF reports.",
         "upload_label": "Upload Cow Skin Image (JPG/PNG)",
         "target_image": "Target Image Under Test",
         "diag_eval": "Diagnostic Evaluation",
-        "please_select": "👈 Please select or upload an image to view diagnostic results.",
+        "please_select": "👈 Please upload a cattle dermis image to generate diagnostic evaluation.",
         "running_inf": "Running Deep Learning inference...",
         "lsd_detected": "⚠️ LUMPY SKIN DISEASE (LSD) DETECTED",
         "normal_detected": "✅ NORMAL / HEALTHY CATTLE SKIN",
@@ -237,17 +231,11 @@ I18N = {
         "complexity": "ಸಂಕೀರ್ಣತೆ:",
         "notebook": "ನೋಟ್‌ಬುಕ್:",
         "image_classification": "ಚಿತ್ರ ವರ್ಗೀಕರಣ ಮತ್ತು ಗಾಯಗಳ ವಿಶ್ಲೇಷಣೆ",
-        "image_classification_desc": "ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರಗಳ ಮೇಲೆ ಡೀಪ್ ಲರ್ನಿಂಗ್ ಪತ್ತೆಕಾರಕವನ್ನು ಪರೀಕ್ಷಿಸಿ. ನಿಮ್ಮ ಸ್ವಂತ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಕೆಳಗಿನ ಮಾದರಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-        "choose_source": "ಚಿತ್ರದ ಮೂಲವನ್ನು ಆರಿಸಿ:",
-        "source_ref": "ಕ್ಲಿನಿಕಲ್ ಉಲ್ಲೇಖ ಮಾದರಿ ಬಳಸಿ",
-        "source_upload": "ಕಸ್ಟಮ್ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
-        "select_sample": "ಪರೀಕ್ಷಾ ಮಾದರಿಯನ್ನು ಆರಿಸಿ:",
-        "sample_1": "ಮಾದರಿ 1: ದೃಢಪಡಿಸಿದ ಚರ್ಮ ಗಂಟು ರೋಗ (ಸೋಂಕಿತ ಹಸು)",
-        "sample_2": "ಮಾದರಿ 2: ಸಾಮಾನ್ಯ / ಆರೋಗ್ಯಕರ ಹಸುವಿನ ಚರ್ಮ ನಿಯಂತ್ರಣ",
+        "image_classification_desc": "ನೈಜ-ಸಮಯದ ಡೀಪ್ ಲರ್ನಿಂಗ್ ರೋಗನಿರ್ಣಯ, Grad-CAM ಶಾಖ ನಕ್ಷೆ ಮತ್ತು PDF ವರದಿಗಾಗಿ ಹಸುವಿನ ಚರ್ಮದ ಫೋಟೋವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
         "upload_label": "ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (JPG/PNG)",
         "target_image": "ಪರೀಕ್ಷೆಯಲ್ಲಿರುವ ಹಸುವಿನ ಚಿತ್ರ",
         "diag_eval": "ರೋಗನಿರ್ಣಯದ ಮೌಲ್ಯಮಾಪನ",
-        "please_select": "👈 ರೋಗನಿರ್ಣಯದ ಫಲಿತಾಂಶವನ್ನು ನೋಡಲು ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "please_select": "👈 ರೋಗನಿರ್ಣಯದ ಫಲಿತಾಂಶವನ್ನು ನೋಡಲು ದಯವಿಟ್ಟು ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
         "running_inf": "ಡೀಪ್ ಲರ್ನಿಂಗ್ ವಿಶ್ಲೇಷಣೆ ಚಾಲನೆಯಲ್ಲಿದೆ...",
         "lsd_detected": "⚠️ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆಯಾಗಿದೆ",
         "normal_detected": "✅ ಸಾಮಾನ್ಯ / ಆರೋಗ್ಯಕರ ಹಸುವಿನ ಚರ್ಮ",
@@ -318,17 +306,11 @@ I18N = {
         "complexity": "जटिलता:",
         "notebook": "नोटबुक:",
         "image_classification": "छवि वर्गीकरण और घाव विश्लेषण",
-        "image_classification_desc": "मवेशियों की त्वचा की छवियों पर डीप लर्निंग डिटेक्टर का परीक्षण करें। अपनी तस्वीर अपलोड करें या नीचे दिए गए नमूनों में से चुनें।",
-        "choose_source": "छवि स्रोत चुनें:",
-        "source_ref": "क्लिनिकल संदर्भ नमूना उपयोग करें",
-        "source_upload": "कस्टम छवि अपलोड करें",
-        "select_sample": "परीक्षण नमूना चुनें:",
-        "sample_1": "नमूना 1: पुष्ट लंपी त्वचा रोग (संक्रमित मवेशी)",
-        "sample_2": "नमूना 2: सामान्य / स्वस्थ मवेशी त्वचा नियंत्रण",
+        "image_classification_desc": "रियल-टाइम डीप लर्निंग वर्गीकरण, Grad-CAM हीटमैप और PDF रिपोर्ट प्राप्त करने के लिए नीचे गाय की त्वचा की तस्वीर अपलोड करें।",
         "upload_label": "गाय की त्वचा की छवि अपलोड करें (JPG/PNG)",
         "target_image": "परीक्षण के तहत छवि",
         "diag_eval": "नैदानिक मूल्यांकन",
-        "please_select": "👈 परिणाम देखने के लिए कृपया एक छवि चुनें या अपलोड करें।",
+        "please_select": "👈 परिणाम देखने के लिए कृपया गाय की त्वचा की तस्वीर अपलोड करें।",
         "running_inf": "डीप लर्निंग विश्लेषण चल रहा है...",
         "lsd_detected": "⚠️ लंपी त्वचा रोग (LSD) पाया गया",
         "normal_detected": "✅ सामान्य / स्वस्थ मवेशी त्वचा",
@@ -536,29 +518,11 @@ with tab_demo:
     col_input, col_results = st.columns([1, 1], gap="large")
     
     with col_input:
-        image_source = st.radio(
-            t["choose_source"],
-            [t["source_ref"], t["source_upload"]],
-            horizontal=True
-        )
-        
+        uploaded_file = st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"])
         input_image = None
-        if image_source == t["source_ref"]:
-            samples = {
-                t["sample_1"]: "assets/Lumpy-Skin-Disease.jpg",
-                t["sample_2"]: "assets/Normal-Skin-Sample.jpg",
-            }
-            selected_sample = st.selectbox(t["select_sample"], list(samples.keys()))
-            sample_path = samples[selected_sample]
-            if os.path.exists(sample_path):
-                input_image = Image.open(sample_path)
-        else:
-            uploaded_file = st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"])
-            if uploaded_file is not None:
-                input_image = Image.open(uploaded_file)
-                
-        if input_image is not None:
-            st.image(input_image, caption=t["target_image"])
+        if uploaded_file is not None:
+            input_image = Image.open(uploaded_file)
+            st.image(input_image, caption=t["target_image"], use_container_width=True)
             
             with st.expander("⚙️ Advanced: Load Custom Trained Weights (.h5)"):
                 st.info("Upload an `.h5` checkpoint from a local training run to evaluate with custom model weights.")
