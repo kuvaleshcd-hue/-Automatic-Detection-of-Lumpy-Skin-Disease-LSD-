@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 export function LoginPage() {
   const navigate = useNavigate()
   const [showPassword, setShowPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -23,19 +24,56 @@ export function LoginPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Login submitted:', formData)
+    setIsLoading(true)
+    
+    // Store user session in localStorage
+    const username = formData.email ? formData.email.split('@')[0] : 'User'
+    const displayName = username.charAt(0).toUpperCase() + username.slice(1)
+    
+    localStorage.setItem('auth_user', JSON.stringify({
+      email: formData.email,
+      name: displayName,
+      token: 'jwt-auth-session-' + Date.now()
+    }))
+
+    // Navigate to dashboard
+    setTimeout(() => {
+      setIsLoading(false)
+      navigate('/dashboard')
+    }, 400)
+  }
+
+  const handleSocialAuth = (provider: string) => {
+    setIsLoading(true)
+    localStorage.setItem('auth_user', JSON.stringify({
+      email: `${provider.toLowerCase()}user@gmail.com`,
+      name: `${provider} Researcher`,
+      token: `social-token-${provider.toLowerCase()}`
+    }))
+    setTimeout(() => {
+      setIsLoading(false)
+      navigate('/dashboard')
+    }, 400)
+  }
+
+  const handleForgotPassword = () => {
+    const emailPrompt = prompt("Please enter your registered email address:", formData.email)
+    if (emailPrompt) {
+      alert(`Password recovery instructions have been sent to: ${emailPrompt}`)
+    }
   }
 
   return (
-    <div className="h-screen w-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex">
+    <div className="h-screen w-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 flex overflow-hidden">
       {/* Left Panel - Image Section */}
       <div className="flex-1 relative overflow-hidden hidden md:block">
         {/* Back Button */}
         <div className="absolute top-6 left-6 z-10">
           <button
-            onClick={() => navigate('/')}
+            type="button"
+            onClick={() => navigate('/dashboard')}
             className="w-10 h-10 bg-black/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-black/30 transition-all cursor-pointer"
-            aria-label="Go back"
+            aria-label="Go to Dashboard"
           >
             <ArrowLeft className="w-5 h-5 text-white" />
           </button>
@@ -140,6 +178,7 @@ export function LoginPage() {
               </label>
               <button
                 type="button"
+                onClick={handleForgotPassword}
                 className="text-sm text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
               >
                 Forgot password?
@@ -149,9 +188,17 @@ export function LoginPage() {
             {/* Submit */}
             <button
               type="submit"
-              className="w-full bg-black text-white py-3 px-4 rounded-xl font-medium hover:bg-gray-800 transition-colors cursor-pointer shadow-md"
+              disabled={isLoading}
+              className="w-full bg-black text-white py-3 px-4 rounded-xl font-medium hover:bg-gray-800 transition-colors cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-70"
             >
-              Sign In
+              {isLoading ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                  Signing In...
+                </>
+              ) : (
+                'Sign In'
+              )}
             </button>
 
             {/* Divider */}
@@ -168,6 +215,7 @@ export function LoginPage() {
             <div className="grid grid-cols-2 gap-4">
               <button
                 type="button"
+                onClick={() => handleSocialAuth('Google')}
                 className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-xl hover:bg-gray-50 cursor-pointer transition text-gray-700 font-medium text-sm"
               >
                 {/* Google SVG */}
@@ -182,6 +230,7 @@ export function LoginPage() {
 
               <button
                 type="button"
+                onClick={() => handleSocialAuth('GitHub')}
                 className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-xl hover:bg-gray-50 cursor-pointer transition text-gray-700 font-medium text-sm"
               >
                 {/* GitHub SVG */}

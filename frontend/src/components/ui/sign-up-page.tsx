@@ -30,9 +30,13 @@ export function SignUpPage() {
       alert("Passwords do not match!")
       return
     }
-    console.log('Registration submitted:', formData)
-    alert("Registration successful! Redirecting to sign in...")
-    navigate('/')
+    const displayName = formData.fullName || (formData.email ? formData.email.split('@')[0] : 'Member')
+    localStorage.setItem('auth_user', JSON.stringify({
+      email: formData.email,
+      name: displayName,
+      token: 'jwt-auth-session-' + Date.now()
+    }))
+    navigate('/dashboard')
   }
 
   return (
