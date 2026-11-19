@@ -444,13 +444,85 @@ def haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> fl
     c = 2.0 * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
     return round(R * c, 1)
 
+def estimate_travel_time(distance_km: float, is_mobile: bool = False, lang: str = "en") -> str:
+    """Estimates vehicle travel time assuming ~45 km/h rural/suburban cattle transit."""
+    if is_mobile:
+        if lang == "kn":
+            return "ಮನೆಬಾಗಿಲಿಗೆ ರವಾನೆ (~25-40 ನಿಮಿಷಗಳು)"
+        elif lang == "hi":
+            return "द्वार पर प्रेषण (~25-40 मिनट)"
+        return "Doorstep Dispatch (~25–40 mins response)"
+
+    if distance_km <= 0.8:
+        if lang == "kn":
+            return "~2 ನಿಮಿಷಗಳ ಪ್ರಯಾಣ"
+        elif lang == "hi":
+            return "~2 मिनट की ड्राइव"
+        return "~2 mins drive"
+
+    mins = int(round(distance_km / 45.0 * 60))
+    if mins < 60:
+        if lang == "kn":
+            return f"~{mins} ನಿಮಿಷಗಳ ಪ್ರಯಾಣ"
+        elif lang == "hi":
+            return f"~{mins} मिनट की ड्राइव"
+        return f"~{mins} mins drive"
+
+    hours = mins // 60
+    rem_mins = mins % 60
+    if rem_mins == 0:
+        if lang == "kn":
+            return f"~{hours} ಗಂಟೆ ಪ್ರಯಾಣ"
+        elif lang == "hi":
+            return f"~{hours} घंटे की ड्राइव"
+        return f"~{hours} hr drive"
+
+    if lang == "kn":
+        return f"~{hours} ಗಂಟೆ {rem_mins} ನಿಮಿಷಗಳ ಪ್ರಯಾಣ"
+    elif lang == "hi":
+        return f"~{hours} घंटे {rem_mins} मिनट की ड्राइव"
+    return f"~{hours} hr {rem_mins} mins drive"
+
+def get_facility_status(hours_str: str) -> dict:
+    """Calculates real-time open/closed status based on current time."""
+    import datetime
+    now = datetime.datetime.now()
+    cur_hour = now.hour
+    is_24x7 = "24x7" in hours_str
+
+    if is_24x7:
+        return {
+            "is_open": True,
+            "badge_en": "🟢 OPEN NOW (24x7 Emergency Inpatient)",
+            "badge_kn": "🟢 ತೆರೆದಿದೆ (24x7 ತುರ್ತು ಸೇವೆ)",
+            "badge_hi": "🟢 खुला है (24x7 आपातकालीन सेवा)",
+            "badge_color": "#16A34A"
+        }
+    elif 8 <= cur_hour < 18:
+        return {
+            "is_open": True,
+            "badge_en": "🟢 OPEN NOW (Closes at 6:00 PM)",
+            "badge_kn": "🟢 ತೆರೆದಿದೆ (ಸಂಜೆ 6:00 ಕ್ಕೆ ಮುಕ್ತಾಯ)",
+            "badge_hi": "🟢 खुला है (शाम 6:00 बजे बंद)",
+            "badge_color": "#16A34A"
+        }
+    else:
+        return {
+            "is_open": False,
+            "badge_en": "🔴 CLOSED NOW (Opens 8:00 AM • Call 1962 for Emergency)",
+            "badge_kn": "🔴 ಮುಚ್ಚಲಾಗಿದೆ (ಬೆಳಿಗ್ಗೆ 8:00 ಕ್ಕೆ ಆರಂಭ • ತುರ್ತಿಗೆ 1962 ಗೆ ಕರೆ ಮಾಡಿ)",
+            "badge_hi": "🔴 बंद है (सुबह 8:00 बजे खुलेगा • आपातकाल हेतु 1962 डायल करें)",
+            "badge_color": "#DC2626"
+        }
+
 def get_all_districts():
     """Returns sorted list of all available districts."""
     return list(DISTRICT_COORDINATES.keys())
 
-def find_nearest_hospitals(selected_district="Haveri", facility_filter="All Facilities", max_results=10):
+def find_nearest_hospitals(selected_district="Haveri", facility_filter="All Facilities", max_radius_km=None, sort_by="distance", max_results=30):
     """
-    Finds and ranks veterinary hospitals based on proximity to selected district center.
+    Finds, enriches and ranks veterinary hospitals based on proximity to selected district center.
+    Supports radius filtering, travel time, real-time open status, and sorting.
     """
     ref_lat, ref_lon = DISTRICT_COORDINATES.get(selected_district, DISTRICT_COORDINATES["Haveri"])
 
@@ -462,13 +534,48 @@ def find_nearest_hospitals(selected_district="Haveri", facility_filter="All Faci
                 continue
 
         dist_km = haversine_distance(ref_lat, ref_lon, h["lat"], h["lon"])
+
+        # Radius filter
+        if max_radius_km is not None and dist_km > max_radius_km:
+            continue
+
+        is_mobile = "Mobile" in h["type"]
+        is_24x7 = "24x7" in h["type"] or "24x7" in h["hours"]
+
         h_copy = dict(h)
         h_copy["distance_km"] = dist_km
-        h_copy["gmaps_url"] = f"https://www.google.com/maps/dir/?api=1&destination={h['lat']},{h['lon']}"
+        h_copy["is_mobile"] = is_mobile
+        h_copy["is_emergency_24x7"] = is_24x7
+        h_copy["travel_time_en"] = estimate_travel_time(dist_km, is_mobile=is_mobile, lang="en")
+        h_copy["travel_time_kn"] = estimate_travel_time(dist_km, is_mobile=is_mobile, lang="kn")
+        h_copy["travel_time_hi"] = estimate_travel_time(dist_km, is_mobile=is_mobile, lang="hi")
+
+        status_info = get_facility_status(h["hours"])
+        h_copy["status"] = status_info
+
+        # Clean phone for tel: links
+        clean_p = "".join(c for c in h["phone"] if c.isdigit() or c == "+")
+        h_copy["clean_phone"] = clean_p
+        h_copy["tel_url"] = f"tel:{clean_p}"
+        h_copy["tel_emergency_url"] = f"tel:{''.join(c for c in h['emergency_phone'] if c.isdigit() or c == '+')}"
+
+        # Dual Navigation URLs
+        h_copy["gmaps_directions_url"] = f"https://www.google.com/maps/dir/?api=1&destination={h['lat']},{h['lon']}"
+        h_copy["gmaps_view_url"] = f"https://www.google.com/maps/search/?api=1&query={h['lat']},{h['lon']}"
+        h_copy["gmaps_url"] = h_copy["gmaps_directions_url"]
+
         results.append(h_copy)
 
-    # Sort by nearest distance
-    results.sort(key=lambda x: x["distance_km"])
+    # Sorting
+    if sort_by == "emergency":
+        results.sort(key=lambda x: (not x["is_emergency_24x7"], x["distance_km"]))
+    elif sort_by == "beds":
+        results.sort(key=lambda x: (-x.get("bed_capacity", 0), x["distance_km"]))
+    elif sort_by == "name":
+        results.sort(key=lambda x: x["name"])
+    else:  # default: nearest first
+        results.sort(key=lambda x: x["distance_km"])
+
     return results[:max_results]
 
 def get_hospitals_dataframe(hospitals_list):

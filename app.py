@@ -239,7 +239,19 @@ I18N = {
         "hosp_distance_label": "Distance from district center:",
         "hosp_inpatient_beds": "Inpatient Bed Capacity:",
         "hosp_quick_finder_title": "Emergency Action: Nearest Veterinary Facilities for Immediate Treatment",
-        "btn_hospitals": "🏥 Vet Hospitals"
+        "btn_hospitals": "🏥 Vet Hospitals",
+        "hosp_radius_label": "📏 Maximum Distance Radius (km):",
+        "hosp_sort_label": "⚡ Sort Facilities By:",
+        "sort_nearest": "📍 Nearest First (Default)",
+        "sort_emergency": "🚨 24x7 Emergency First",
+        "sort_beds": "🛏️ Largest Bed Capacity",
+        "sort_name": "🔤 Alphabetical (A-Z)",
+        "hosp_btn_call_now": "Call Now",
+        "hosp_btn_directions": "Get Directions",
+        "hosp_btn_view_map": "View on Google Maps",
+        "hosp_focus_label": "🎯 Click to Focus & Highlight Facility:",
+        "hosp_all_facilities": "All Facilities (Overview)",
+        "hosp_estimated_time": "Estimated Travel Time:"
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -340,7 +352,19 @@ I18N = {
         "hosp_distance_label": "ಅಂದಾಜು ದೂರ:",
         "hosp_inpatient_beds": "ಒಳರೋಗಿ ಹಾಸಿಗೆಗಳ ಸಾಮರ್ಥ್ಯ:",
         "hosp_quick_finder_title": "ತುರ್ತು ಕ್ರಮ: ತಕ್ಷಣದ ಚಿಕಿತ್ಸೆಗಾಗಿ ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು",
-        "btn_hospitals": "🏥 ಪಶು ಆಸ್ಪತ್ರೆಗಳು"
+        "btn_hospitals": "🏥 ಪಶು ಆಸ್ಪತ್ರೆಗಳು",
+        "hosp_radius_label": "📏 ಗರಿಷ್ಠ ದೂರ ತ್ರಿಜ್ಯ (ಕಿ.ಮೀ):",
+        "hosp_sort_label": "⚡ ವಿಂಗಡಣಾ ವಿಧಾನ:",
+        "sort_nearest": "📍 ಹತ್ತಿರದವು ಮೊದಲು (ಡೀಫಾಲ್ಟ್)",
+        "sort_emergency": "🚨 24x7 ತುರ್ತು ಸೇವೆ ಮೊದಲು",
+        "sort_beds": "🛏️ ಹೆಚ್ಚು ಹಾಸಿಗೆ ಸಾಮರ್ಥ್ಯ",
+        "sort_name": "🔤 ಅಕಾರಾದಿ (A-Z)",
+        "hosp_btn_call_now": "ಈಗಲೇ ಕರೆ ಮಾಡಿ",
+        "hosp_btn_directions": "ಮಾರ್ಗಸೂಚಿ (Directions)",
+        "hosp_btn_view_map": "ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನೋಡಿ",
+        "hosp_focus_label": "🎯 ಹೈಲೈಟ್ ಮಾಡಲು ಆಸ್ಪತ್ರೆಯನ್ನು ಆರಿಸಿ:",
+        "hosp_all_facilities": "ಎಲ್ಲಾ ಸೌಲಭ್ಯಗಳು (ಅವಲೋಕನ)",
+        "hosp_estimated_time": "ಅಂದಾಜು ಪ್ರಯಾಣದ ಸಮಯ:"
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -441,7 +465,19 @@ I18N = {
         "hosp_distance_label": "अनुमानित दूरी:",
         "hosp_inpatient_beds": "भर्ती बिस्तर क्षमता:",
         "hosp_quick_finder_title": "आपातकालीन कदम: तत्काल उपचार हेतु नजदीकी पशु अस्पताल",
-        "btn_hospitals": "🏥 पशु अस्पताल"
+        "btn_hospitals": "🏥 पशु अस्पताल",
+        "hosp_radius_label": "📏 अधिकतम दूरी दायरा (किमी):",
+        "hosp_sort_label": "⚡ क्रमबद्ध करने का आधार:",
+        "sort_nearest": "📍 सबसे नजदीकी पहले (डिफ़ॉल्ट)",
+        "sort_emergency": "🚨 24x7 आपातकालीन पहले",
+        "sort_beds": "🛏️ अधिक बिस्तर क्षमता",
+        "sort_name": "🔤 वर्णानुक्रम (A-Z)",
+        "hosp_btn_call_now": "अभी कॉल करें",
+        "hosp_btn_directions": "दिशानिर्देश (Directions)",
+        "hosp_btn_view_map": "गूगल मैप पर देखें",
+        "hosp_focus_label": "🎯 हाईलाइट और फोकस करने हेतु अस्पताल चुनें:",
+        "hosp_all_facilities": "सभी सुविधाएं (अवलोकन)",
+        "hosp_estimated_time": "अनुमानित यात्रा समय:"
     }
 }
 
@@ -724,12 +760,19 @@ with tab_demo:
 
                     nearest_quick = vet_hospitals.find_nearest_hospitals(selected_district=sel_d, max_results=2)
                     for n_h in nearest_quick:
+                        travel_t = n_h.get(f"travel_time_{t['lang_code']}", n_h["travel_time_en"])
+                        st_badge = n_h["status"].get(f"badge_{t['lang_code']}", n_h["status"]["badge_en"])
+                        badge_247 = "🚨 **24x7 EMERGENCY** | " if n_h["is_emergency_24x7"] else ""
                         st.markdown(f"""
-                        **{n_h['name']}** (`{n_h['distance_km']} km away`)  
-                        📍 *{n_h['address']}*  
-                        📞 Phone: **{n_h['phone']}** | 🕒 {n_h['hours']}  
-                        👉 [🧭 {t['hosp_btn_maps']}]({n_h['gmaps_url']})
+                        **{n_h['name']}**  
+                        {badge_247}📍 **{n_h['distance_km']} km** ({travel_t}) | {st_badge}  
+                        🏢 *{n_h['address']}*
                         """)
+                        qc1, qc2 = st.columns(2)
+                        with qc1:
+                            st.link_button(f"📞 {t['hosp_btn_call_now']} ({n_h['phone']})", n_h["tel_url"], type="secondary", width="stretch")
+                        with qc2:
+                            st.link_button(f"🧭 {t['hosp_btn_directions']}", n_h["gmaps_directions_url"], type="primary", width="stretch")
                         st.markdown("---")
                     st.caption(f"ℹ️ {t['tab_hospitals']} — Go to the dedicated tab for the full state-wide interactive GPS map.")
             else:
@@ -1238,7 +1281,7 @@ with tab_hospitals:
     st.subheader(t["hosp_header"])
     st.markdown(t["hosp_desc"])
 
-    # Emergency Dispatch Banner
+    # 1. Emergency Dispatch Banner
     eb1, eb2, eb3 = st.columns(3)
     with eb1:
         st.markdown("""
@@ -1269,7 +1312,7 @@ with tab_hospitals:
 
     import vet_hospitals
 
-    # Filters row
+    # 2. Filter Controls (Row 1)
     col_dist, col_type, col_search = st.columns([1.5, 1.2, 1.3])
     with col_dist:
         selected_district = st.selectbox(
@@ -1302,11 +1345,39 @@ with tab_hospitals:
             key="hosp_main_search"
         )
 
-    # Fetch ranked hospitals based on selected district
+    # 3. Radius & Sorting Controls (Row 2)
+    col_radius, col_sort = st.columns([1.5, 1])
+    with col_radius:
+        max_radius = st.slider(
+            t["hosp_radius_label"],
+            min_value=10,
+            max_value=300,
+            value=85,
+            step=5,
+            key="hosp_radius_slider"
+        )
+    with col_sort:
+        sort_opts = {
+            t["sort_nearest"]: "distance",
+            t["sort_emergency"]: "emergency",
+            t["sort_beds"]: "beds",
+            t["sort_name"]: "name"
+        }
+        selected_sort_label = st.selectbox(
+            t["hosp_sort_label"],
+            list(sort_opts.keys()),
+            index=0,
+            key="hosp_sort_select"
+        )
+        sort_mode = sort_opts[selected_sort_label]
+
+    # Fetch ranked hospitals based on selected filters
     hospitals_found = vet_hospitals.find_nearest_hospitals(
         selected_district=selected_district,
         facility_filter=selected_type,
-        max_results=20
+        max_radius_km=max_radius,
+        sort_by=sort_mode,
+        max_results=30
     )
 
     if search_kw.strip():
@@ -1316,44 +1387,134 @@ with tab_hospitals:
             if (q in h["name"].lower() or q in h["address"].lower() or q in h["district"].lower())
         ]
 
-    st.markdown(f"### 📍 {t['hosp_results_count']} **{len(hospitals_found)}**")
+    # 4. Interactive Focus & Highlight Selector (Click to Highlight Card)
+    focus_options = [t["hosp_all_facilities"]] + [
+        f"🏥 {h['name']} ({h['distance_km']} km)" for h in hospitals_found
+    ]
+    focused_facility_label = st.selectbox(
+        t["hosp_focus_label"],
+        focus_options,
+        index=0,
+        key="hosp_focus_selector"
+    )
 
+    focused_hospital = None
+    if focused_facility_label != t["hosp_all_facilities"]:
+        for h in hospitals_found:
+            if h["name"] in focused_facility_label:
+                focused_hospital = h
+                break
+
+    st.markdown(f"### 📍 {t['hosp_results_count']} **{len(hospitals_found)}** (within {max_radius} km of {selected_district})")
+
+    # 5. Two-Column Layout: Map (Left) & Cards (Right)
     col_map, col_list = st.columns([1.1, 1.4], gap="large")
 
     with col_map:
         st.markdown(f"#### {t['hosp_map_title']}")
-        if hospitals_found:
+        if focused_hospital is not None:
+            df_map = pd.DataFrame([focused_hospital])[["lat", "lon"]].rename(columns={"lat": "latitude", "lon": "longitude"})
+            st.map(df_map, latitude="latitude", longitude="longitude", size=80, zoom=11)
+            st.info(f"🎯 **Map Centered & Focused on:** {focused_hospital['name']}")
+        elif hospitals_found:
             df_map = pd.DataFrame(hospitals_found)[["lat", "lon"]].rename(columns={"lat": "latitude", "lon": "longitude"})
             st.map(df_map, latitude="latitude", longitude="longitude", size=45, zoom=6)
-            st.caption(f"📌 Displaying {len(hospitals_found)} certified clinical facilities relative to **{selected_district}** coordinates.")
+            st.caption(f"📌 Displaying {len(hospitals_found)} certified facilities within **{max_radius} km** of **{selected_district}**.")
         else:
-            st.info("No centers match the chosen filters.")
+            st.warning(f"No facilities found within {max_radius} km. Try increasing the distance radius slider above.")
 
     with col_list:
+        # If a hospital is focused, render it at the very top with highlighted golden/blue styling
+        if focused_hospital is not None:
+            travel_time_str = focused_hospital.get(f"travel_time_{t['lang_code']}", focused_hospital["travel_time_en"])
+            st_badge = focused_hospital["status"].get(f"badge_{t['lang_code']}", focused_hospital["status"]["badge_en"])
+
+            st.markdown("""
+            <div style="padding: 4px 10px; background: #DBEAFE; border-left: 4px solid #2563EB; border-radius: 6px; margin-bottom: 6px; font-weight: 700; color: #1E40AF; font-size: 0.85rem;">
+                🎯 FOCUSED & HIGHLIGHTED CLINICAL FACILITY
+            </div>
+            """, unsafe_allow_html=True)
+
+            with st.container(border=True):
+                fh1, fh2 = st.columns([2.8, 1.4])
+                with fh1:
+                    st.markdown(f"### 🏥 {focused_hospital['name']}")
+                    st.caption(f"🏛️ **{focused_hospital['type']}** • 📍 {focused_hospital['district']}")
+                    if focused_hospital['is_emergency_24x7']:
+                        st.markdown('<span style="background: #FEE2E2; color: #DC2626; border: 1.5px solid #EF4444; padding: 3px 8px; border-radius: 9999px; font-weight: 700; font-size: 0.75rem;">🚨 24x7 EMERGENCY ACTIVE</span>', unsafe_allow_html=True)
+                    if focused_hospital['is_mobile']:
+                        st.markdown('<span style="background: #EFF6FF; color: #2563EB; border: 1.5px solid #3B82F6; padding: 3px 8px; border-radius: 9999px; font-weight: 700; font-size: 0.75rem;">🚐 1962 MOBILE AMBULANCE</span>', unsafe_allow_html=True)
+                with fh2:
+                    st.markdown(
+                        f"<div style='text-align: right; font-size: 1.3rem; font-weight: 800; color: #2563EB;'>📍 {focused_hospital['distance_km']} km</div>"
+                        f"<div style='text-align: right; font-size: 0.85rem; font-weight: 600; color: #059669;'>⏱️ {travel_time_str}</div>"
+                        f"<div style='text-align: right; font-size: 0.75rem; color: #64748B;'>from {selected_district}</div>",
+                        unsafe_allow_html=True
+                    )
+
+                st.markdown(f"**Status:** {st_badge}")
+                f_c1, f_c2 = st.columns(2)
+                with f_c1:
+                    st.markdown(f"**{t['hosp_address_label']}** {focused_hospital['address']}")
+                    st.markdown(f"🕒 **{t['hosp_hours_label']}** {focused_hospital['hours']}")
+                    st.markdown(f"👨‍⚕️ **{t['hosp_doctor_label']}** {focused_hospital['doctor']}")
+                    if focused_hospital.get('bed_capacity', 0) > 0:
+                        st.markdown(f"🛏️ **{t['hosp_inpatient_beds']}** {focused_hospital['bed_capacity']} cattle beds")
+                with f_c2:
+                    st.markdown(f"**{t['hosp_services_title']}**")
+                    for s in focused_hospital["lsd_services"]:
+                        st.markdown(f"- ✅ {s}")
+
+                btn_f1, btn_f2, btn_f3 = st.columns(3)
+                with btn_f1:
+                    st.link_button(f"📞 {t['hosp_btn_call_now']}", focused_hospital["tel_url"], type="secondary", width="stretch")
+                with btn_f2:
+                    st.link_button(f"🧭 {t['hosp_btn_directions']}", focused_hospital["gmaps_directions_url"], type="primary", width="stretch")
+                with btn_f3:
+                    st.link_button(f"📍 {t['hosp_btn_view_map']}", focused_hospital["gmaps_view_url"], type="secondary", width="stretch")
+            st.markdown("---")
+
+        # Render list of all found hospitals
         for idx, h in enumerate(hospitals_found):
-            # Localized hospital title if available
+            # If already highlighted above, skip duplicate or show compact
+            if focused_hospital is not None and h["id"] == focused_hospital["id"]:
+                continue
+
             disp_name = h["name"]
             if t["lang_code"] == "kn" and "name_kn" in h:
                 disp_name = h["name_kn"]
             elif t["lang_code"] == "hi" and "name_hi" in h:
                 disp_name = h["name_hi"]
 
+            travel_time_str = h.get(f"travel_time_{t['lang_code']}", h["travel_time_en"])
+            st_badge = h["status"].get(f"badge_{t['lang_code']}", h["status"]["badge_en"])
+
             with st.container(border=True):
-                h_top1, h_top2 = st.columns([3, 1.2])
+                h_top1, h_top2 = st.columns([2.8, 1.4])
                 with h_top1:
                     st.markdown(f"#### 🏥 {disp_name}")
                     st.caption(f"🏛️ **{h['type']}** • 📍 {h['district']}")
+                    badge_html = []
+                    if h['is_emergency_24x7']:
+                        badge_html.append('<span style="background: #FEE2E2; color: #DC2626; border: 1.5px solid #EF4444; padding: 2px 7px; border-radius: 9999px; font-weight: 700; font-size: 0.7rem; margin-right: 4px;">🚨 24x7 EMERGENCY</span>')
+                    if h['is_mobile']:
+                        badge_html.append('<span style="background: #EFF6FF; color: #2563EB; border: 1.5px solid #3B82F6; padding: 2px 7px; border-radius: 9999px; font-weight: 700; font-size: 0.7rem; margin-right: 4px;">🚐 1962 MOBILE UNIT</span>')
+                    if badge_html:
+                        st.markdown("".join(badge_html), unsafe_allow_html=True)
                 with h_top2:
                     st.markdown(
-                        f"<div style='text-align: right; font-size: 1.15rem; font-weight: 700; color: #2563EB;'>📍 {h['distance_km']} km</div>"
-                        f"<div style='text-align: right; font-size: 0.75rem; color: #64748B;'>from {selected_district}</div>",
+                        f"<div style='text-align: right; font-size: 1.15rem; font-weight: 800; color: #2563EB;'>📍 {h['distance_km']} km</div>"
+                        f"<div style='text-align: right; font-size: 0.8rem; font-weight: 600; color: #059669;'>⏱️ {travel_time_str}</div>"
+                        f"<div style='text-align: right; font-size: 0.72rem; color: #64748B;'>from {selected_district}</div>",
                         unsafe_allow_html=True
                     )
+
+                st.markdown(f"**Status:** {st_badge}")
 
                 c_info1, c_info2 = st.columns([1.5, 1.5])
                 with c_info1:
                     st.markdown(f"**{t['hosp_address_label']}** {h['address']}")
-                    st.markdown(f"📞 **Phone:** [{h['phone']}](tel:{h['phone']})")
+                    st.markdown(f"📞 **Phone:** [{h['phone']}](tel:{h['clean_phone']})")
                     st.markdown(f"🚨 **Emergency Line:** [{h['emergency_phone']}](tel:{h['emergency_phone']})")
                     st.markdown(f"🕒 **{t['hosp_hours_label']}** {h['hours']}")
                     st.markdown(f"👨‍⚕️ **{t['hosp_doctor_label']}** {h['doctor']}")
@@ -1363,12 +1524,14 @@ with tab_hospitals:
                     st.markdown(f"**{t['hosp_services_title']}**")
                     for s in h["lsd_services"]:
                         st.markdown(f"- ✅ {s}")
-                    st.link_button(
-                        f"🧭 {t['hosp_btn_maps']}",
-                        h["gmaps_url"],
-                        type="primary",
-                        use_container_width=True
-                    )
+
+                btn_c1, btn_c2, btn_c3 = st.columns(3)
+                with btn_c1:
+                    st.link_button(f"📞 {t['hosp_btn_call_now']}", h["tel_url"], type="secondary", width="stretch")
+                with btn_c2:
+                    st.link_button(f"🧭 {t['hosp_btn_directions']}", h["gmaps_directions_url"], type="primary", width="stretch")
+                with btn_c3:
+                    st.link_button(f"📍 {t['hosp_btn_view_map']}", h["gmaps_view_url"], type="secondary", width="stretch")
 
     # Optional CSV export for farmers & field vets
     with st.expander("📥 Export Full Veterinary Emergency Directory (CSV)", expanded=False):
