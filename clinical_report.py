@@ -22,7 +22,8 @@ def generate_clinical_pdf(
     animal_id: str = "COW-REF-1042",
     farmer_name: str = "Livestock Farmer / Herd Manager",
     location: str = "Karnataka, India",
-    arch_name: str = "MobileNetV2 Transfer Learning (94.16% Acc)"
+    arch_name: str = "MobileNetV2 Transfer Learning (94.16% Acc)",
+    capture_source: str = "Digital Image Upload"
 ) -> bytes:
     """
     Generates an official A4 veterinary clinical report in PDF format and returns bytes.
@@ -156,8 +157,8 @@ def generate_clinical_pdf(
         [
             Paragraph("Diagnostic CNN:", style_meta_label),
             Paragraph(arch_name, style_meta_val),
-            Paragraph("National Registry:", style_meta_label),
-            Paragraph("DAHD Livestock Registry Compliant", style_meta_val)
+            Paragraph("Capture Source:", style_meta_label),
+            Paragraph(f"<b>{capture_source}</b>", style_meta_val)
         ]
     ]
 

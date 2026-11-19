@@ -156,11 +156,17 @@ I18N = {
         "complexity": "Complexity:",
         "notebook": "Notebook:",
         "image_classification": "Image Classification & Lesion Analysis",
-        "image_classification_desc": "Upload a cattle skin photograph below to perform real-time deep learning lesion classification, Grad-CAM visual heatmaps, and download clinical PDF reports.",
+        "image_classification_desc": "Upload a cattle skin photograph or capture live with your device camera to perform real-time deep learning lesion classification, Grad-CAM visual heatmaps, and download clinical PDF reports.",
+        "input_mode_label": "Choose Image Input Source:",
+        "input_mode_upload": "📁 Upload Cow Photo",
+        "input_mode_camera": "📸 Live Camera Capture (Field Ready)",
+        "camera_input_label": "Take Live Cattle Dermis Photo",
+        "camera_caption": "Target Cattle Dermis (Live Camera Capture)",
+        "camera_hint": "💡 **Field-Ready Camera:** Allow browser camera permissions, align your camera with the cattle skin nodules/dermis, and click **Take Photo**.",
         "upload_label": "Upload Cow Skin Image (JPG/PNG)",
         "target_image": "Target Image Under Test",
         "diag_eval": "Diagnostic Evaluation",
-        "please_select": "👈 Please upload a cattle dermis image to generate diagnostic evaluation.",
+        "please_select": "👈 Please upload a cattle dermis image or take a live camera snapshot to generate diagnostic evaluation.",
         "running_inf": "Running Deep Learning inference...",
         "lsd_detected": "⚠️ LUMPY SKIN DISEASE (LSD) DETECTED",
         "normal_detected": "✅ NORMAL / HEALTHY CATTLE SKIN",
@@ -231,11 +237,17 @@ I18N = {
         "complexity": "ಸಂಕೀರ್ಣತೆ:",
         "notebook": "ನೋಟ್‌ಬುಕ್:",
         "image_classification": "ಚಿತ್ರ ವರ್ಗೀಕರಣ ಮತ್ತು ಗಾಯಗಳ ವಿಶ್ಲೇಷಣೆ",
-        "image_classification_desc": "ನೈಜ-ಸಮಯದ ಡೀಪ್ ಲರ್ನಿಂಗ್ ರೋಗನಿರ್ಣಯ, Grad-CAM ಶಾಖ ನಕ್ಷೆ ಮತ್ತು PDF ವರದಿಗಾಗಿ ಹಸುವಿನ ಚರ್ಮದ ಫೋಟೋವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "image_classification_desc": "ನೈಜ-ಸಮಯದ ಡೀಪ್ ಲರ್ನಿಂಗ್ ರೋಗನಿರ್ಣಯ, Grad-CAM ಶಾಖ ನಕ್ಷೆ ಮತ್ತು PDF ವರದಿಗಾಗಿ ಹಸುವಿನ ಚರ್ಮದ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಲೈವ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸೆರೆಹಿಡಿಯಿರಿ.",
+        "input_mode_label": "ಚಿತ್ರದ ಮೂಲವನ್ನು ಆರಿಸಿ:",
+        "input_mode_upload": "📁 ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+        "input_mode_camera": "📸 ಲೈವ್ ಕ್ಯಾಮೆರಾ ಕ್ಯಾಪ್ಚರ್ (ಕ್ಷೇತ್ರ ಸಿದ್ಧ)",
+        "camera_input_label": "ಹಸುವಿನ ಚರ್ಮದ ಲೈವ್ ಫೋಟೋ ತೆಗೆಯಿರಿ",
+        "camera_caption": "ಪರೀಕ್ಷೆಯಲ್ಲಿರುವ ಹಸುವಿನ ಚಿತ್ರ (ಲೈವ್ ಕ್ಯಾಮೆರಾ)",
+        "camera_hint": "💡 **ಕ್ಷೇತ್ರ ಸಿದ್ಧ ಕ್ಯಾಮೆರಾ:** ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನೀಡಿ, ಹಸುವಿನ ಚರ್ಮದ ಗಂಟು ಇರುವ ಭಾಗಕ್ಕೆ ಕ್ಯಾಮೆರಾ ಹಿಡಿದು **Take Photo** ಕ್ಲಿಕ್ ಮಾಡಿ.",
         "upload_label": "ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (JPG/PNG)",
         "target_image": "ಪರೀಕ್ಷೆಯಲ್ಲಿರುವ ಹಸುವಿನ ಚಿತ್ರ",
         "diag_eval": "ರೋಗನಿರ್ಣಯದ ಮೌಲ್ಯಮಾಪನ",
-        "please_select": "👈 ರೋಗನಿರ್ಣಯದ ಫಲಿತಾಂಶವನ್ನು ನೋಡಲು ದಯವಿಟ್ಟು ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "please_select": "👈 ರೋಗನಿರ್ಣಯಕ್ಕಾಗಿ ದಯವಿಟ್ಟು ಹಸುವಿನ ಚರ್ಮದ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಲೈವ್ ಕ್ಯಾಮೆರಾದಿಂದ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
         "running_inf": "ಡೀಪ್ ಲರ್ನಿಂಗ್ ವಿಶ್ಲೇಷಣೆ ಚಾಲನೆಯಲ್ಲಿದೆ...",
         "lsd_detected": "⚠️ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆಯಾಗಿದೆ",
         "normal_detected": "✅ ಸಾಮಾನ್ಯ / ಆರೋಗ್ಯಕರ ಹಸುವಿನ ಚರ್ಮ",
@@ -306,11 +318,17 @@ I18N = {
         "complexity": "जटिलता:",
         "notebook": "नोटबुक:",
         "image_classification": "छवि वर्गीकरण और घाव विश्लेषण",
-        "image_classification_desc": "रियल-टाइम डीप लर्निंग वर्गीकरण, Grad-CAM हीटमैप और PDF रिपोर्ट प्राप्त करने के लिए नीचे गाय की त्वचा की तस्वीर अपलोड करें।",
+        "image_classification_desc": "रियल-टाइम डीप लर्निंग वर्गीकरण, Grad-CAM हीटमैप और PDF रिपोर्ट प्राप्त करने के लिए नीचे गाय की त्वचा की तस्वीर अपलोड करें या लाइव कैमरे से फोटो लें।",
+        "input_mode_label": "छवि स्रोत चुनें:",
+        "input_mode_upload": "📁 फोटो अपलोड करें",
+        "input_mode_camera": "📸 लाइव कैमरा कैप्चर (फील्ड-रेडी)",
+        "camera_input_label": "गाय की त्वचा की लाइव तस्वीर लें",
+        "camera_caption": "परीक्षण के तहत छवि (लाइव कैमरा कैप्चर)",
+        "camera_hint": "💡 **फील्ड-रेडी कैमरा:** ब्राउज़र में कैमरा अनुमति दें, मवेशी की त्वचा के घाव पर कैमरा केंद्रित करें और **Take Photo** पर क्लिक करें।",
         "upload_label": "गाय की त्वचा की छवि अपलोड करें (JPG/PNG)",
         "target_image": "परीक्षण के तहत छवि",
         "diag_eval": "नैदानिक मूल्यांकन",
-        "please_select": "👈 परिणाम देखने के लिए कृपया गाय की त्वचा की तस्वीर अपलोड करें।",
+        "please_select": "👈 नैदानिक परिणाम देखने के लिए कृपया छवि अपलोड करें या लाइव कैमरे से फोटो लें।",
         "running_inf": "डीप लर्निंग विश्लेषण चल रहा है...",
         "lsd_detected": "⚠️ लंपी त्वचा रोग (LSD) पाया गया",
         "normal_detected": "✅ सामान्य / स्वस्थ मवेशी त्वचा",
@@ -518,11 +536,33 @@ with tab_demo:
     col_input, col_results = st.columns([1, 1], gap="large")
     
     with col_input:
-        uploaded_file = st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"])
+        input_source = st.radio(
+            t["input_mode_label"],
+            [t["input_mode_upload"], t["input_mode_camera"]],
+            horizontal=True,
+            key="input_source_choice"
+        )
+
         input_image = None
-        if uploaded_file is not None:
-            input_image = Image.open(uploaded_file)
-            st.image(input_image, caption=t["target_image"], width="stretch")
+        active_caption = t["target_image"]
+        capture_source_desc = "Digital Photographic File Upload"
+
+        if input_source == t["input_mode_upload"]:
+            uploaded_file = st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"], key="cow_file_uploader")
+            if uploaded_file is not None:
+                input_image = Image.open(uploaded_file)
+                active_caption = t["target_image"]
+                capture_source_desc = "Direct Digital Image Upload"
+        else:
+            st.info(t["camera_hint"])
+            camera_snap = st.camera_input(t["camera_input_label"], key="cow_camera_input")
+            if camera_snap is not None:
+                input_image = Image.open(camera_snap)
+                active_caption = t["camera_caption"]
+                capture_source_desc = "📸 Live Field Camera Capture (Webcam / Mobile)"
+
+        if input_image is not None:
+            st.image(input_image, caption=active_caption, width="stretch")
             
             with st.expander("⚙️ Advanced: Load Custom Trained Weights (.h5)"):
                 st.info("Upload an `.h5` checkpoint from a local training run to evaluate with custom model weights.")
@@ -675,7 +715,8 @@ with tab_demo:
             animal_id=rep_tag,
             farmer_name=rep_owner,
             location=rep_loc,
-            arch_name=f"{selected_model_name} CNN ({current_model_info['Test Accuracy']}% Benchmark Acc)"
+            arch_name=f"{selected_model_name} CNN ({current_model_info['Test Accuracy']}% Benchmark Acc)",
+            capture_source=capture_source_desc
         )
 
         now_ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")

@@ -129,6 +129,12 @@ export function DashboardPage() {
           : "🦟 **Transmission:** Primarily vector-borne via hematophagous insects (biting flies *Stomoxys*, mosquitoes *Aedes*, and ticks). Disinfect pens with pyrethroid repellents."
       } else if (qLower.includes('helpline') || qLower.includes('phone') || qLower.includes('ಸಹಾಯವಾಣಿ') || qLower.includes('हेल्पलाइन')) {
         replyText = "📞 **Veterinary Emergency Helpline:**\n- National Helpline: **1962** (24x7 Toll-Free)\n- Karnataka Animal Husbandry: **8277100200**"
+      } else if (qLower.includes('camera') || qLower.includes('webcam') || qLower.includes('capture') || qLower.includes('photo') || qLower.includes('ಕ್ಯಾಮೆರಾ') || qLower.includes('ಫೋಟೋ') || qLower.includes('कैमरा')) {
+        replyText = lang === 'kn'
+          ? "📸 **ಲೈವ್ ಕ್ಯಾಮೆರಾ ಕ್ಯಾಪ್ಚರ್ ಸೌಲಭ್ಯ:** '🔬 ಸಂವಾದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ' ಟ್ಯಾಬ್‌ನಲ್ಲಿ '📸 ಲೈವ್ ಕ್ಯಾಮೆರಾ ಕ್ಯಾಪ್ಚರ್' ಆಯ್ಕೆಮಾಡಿ. ಹಸುವಿನ ಚರ್ಮದ ಗಾಯದ ನೇರ ಫೋಟೋ ತೆಗೆದು ತಕ್ಷಣವೇ AI ರೋಗನಿರ್ಣಯ ಮತ್ತು PDF ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಬಹುದು!"
+          : lang === 'hi'
+          ? "📸 **लाइव कैमरा कैप्चर सुविधा:** '🔬 इंटरैक्टिव निदान' टैब में '📸 लाइव कैमरा कैप्चर' चुनें। अपने मोबाइल या लैपटॉप कैमरे से मवेशी की त्वचा की लाइव फोटो लें और तुरंत AI विश्लेषण एवं PDF रिपोर्ट पाएं!"
+          : "📸 **Live Camera Field Inspection:** Select '📸 Live Camera Capture (Field Ready)' under the Interactive Diagnosis tab to snap cattle dermis lesions directly with your phone/webcam for instant Grad-CAM heatmaps and PDF reports!"
       } else {
         replyText = lang === 'kn'
           ? `ಧನ್ಯವಾದಗಳು! ನಾನು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ, ಲಕ್ಷಣಗಳು ಮತ್ತು AI ನಕ್ಷೆಗಳ (Charts) ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಬಲ್ಲೆ. ನೀವು ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಮಾದರಿ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು.`
@@ -190,6 +196,7 @@ export function DashboardPage() {
           src="http://localhost:8501/?embed=true"
           title="Lumpy Skin Disease Detection"
           className="w-full h-full border-0"
+          allow="camera; microphone; clipboard-write; display-capture"
         />
       </div>
 
