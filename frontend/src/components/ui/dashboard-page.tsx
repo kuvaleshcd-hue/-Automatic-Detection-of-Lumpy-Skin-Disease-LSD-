@@ -127,6 +127,12 @@ export function DashboardPage() {
           : lang === 'hi'
           ? "🦟 **प्रसार:** खून चूसने वाली मक्खियां, मच्छर और चिचड़ी (Ticks) मुख्य वाहक हैं। बाड़े में नीम तेल या कीटनाशक छिड़कें।"
           : "🦟 **Transmission:** Primarily vector-borne via hematophagous insects (biting flies *Stomoxys*, mosquitoes *Aedes*, and ticks). Disinfect pens with pyrethroid repellents."
+      } else if (qLower.includes('hospital') || qLower.includes('clinic') || qLower.includes('doctor') || qLower.includes('1962') || qLower.includes('ಆಸ್ಪತ್ರೆ') || qLower.includes('ಕ್ಲಿನಿಕ್') || qLower.includes('ವೈದ್ಯ') || qLower.includes('अस्पताल') || qLower.includes('क्लिनिक')) {
+        replyText = lang === 'kn'
+          ? "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** 📞 **1962** (ಮನೆಬಾಗಿಲಿಗೆ ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನೆ:** **8277100200**\n- ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರು ಹೆಬ್ಬಾಳ ಸೂಪರ್ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಗಳು ಲಭ್ಯವಿವೆ.\n👉 ಪೂರ್ಣ ಜಿಪಿಎಸ್ ನಕ್ಷೆ ಮತ್ತು ನೇರ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ನೋಡಿ!"
+          : lang === 'hi'
+          ? "🏥 **नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन:**\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस (24x7):** 📞 **1962** (द्वार पर सेवा)\n- **कर्नाटक पशुपालन हेल्पलाइन:** **8277100200**\n- हावेरी, धारवाड़, मैसूर, बेलगावी और बेंगलुरु हेब्बाल अस्पताल 24x7 उपलब्ध हैं।\n👉 जीपीएस मैप और सीधे नेविगेशन के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!"
+          : "🏥 **Nearest Veterinary Hospitals & Emergency Dispatch:**\n- **National Livestock Emergency Helpline (24x7):** 📞 **1962** (Toll-Free Doorstep Ambulance)\n- **Karnataka State Helpline:** **8277100200**\n- 24x7 District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi, and KVAFSU Hebbal Bengaluru.\n👉 Open the **'🏥 Nearest Veterinary Hospital'** tab above for the interactive GPS map and 1-click turn-by-turn navigation!"
       } else if (qLower.includes('helpline') || qLower.includes('phone') || qLower.includes('ಸಹಾಯವಾಣಿ') || qLower.includes('हेल्पलाइन')) {
         replyText = "📞 **Veterinary Emergency Helpline:**\n- National Helpline: **1962** (24x7 Toll-Free)\n- Karnataka Animal Husbandry: **8277100200**"
       } else if (qLower.includes('camera') || qLower.includes('webcam') || qLower.includes('capture') || qLower.includes('photo') || qLower.includes('ಕ್ಯಾಮೆರಾ') || qLower.includes('ಫೋಟೋ') || qLower.includes('कैमरा')) {
@@ -290,6 +296,12 @@ export function DashboardPage() {
               className="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-blue-400 text-slate-700 whitespace-nowrap shadow-sm hover:bg-blue-50 transition cursor-pointer"
             >
               📞 1962
+            </button>
+            <button
+              onClick={() => handleSendMessage(lang === 'kn' ? "ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆ ಎಲ್ಲಿದೆ?" : lang === 'hi' ? "नजदीकी पशु अस्पताल कहाँ है?" : "Find nearest veterinary hospital")}
+              className="px-2.5 py-1 rounded-full bg-red-50 border border-red-200 hover:border-red-400 text-red-700 whitespace-nowrap shadow-sm hover:bg-red-100 transition cursor-pointer font-medium"
+            >
+              🏥 {lang === 'kn' ? 'ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ' : lang === 'hi' ? 'नजदीकी अस्पताल' : 'Nearest Vet'}
             </button>
           </div>
 

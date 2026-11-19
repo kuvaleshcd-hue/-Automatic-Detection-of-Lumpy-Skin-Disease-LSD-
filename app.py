@@ -219,7 +219,27 @@ I18N = {
         "pdf_label_tag": "Animal Tag / Ear Tag ID:",
         "pdf_label_owner": "Owner / Dairy Farm Name:",
         "pdf_label_location": "Location / District:",
-        "pdf_label_doc": "Examining Officer / Clinician:"
+        "pdf_label_doc": "Examining Officer / Clinician:",
+        "tab_hospitals": "🏥 Nearest Veterinary Hospital",
+        "hosp_header": "🏥 Nearest Veterinary Hospitals & Emergency Mobile Units",
+        "hosp_desc": "Locate verified 24x7 veterinary hospitals, district polyclinics, and 1962 Mobile Veterinary Units (MVU) with direct GPS navigation and emergency call lines.",
+        "hosp_select_district": "Select Your District / Farm Location:",
+        "hosp_select_type": "Filter Facility Type:",
+        "hosp_search_label": "Search Hospital or Landmark:",
+        "hosp_emergency_dispatch": "🚨 24x7 Emergency Livestock Dispatch",
+        "hosp_toll_free": "National Toll-Free: 1962 (Doorstep Veterinary Ambulance)",
+        "hosp_map_title": "🗺️ Geographic Distribution of Veterinary Emergency Facilities",
+        "hosp_results_count": "Showing nearest verified veterinary facilities:",
+        "hosp_btn_call": "📞 Call Clinic",
+        "hosp_btn_maps": "Open Google Maps Navigation",
+        "hosp_services_title": "Available LSD Services & Diagnostics:",
+        "hosp_doctor_label": "Officer In-Charge:",
+        "hosp_hours_label": "Hours:",
+        "hosp_address_label": "Address:",
+        "hosp_distance_label": "Distance from district center:",
+        "hosp_inpatient_beds": "Inpatient Bed Capacity:",
+        "hosp_quick_finder_title": "Emergency Action: Nearest Veterinary Facilities for Immediate Treatment",
+        "btn_hospitals": "🏥 Vet Hospitals"
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -300,7 +320,27 @@ I18N = {
         "pdf_label_tag": "ಹಸುವಿನ ಟ್ಯಾಗ್ / ಕಿವಿ ಟ್ಯಾಗ್ ಸಂಖ್ಯೆ:",
         "pdf_label_owner": "ಮಾಲೀಕರು / ಡೈರಿ ಫಾರ್ಮ್ ಹೆಸರು:",
         "pdf_label_location": "ಸ್ಥಳ / ಜಿಲ್ಲೆ:",
-        "pdf_label_doc": "ಪರೀಕ್ಷಿಸಿದ ಅಧಿಕಾರಿ / ವೈದ್ಯರು:"
+        "pdf_label_doc": "ಪರೀಕ್ಷಿಸಿದ ಅಧಿಕಾರಿ / ವೈದ್ಯರು:",
+        "tab_hospitals": "🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು",
+        "hosp_header": "🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು ಮತ್ತು ತುರ್ತು ಸಂಚಾರಿ ಚಿಕಿತ್ಸಾ ಘಟಕಗಳು",
+        "hosp_desc": "ಲೈವ್ ಜಿಪಿಎಸ್ ನ್ಯಾವಿಗೇಷನ್ ಮತ್ತು ತುರ್ತು ಕರೆ ಸೌಲಭ್ಯದೊಂದಿಗೆ ದೃಢೀಕರಿಸಿದ 24x7 ಪಶು ಆಸ್ಪತ್ರೆಗಳು, ಪಾಲಿಕ್ಲಿನಿಕ್‌ಗಳು ಮತ್ತು 1962 ಸಂಚಾರಿ ವಾಹನಗಳನ್ನು ಪತ್ತೆ ಮಾಡಿ.",
+        "hosp_select_district": "ನಿಮ್ಮ ಜಿಲ್ಲೆ / ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ:",
+        "hosp_select_type": "ಸೌಲಭ್ಯದ ವಿಧವನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ:",
+        "hosp_search_label": "ಆಸ್ಪತ್ರೆ ಅಥವಾ ಸ್ಥಳವನ್ನು ಹುಡುಕಿ:",
+        "hosp_emergency_dispatch": "🚨 24x7 ತುರ್ತು ಪಶು ವೈದ್ಯಕೀಯ ಸೇವೆ",
+        "hosp_toll_free": "ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ: 1962 (ಮನೆಬಾಗಿಲಿಗೆ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್)",
+        "hosp_map_title": "🗺️ ಪಶುವೈದ್ಯಕೀಯ ಆಸ್ಪತ್ರೆಗಳ ನಕ್ಷೆ",
+        "hosp_results_count": "ಹತ್ತಿರದ ದೃಢೀಕೃತ ಪಶು ಚಿಕಿತ್ಸಾ ಕೇಂದ್ರಗಳು:",
+        "hosp_btn_call": "📞 ಕರೆ ಮಾಡಿ",
+        "hosp_btn_maps": "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ನ್ಯಾವಿಗೇಷನ್",
+        "hosp_services_title": "ಲಭ್ಯವಿರುವ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಸೇವೆಗಳು:",
+        "hosp_doctor_label": "ಪ್ರಭಾರ ವೈದ್ಯಾಧಿಕಾರಿ:",
+        "hosp_hours_label": "ಕಾರ್ಯಾಚರಣೆಯ ಸಮಯ:",
+        "hosp_address_label": "ವಿಳಾಸ:",
+        "hosp_distance_label": "ಅಂದಾಜು ದೂರ:",
+        "hosp_inpatient_beds": "ಒಳರೋಗಿ ಹಾಸಿಗೆಗಳ ಸಾಮರ್ಥ್ಯ:",
+        "hosp_quick_finder_title": "ತುರ್ತು ಕ್ರಮ: ತಕ್ಷಣದ ಚಿಕಿತ್ಸೆಗಾಗಿ ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು",
+        "btn_hospitals": "🏥 ಪಶು ಆಸ್ಪತ್ರೆಗಳು"
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -381,7 +421,27 @@ I18N = {
         "pdf_label_tag": "पशु टैग / ईयर टैग संख्या:",
         "pdf_label_owner": "मालिक / डेयरी फार्म का नाम:",
         "pdf_label_location": "स्थान / जिला:",
-        "pdf_label_doc": "परीक्षण अधिकारी / चिकित्सक:"
+        "pdf_label_doc": "परीक्षण अधिकारी / चिकित्सक:",
+        "tab_hospitals": "🏥 नजदीकी पशु चिकित्सालय",
+        "hosp_header": "🏥 नजदीकी पशु चिकित्सालय एवं आपातकालीन मोबाइल इकाइयाँ",
+        "hosp_desc": "सीधे जीपीएस नेविगेशन और आपातकालीन हेल्पलाइन के साथ 24x7 पशु अस्पतालों, जिला पॉलीक्लिनिक और 1962 मोबाइल इकाइयों का पता लगाएं।",
+        "hosp_select_district": "अपना जिला / स्थान चुनें:",
+        "hosp_select_type": "सुविधा का प्रकार चुनें:",
+        "hosp_search_label": "अस्पताल या स्थल खोजें:",
+        "hosp_emergency_dispatch": "🚨 24x7 आपातकालीन पशु चिकित्सा सहायता",
+        "hosp_toll_free": "राष्ट्रीय टोल-फ्री: 1962 (द्वार पर पशु एम्बुलेंस सेवा)",
+        "hosp_map_title": "🗺️ पशु चिकित्सा सुविधाओं का भौगोलिक वितरण",
+        "hosp_results_count": "सत्यापित निकटतम पशु चिकित्सा केंद्र:",
+        "hosp_btn_call": "📞 कॉल करें",
+        "hosp_btn_maps": "गूगल मैप्स नेविगेशन खोलें",
+        "hosp_services_title": "उपलब्ध लंपी रोग (LSD) उपचार एवं सुविधाएं:",
+        "hosp_doctor_label": "प्रभारी चिकित्सा अधिकारी:",
+        "hosp_hours_label": "कार्य समय:",
+        "hosp_address_label": "पता:",
+        "hosp_distance_label": "अनुमानित दूरी:",
+        "hosp_inpatient_beds": "भर्ती बिस्तर क्षमता:",
+        "hosp_quick_finder_title": "आपातकालीन कदम: तत्काल उपचार हेतु नजदीकी पशु अस्पताल",
+        "btn_hospitals": "🏥 पशु अस्पताल"
     }
 }
 
@@ -521,9 +581,10 @@ with st.sidebar:
 st.markdown(f'<div class="main-header">{t["title"]}</div>', unsafe_allow_html=True)
 st.markdown(f'<div class="sub-header">{t["subtitle"]}</div>', unsafe_allow_html=True)
 
-tab_demo, tab_chat, tab_benchmarks, tab_papers = st.tabs([
+tab_demo, tab_chat, tab_hospitals, tab_benchmarks, tab_papers = st.tabs([
     t["tab_demo"],
     t["tab_chat"],
+    t["tab_hospitals"],
     t["tab_benchmarks"],
     t["tab_papers"]
 ])
@@ -650,6 +711,27 @@ with tab_demo:
                 {t['lsd_step_3']}
                 {t['lsd_step_4']}
                 """)
+
+                # Immediate Hospital Quick Finder for Emergency Isolation & Inoculation
+                with st.expander(f"🏥 {t['hosp_quick_finder_title']}", expanded=True):
+                    import vet_hospitals
+                    q_col1, q_col2 = st.columns([1.5, 1])
+                    with q_col1:
+                        sel_d = st.selectbox("📍 " + t["hosp_select_district"], vet_hospitals.get_all_districts(), index=0, key="quick_hosp_dist")
+                    with q_col2:
+                        st.markdown(f"**{t['hosp_emergency_dispatch']}**")
+                        st.markdown("[📞 **Call 1962 (Toll-Free)**](tel:1962)")
+
+                    nearest_quick = vet_hospitals.find_nearest_hospitals(selected_district=sel_d, max_results=2)
+                    for n_h in nearest_quick:
+                        st.markdown(f"""
+                        **{n_h['name']}** (`{n_h['distance_km']} km away`)  
+                        📍 *{n_h['address']}*  
+                        📞 Phone: **{n_h['phone']}** | 🕒 {n_h['hours']}  
+                        👉 [🧭 {t['hosp_btn_maps']}]({n_h['gmaps_url']})
+                        """)
+                        st.markdown("---")
+                    st.caption(f"ℹ️ {t['tab_hospitals']} — Go to the dedicated tab for the full state-wide interactive GPS map.")
             else:
                 st.success(f"""
                 **{t['normal_steps_title']}**
@@ -979,9 +1061,9 @@ with tab_chat:
                 {"role": "assistant", "content": t["chat_welcome"]}
             ]
 
-        # Row 1: Knowledge Topics
+        # Row 1: Knowledge Topics & Hospital Quick Action
         st.markdown(f"**{t['quick_topics']}**")
-        quick_cols_1 = st.columns(4)
+        quick_cols_1 = st.columns(5)
         with quick_cols_1[0]:
             if st.button(t["btn_symp"], key="btn_symp"):
                 st.session_state.messages.append({"role": "user", "content": t["btn_symp"]})
@@ -1001,6 +1083,16 @@ with tab_chat:
             if st.button(t["btn_models"], key="btn_models"):
                 st.session_state.messages.append({"role": "user", "content": t["btn_models"]})
                 st.session_state.messages.append({"role": "assistant", "content": faq["models"]})
+                st.rerun()
+        with quick_cols_1[4]:
+            if st.button(t["btn_hospitals"], key="btn_hosp_quick"):
+                hosp_quick_reply = {
+                    "kn": "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್:** `1962` (ಮನೆಬಾಗಿಲಿಗೆ 24x7 ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನಾ ಸಹಾಯವಾಣಿ:** `8277100200`\n- ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರಿನ ಜಿಲ್ಲಾ ಪಾಲಿಕ್ಲಿನಿಕ್‌ಗಳು 24x7 ಸಿದ್ಧವಾಗಿವೆ.\n👉 ಪೂರ್ಣ ನಕ್ಷೆ ಮತ್ತು ಜಿಪಿಎಸ್ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ನೋಡಿ!",
+                    "hi": "🏥 **नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन:**\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस:** `1962` (24x7 द्वार पर सेवा)\n- **कर्नाटक पशुपालन हेल्पलाइन:** `8277100200`\n- हावेरी, धारवाड़, मैसूर, बेलगावी और बेंगलुरु के जिला पॉलीक्लिनिक 24x7 उपलब्ध हैं।\n👉 जीपीएस मैप और सीधे नेविगेशन के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!",
+                    "en": "🏥 **Nearest Veterinary Hospitals & 1962 Helpline:**\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free Doorstep Ambulance)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi & KVAFSU Hebbal are open 24x7.\n👉 Visit the **'🏥 Nearest Veterinary Hospital'** tab for full interactive GPS navigation!"
+                }.get(cur_lang_code, "🏥 Nearest Veterinary Hospitals: Call 1962 (Toll-Free).")
+                st.session_state.messages.append({"role": "user", "content": t["btn_hospitals"]})
+                st.session_state.messages.append({"role": "assistant", "content": hosp_quick_reply})
                 st.rerun()
 
         # Row 2: Instant Chart Bot Triggers
@@ -1110,6 +1202,13 @@ with tab_chat:
             elif any(w in q_lower for w in ["model", "mobilenet", "accuracy", "ಮಾದರಿ", "ನಿಖರತೆ", "मॉडल", "सटीकता"]):
                 reply = faq["models"]
                 chart_to_render = "accuracy"
+            elif any(w in q_lower for w in ["hospital", "clinic", "dispensary", "doctor", "emergency", "1962", "ಆಸ್ಪತ್ರೆ", "ಕ್ಲಿನಿಕ್", "ವೈದ್ಯ", "अस्पताल", "क्लिनिक", "डॉक्टर"]):
+                if cur_lang_code == "kn":
+                    reply = "### 🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** `1962` (ಮನೆಬಾಗಿಲಿಗೆ ತಕ್ಷಣದ ಚಿಕಿತ್ಸೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನಾ ನಿಯಂತ್ರಣ ಕೊಠಡಿ:** `8277100200`\n- **ಪ್ರಮುಖ 24x7 ಆಸ್ಪತ್ರೆಗಳು:** ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರು ಹೆಬ್ಬಾಳ ಸೂಪರ್ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಗಳು ಲಭ್ಯವಿವೆ.\n👉 ಪೂರ್ಣ ಜಿಪಿಎಸ್ ನಕ್ಷೆ ಮತ್ತು ನೇರ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ!"
+                elif cur_lang_code == "hi":
+                    reply = "### 🏥 नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस (24x7):** `1962` (द्वार पर आपातकालीन उपचार)\n- **कर्नाटक पशुपालन हेल्पलाइन:** `8277100200`\n- **प्रमुख 24x7 केंद्र:** हावेरी, धारवाड़, मैसूर, बेलगावी और बेंगलुरु हेब्बाल अस्पताल उपलब्ध हैं।\n👉 पूरे राज्य के जीपीएस मैप और सीधे नेविगेशन के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!"
+                else:
+                    reply = "### 🏥 Nearest Veterinary Hospitals & Emergency Dispatch\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free Doorstep Ambulance)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- **Key 24x7 Centers:** District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi, and KVAFSU Hebbal Bengaluru.\n👉 Open the **'🏥 Nearest Veterinary Hospital'** tab above for the interactive GPS map and 1-click turn-by-turn navigation!"
             elif any(w in q_lower for w in ["helpline", "phone", "contact", "doctor", "ಸಹಾಯವಾಣಿ", "ಸಂಪರ್ಕ", "हेल्पलाइन"]):
                 reply = "### 📞 Emergency Veterinary Helplines\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- **OIE / DAHD Central Control Desk:** `011-23384190`"
             elif any(w in q_lower for w in ["vaccin", "ಲಸಿಕೆ", "टीका", "shot"]):
@@ -1134,7 +1233,156 @@ with tab_chat:
                     if c_fig:
                         st.plotly_chart(c_fig, width="stretch")
 
-# ----------------- TAB 3: MODEL BENCHMARKS -----------------
+# ----------------- TAB 3: NEAREST VETERINARY HOSPITALS & MOBILE UNITS -----------------
+with tab_hospitals:
+    st.subheader(t["hosp_header"])
+    st.markdown(t["hosp_desc"])
+
+    # Emergency Dispatch Banner
+    eb1, eb2, eb3 = st.columns(3)
+    with eb1:
+        st.markdown("""
+        <div style="padding: 12px; background: #FEF2F2; border-left: 4px solid #EF4444; border-radius: 8px;">
+            <b style="color: #991B1B;">🚨 National MVU Helpline (24x7)</b><br/>
+            <span style="font-size: 1.3rem; font-weight: 700; color: #DC2626;">📞 1962</span> (Toll-Free)<br/>
+            <small style="color: #7F1D1D;">Emergency veterinary ambulance dispatched to doorstep</small>
+        </div>
+        """, unsafe_allow_html=True)
+    with eb2:
+        st.markdown("""
+        <div style="padding: 12px; background: #EFF6FF; border-left: 4px solid #3B82F6; border-radius: 8px;">
+            <b style="color: #1E40AF;">📞 Karnataka Animal Husbandry</b><br/>
+            <span style="font-size: 1.3rem; font-weight: 700; color: #2563EB;">8277100200</span><br/>
+            <small style="color: #1E3A8A;">State disease control room & outbreak notification</small>
+        </div>
+        """, unsafe_allow_html=True)
+    with eb3:
+        st.markdown("""
+        <div style="padding: 12px; background: #F0FDF4; border-left: 4px solid #10B981; border-radius: 8px;">
+            <b style="color: #065F46;">🔬 IAH&VB Viral Diagnostic Lab</b><br/>
+            <span style="font-size: 1.3rem; font-weight: 700; color: #059669;">080-23411502</span><br/>
+            <small style="color: #064E3B;">RT-PCR confirmation & Neethling vaccine supply</small>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    import vet_hospitals
+
+    # Filters row
+    col_dist, col_type, col_search = st.columns([1.5, 1.2, 1.3])
+    with col_dist:
+        selected_district = st.selectbox(
+            f"📍 {t['hosp_select_district']}",
+            vet_hospitals.get_all_districts(),
+            index=0,
+            key="hosp_main_district"
+        )
+    with col_type:
+        facility_types = [
+            "All Facilities",
+            "District Polyclinic (24x7)",
+            "Taluk Veterinary Hospital",
+            "Super Specialty Hospital",
+            "Mobile Veterinary Unit (1962)",
+            "Apex University Teaching Hospital (24x7)",
+            "State Viral Diagnostic & Vaccine Center",
+            "National Apex Research Institute (ICAR)"
+        ]
+        selected_type = st.selectbox(
+            f"🔍 {t['hosp_select_type']}",
+            facility_types,
+            index=0,
+            key="hosp_main_type"
+        )
+    with col_search:
+        search_kw = st.text_input(
+            f"🔎 {t['hosp_search_label']}",
+            placeholder="e.g. Haveri, Hubballi, Hebbal, Ranebennur...",
+            key="hosp_main_search"
+        )
+
+    # Fetch ranked hospitals based on selected district
+    hospitals_found = vet_hospitals.find_nearest_hospitals(
+        selected_district=selected_district,
+        facility_filter=selected_type,
+        max_results=20
+    )
+
+    if search_kw.strip():
+        q = search_kw.strip().lower()
+        hospitals_found = [
+            h for h in hospitals_found
+            if (q in h["name"].lower() or q in h["address"].lower() or q in h["district"].lower())
+        ]
+
+    st.markdown(f"### 📍 {t['hosp_results_count']} **{len(hospitals_found)}**")
+
+    col_map, col_list = st.columns([1.1, 1.4], gap="large")
+
+    with col_map:
+        st.markdown(f"#### {t['hosp_map_title']}")
+        if hospitals_found:
+            df_map = pd.DataFrame(hospitals_found)[["lat", "lon"]].rename(columns={"lat": "latitude", "lon": "longitude"})
+            st.map(df_map, latitude="latitude", longitude="longitude", size=45, zoom=6)
+            st.caption(f"📌 Displaying {len(hospitals_found)} certified clinical facilities relative to **{selected_district}** coordinates.")
+        else:
+            st.info("No centers match the chosen filters.")
+
+    with col_list:
+        for idx, h in enumerate(hospitals_found):
+            # Localized hospital title if available
+            disp_name = h["name"]
+            if t["lang_code"] == "kn" and "name_kn" in h:
+                disp_name = h["name_kn"]
+            elif t["lang_code"] == "hi" and "name_hi" in h:
+                disp_name = h["name_hi"]
+
+            with st.container(border=True):
+                h_top1, h_top2 = st.columns([3, 1.2])
+                with h_top1:
+                    st.markdown(f"#### 🏥 {disp_name}")
+                    st.caption(f"🏛️ **{h['type']}** • 📍 {h['district']}")
+                with h_top2:
+                    st.markdown(
+                        f"<div style='text-align: right; font-size: 1.15rem; font-weight: 700; color: #2563EB;'>📍 {h['distance_km']} km</div>"
+                        f"<div style='text-align: right; font-size: 0.75rem; color: #64748B;'>from {selected_district}</div>",
+                        unsafe_allow_html=True
+                    )
+
+                c_info1, c_info2 = st.columns([1.5, 1.5])
+                with c_info1:
+                    st.markdown(f"**{t['hosp_address_label']}** {h['address']}")
+                    st.markdown(f"📞 **Phone:** [{h['phone']}](tel:{h['phone']})")
+                    st.markdown(f"🚨 **Emergency Line:** [{h['emergency_phone']}](tel:{h['emergency_phone']})")
+                    st.markdown(f"🕒 **{t['hosp_hours_label']}** {h['hours']}")
+                    st.markdown(f"👨‍⚕️ **{t['hosp_doctor_label']}** {h['doctor']}")
+                    if h.get('bed_capacity', 0) > 0:
+                        st.markdown(f"🛏️ **{t['hosp_inpatient_beds']}** {h['bed_capacity']} cattle beds")
+                with c_info2:
+                    st.markdown(f"**{t['hosp_services_title']}**")
+                    for s in h["lsd_services"]:
+                        st.markdown(f"- ✅ {s}")
+                    st.link_button(
+                        f"🧭 {t['hosp_btn_maps']}",
+                        h["gmaps_url"],
+                        type="primary",
+                        use_container_width=True
+                    )
+
+    # Optional CSV export for farmers & field vets
+    with st.expander("📥 Export Full Veterinary Emergency Directory (CSV)", expanded=False):
+        df_export = pd.DataFrame(vet_hospitals.VET_HOSPITALS_DB)
+        csv_data = df_export.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            label="📄 Download Veterinary Hospitals Directory (.CSV)",
+            data=csv_data,
+            file_name="Veterinary_Hospitals_Directory_LSD.csv",
+            mime="text/csv",
+            key="dl_hosp_csv"
+        )
+
+# ----------------- TAB 4: MODEL BENCHMARKS -----------------
 with tab_benchmarks:
     st.subheader("CNN Architectures Comparative Performance")
     st.markdown("All 6 models were fine-tuned using transfer learning on the Lumpy Skin Disease dataset with a consistent training pipeline (224x224 input, Adam optimizer, lr=0.0001, 10 epochs).")
@@ -1179,7 +1427,7 @@ with tab_benchmarks:
         fig_loss.update_layout(height=280, margin=dict(l=20, r=20, t=40, b=20))
         st.plotly_chart(fig_loss)
 
-# ----------------- TAB 4: REFERENCE PAPERS -----------------
+# ----------------- TAB 5: REFERENCE PAPERS -----------------
 with tab_papers:
     st.subheader("Scientific Literature & Research Context")
     st.markdown("The project builds on extensive research in livestock disease monitoring, veterinary telemetry, and deep learning image diagnostics.")

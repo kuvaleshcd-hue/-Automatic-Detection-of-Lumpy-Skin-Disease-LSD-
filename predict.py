@@ -145,6 +145,7 @@ def main():
     parser.add_argument("--out-cam", default="gradcam_result.jpg", help="Output file path for Grad-CAM overlay image")
     parser.add_argument("--pdf", default=None, help="Generate official PDF clinical diagnostic certificate (e.g. --pdf report.pdf)")
     parser.add_argument("--animal-id", default="COW-TAG-CLI", help="Animal identification tag for clinical report")
+    parser.add_argument("--district", default="Haveri", help="District for nearest veterinary emergency clinic lookup (default: Haveri)")
     args = parser.parse_args()
 
     acc, loss = BENCHMARK_ACCURACIES[args.model.lower()]
@@ -166,6 +167,16 @@ def main():
         print("    - Immediately isolate the infected cow to prevent viral transmission.")
         print("    - Implement strict vector control (flies/mosquitoes/ticks).")
         print("    - Consult a qualified veterinarian for supportive treatment.")
+        try:
+            import vet_hospitals
+            nearest = vet_hospitals.find_nearest_hospitals(args.district, max_results=2)
+            print(f"\n🏥 Nearest Emergency Veterinary Facilities ({args.district}):")
+            for h in nearest:
+                print(f"    * {h['name']} ({h['distance_km']} km away)")
+                print(f"      Phone: {h['phone']} | Emergency: {h['emergency_phone']}")
+                print(f"      Maps : {h['gmaps_url']}")
+        except Exception:
+            pass
     else:
         print("✅ DIAGNOSTIC RESULT  : NORMAL / HEALTHY SKIN")
         print(f"Confidence (Normal)   : {normal_prob * 100:.2f}%")
