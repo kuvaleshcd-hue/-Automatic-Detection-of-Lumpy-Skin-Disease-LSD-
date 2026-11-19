@@ -7,6 +7,10 @@ Usage:
 
 import os
 import sys
+import warnings
+warnings.filterwarnings("ignore")
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
+os.environ["ORT_LOG_LEVEL"] = "3"
 import argparse
 import numpy as np
 from PIL import Image
@@ -150,6 +154,10 @@ def main():
     parser.add_argument("--animal-id", default="COW-TAG-CLI", help="Animal identification tag for clinical report")
     parser.add_argument("--district", default="Haveri", help="District for nearest veterinary emergency clinic lookup (default: Haveri)")
     args = parser.parse_args()
+
+    if not os.path.exists(args.image):
+        print(f"Error: Image '{args.image}' not found.")
+        sys.exit(1)
 
     acc, loss = BENCHMARK_ACCURACIES[args.model.lower()]
     print("=" * 65)

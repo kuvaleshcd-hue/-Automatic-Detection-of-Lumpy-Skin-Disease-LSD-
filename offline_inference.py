@@ -9,6 +9,10 @@ Works completely without internet access on rural Android smartphones, edge kios
 
 import os
 import time
+import warnings
+warnings.filterwarnings("ignore")
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
+os.environ["ORT_LOG_LEVEL"] = "3"
 import numpy as np
 from PIL import Image
 

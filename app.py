@@ -1,5 +1,9 @@
 import os
 import time
+import warnings
+warnings.filterwarnings("ignore")
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
+os.environ["ORT_LOG_LEVEL"] = "3"
 import streamlit as st
 import numpy as np
 import pandas as pd
@@ -857,7 +861,7 @@ with tab_demo:
             )
             fig.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
             fig.update_layout(height=240, margin=dict(l=20, r=20, t=20, b=20), showlegend=False)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
             # Clinical Veterinary Protocols
             st.markdown(f"#### {t['vet_protocol']}")
