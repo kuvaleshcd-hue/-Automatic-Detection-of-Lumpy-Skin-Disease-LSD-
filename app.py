@@ -251,7 +251,22 @@ I18N = {
         "hosp_btn_view_map": "View on Google Maps",
         "hosp_focus_label": "🎯 Click to Focus & Highlight Facility:",
         "hosp_all_facilities": "All Facilities (Overview)",
-        "hosp_estimated_time": "Estimated Travel Time:"
+        "hosp_estimated_time": "Estimated Travel Time:",
+        "tab_gis": "🗺️ GIS Outbreak Map",
+        "gis_header": "🗺️ Geo-Spatial GIS Outbreak Surveillance & Epidemic Tracking",
+        "gis_desc": "Live epidemiological monitoring of active Lumpy Skin Disease (LSD) clusters, ring vaccination progress, vector pressure, and containment zones across Karnataka and India.",
+        "gis_map_style": "Select Map Visualization Mode:",
+        "gis_style_bubble": "🔴 Epidemiological Risk Bubble Map",
+        "gis_style_density": "🔥 Thermal Outbreak Density Heatmap",
+        "gis_filter_state": "Filter State / Geographic Belt:",
+        "gis_filter_tier": "Filter Epidemiological Risk Tier:",
+        "gis_kpi_active": "🚨 Active Infected Cattle",
+        "gis_kpi_recovered": "✅ Recovered Cattle",
+        "gis_kpi_vaccine": "💉 Ring Vaccination Coverage",
+        "gis_kpi_critical": "⚠️ Critical Hotspots",
+        "gis_table_title": "📋 District Epidemiological Surveillance & Containment Log",
+        "gis_btn_export": "📄 Export GIS Outbreak Bulletin (.CSV)",
+        "btn_gis_map": "🗺️ GIS Outbreak Map"
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -364,7 +379,22 @@ I18N = {
         "hosp_btn_view_map": "ಗೂಗಲ್ ಮ್ಯಾಪ್‌ನಲ್ಲಿ ನೋಡಿ",
         "hosp_focus_label": "🎯 ಹೈಲೈಟ್ ಮಾಡಲು ಆಸ್ಪತ್ರೆಯನ್ನು ಆರಿಸಿ:",
         "hosp_all_facilities": "ಎಲ್ಲಾ ಸೌಲಭ್ಯಗಳು (ಅವಲೋಕನ)",
-        "hosp_estimated_time": "ಅಂದಾಜು ಪ್ರಯಾಣದ ಸಮಯ:"
+        "hosp_estimated_time": "ಅಂದಾಜು ಪ್ರಯಾಣದ ಸಮಯ:",
+        "tab_gis": "🗺️ GIS ರೋಗ ಹರಡುವಿಕೆ ನಕ್ಷೆ",
+        "gis_header": "🗺️ ಜಿಯೋ-ಸ್ಪೇಷಿಯಲ್ GIS ರೋಗ ಹರಡುವಿಕೆ ಮತ್ತು ಕಣ್ಗಾವಲು ನಕ್ಷೆ",
+        "gis_desc": "ಕರ್ನಾಟಕ ಹಾಗೂ ದೇಶಾದ್ಯಂತ ಚರ್ಮ ಗಂಟು ರೋಗದ (LSD) ಸಕ್ರಿಯ ಪ್ರಕರಣಗಳು, ಲಸಿಕಾಕರಣದ ಪ್ರಗತಿ ಮತ್ತು ಕ್ವಾರಂಟೈನ್ ವಲಯಗಳ ಲೈವ್ ವಿಶ್ಲೇಷಣೆ.",
+        "gis_map_style": "ನಕ್ಷೆಯ ಶೈಲಿಯನ್ನು ಆರಿಸಿ:",
+        "gis_style_bubble": "🔴 ರೋಗ ಹರಡುವಿಕೆಯ ಬಬಲ್ ನಕ್ಷೆ",
+        "gis_style_density": "🔥 ಥರ್ಮಲ್ ಸಾಂದ್ರತೆ ಹೀಟ್‌ಮ್ಯಾಪ್",
+        "gis_filter_state": "ರಾಜ್ಯ / ವಲಯವನ್ನು ಆರಿಸಿ:",
+        "gis_filter_tier": "ಅಪಾಯದ ಮಟ್ಟವನ್ನು ಆರಿಸಿ:",
+        "gis_kpi_active": "🚨 ಸಕ್ರಿಯ ಸೋಂಕಿತ ಹಸುಗಳು",
+        "gis_kpi_recovered": "✅ ಗುಣಮುಖವಾದ ಹಸುಗಳು",
+        "gis_kpi_vaccine": "💉 ಲಸಿಕಾಕರಣದ ಪ್ರಮಾಣ",
+        "gis_kpi_critical": "⚠️ ಗಂಭೀರ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು",
+        "gis_table_title": "📋 ಜಿಲ್ಲಾವಾರು ರೋಗ ಕಣ್ಗಾವಲು ಮತ್ತು ನಿಯಂತ್ರಣ ದಾಖಲೆ",
+        "gis_btn_export": "📄 GIS ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (.CSV)",
+        "btn_gis_map": "🗺️ GIS ನಕ್ಷೆ"
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -477,7 +507,22 @@ I18N = {
         "hosp_btn_view_map": "गूगल मैप पर देखें",
         "hosp_focus_label": "🎯 हाईलाइट और फोकस करने हेतु अस्पताल चुनें:",
         "hosp_all_facilities": "सभी सुविधाएं (अवलोकन)",
-        "hosp_estimated_time": "अनुमानित यात्रा समय:"
+        "hosp_estimated_time": "अनुमानित यात्रा समय:",
+        "tab_gis": "🗺️ GIS रोग प्रकोप मानचित्र",
+        "gis_header": "🗺️ भू-स्थानिक GIS प्रकोप निगरानी एवं महामारी ट्रैकिंग",
+        "gis_desc": "कर्नाटक और भारत भर में लंपी त्वचा रोग (LSD) के सक्रिय मामलों, टीकाकरण प्रगति और नियंत्रण क्षेत्रों की लाइव जीआईएस मैपिंग।",
+        "gis_map_style": "मानचित्र दृश्य शैली चुनें:",
+        "gis_style_bubble": "🔴 महामारी जोखिम बबल मैप",
+        "gis_style_density": "🔥 थर्मल प्रकोप घनत्व हीटमैप",
+        "gis_filter_state": "राज्य / क्षेत्र फ़िल्टर करें:",
+        "gis_filter_tier": "जोखिम स्तर फ़िल्टर करें:",
+        "gis_kpi_active": "🚨 सक्रिय संक्रमित मवेशी",
+        "gis_kpi_recovered": "✅ स्वस्थ हुए मवेशी",
+        "gis_kpi_vaccine": "💉 टीकाकरण कवरेज",
+        "gis_kpi_critical": "⚠️ गंभीर हॉटस्पॉट",
+        "gis_table_title": "📋 जिलावार प्रकोप निगरानी एवं रोकथाम तालिका",
+        "gis_btn_export": "📄 GIS प्रकोप बुलेटिन डाउनलोड करें (.CSV)",
+        "btn_gis_map": "🗺️ GIS प्रकोप मैप"
     }
 }
 
@@ -617,9 +662,10 @@ with st.sidebar:
 st.markdown(f'<div class="main-header">{t["title"]}</div>', unsafe_allow_html=True)
 st.markdown(f'<div class="sub-header">{t["subtitle"]}</div>', unsafe_allow_html=True)
 
-tab_demo, tab_chat, tab_hospitals, tab_benchmarks, tab_papers = st.tabs([
+tab_demo, tab_chat, tab_gis, tab_hospitals, tab_benchmarks, tab_papers = st.tabs([
     t["tab_demo"],
     t["tab_chat"],
+    t["tab_gis"],
     t["tab_hospitals"],
     t["tab_benchmarks"],
     t["tab_papers"]
@@ -942,6 +988,10 @@ with tab_chat:
             fig.update_traces(textposition='top center')
             fig.update_layout(height=400, margin=dict(l=20, r=20, t=40, b=20))
             return fig
+        elif chart_type == "gis_outbreak":
+            import gis_outbreak
+            df_gis = gis_outbreak.get_outbreak_dataframe()
+            return gis_outbreak.create_outbreak_bubble_map(df_gis)
         return None
 
     # Multilingual FAQ Knowledge Base
@@ -1079,7 +1129,8 @@ with tab_chat:
                 "1. CNN Architectures Test Accuracy Comparison",
                 "2. Model Parameter Complexity vs Accuracy (Efficiency Frontier)",
                 "3. Model Inference Loss Comparison",
-                "4. Primary LSD Vector Transmission Distribution"
+                "4. Primary LSD Vector Transmission Distribution",
+                "5. GIS Cattle Disease Outbreak Hotspots Map"
             ]
         )
 
@@ -1095,6 +1146,9 @@ with tab_chat:
         elif "Vector Transmission" in chart_choice:
             fig_pie = create_chart_figure("vectors")
             st.plotly_chart(fig_pie, width="stretch")
+        elif "Outbreak Hotspots" in chart_choice:
+            fig_gis_studio = create_chart_figure("gis_outbreak")
+            st.plotly_chart(fig_gis_studio, width="stretch")
 
     # ---------------- MODE 1: CONVERSATIONAL Q&A & IN-CHAT CHART BOT ----------------
     else:
@@ -1139,7 +1193,7 @@ with tab_chat:
                 st.rerun()
 
         # Row 2: Instant Chart Bot Triggers
-        quick_cols_2 = st.columns(4)
+        quick_cols_2 = st.columns(5)
         with quick_cols_2[0]:
             if st.button(t["btn_chart_acc"], key="btn_chart_acc"):
                 chart_text = {
@@ -1184,6 +1238,17 @@ with tab_chat:
                 st.session_state.messages.append({"role": "assistant", "content": eff_text, "chart": "efficiency"})
                 st.rerun()
 
+        with quick_cols_2[4]:
+            if st.button(t["btn_gis_map"], key="btn_chat_gis"):
+                gis_chat_text = {
+                    "kn": "🗺️ **GIS ರೋಗ ಹರಡುವಿಕೆ ನಕ್ಷೆ:** ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತದ ಸಕ್ರಿಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಮತ್ತು ಲಸಿಕಾಕರಣದ ಲೈವ್ ಜಿಐಎಸ್ ನಕ್ಷೆ ಇಲ್ಲಿದೆ:",
+                    "hi": "🗺️ **GIS प्रकोप मानचित्र:** कर्नाटक और भारत भर के सक्रिय लंपी क्लस्टर्स और टीकाकरण कवरेज का लाइव मैप यहाँ है:",
+                    "en": "🗺️ **GIS Outbreak Surveillance Map:** Here is the live geospatial visualization of active LSD outbreak clusters and ring vaccination:"
+                }.get(cur_lang_code, "🗺️ **GIS Outbreak Surveillance Map:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_gis_map"]})
+                st.session_state.messages.append({"role": "assistant", "content": gis_chat_text, "chart": "gis_outbreak"})
+                st.rerun()
+
         # Render chat messages (including dynamic interactive charts)
         for msg in st.session_state.messages:
             with st.chat_message(msg["role"]):
@@ -1205,8 +1270,15 @@ with tab_chat:
             chart_to_render = None
 
             # 1. Chart Bot Intent Detection
-            if any(w in q_lower for w in ["chart", "graph", "plot", "ನಕ್ಷೆ", "ಗ್ರಾಫ್", "ಚಾರ್ಟ್", "चार्ट", "ग्राफ"]):
-                if any(w in q_lower for w in ["vector", "spread", "fly", "mosquito", "ಹರಡು", "ವಾಹಕ", "प्रसार"]):
+            if any(w in q_lower for w in ["chart", "graph", "plot", "ನಕ್ಷೆ", "ಗ್ರಾಫ್", "ಚಾರ್ಟ್", "चार्ट", "ग्राफ", "gis", "outbreak", "map"]):
+                if any(w in q_lower for w in ["gis", "outbreak", "hotspot", "epidemic", "cluster", "ಪ್ರಕೋಪ", "ಪ್ರಕರಣ", "हॉटस्पॉट", "प्रकोप"]):
+                    chart_to_render = "gis_outbreak"
+                    reply = {
+                        "kn": "🗺️ **GIS ರೋಗ ಹರಡುವಿಕೆ ನಕ್ಷೆ:** ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತದ ಸಕ್ರಿಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಮತ್ತು ಲಸಿಕಾಕರಣದ ಲೈವ್ ಜಿಐಎಸ್ ನಕ್ಷೆ ಇಲ್ಲಿದೆ:",
+                        "hi": "🗺️ **GIS रोग प्रकोप मानचित्र:** कर्नाटक और भारत के सक्रिय लंपी क्लस्टर्स और टीकाकरण का लाइव मैप यहाँ है:",
+                        "en": "🗺️ **GIS Outbreak Surveillance Map:** Here is the live geospatial visualization of active LSD outbreak clusters and ring vaccination:"
+                    }.get(cur_lang_code, "🗺️ **GIS Outbreak Surveillance Map:**")
+                elif any(w in q_lower for w in ["vector", "spread", "fly", "mosquito", "ಹರಡು", "ವಾಹಕ", "प्रसार"]):
                     chart_to_render = "vectors"
                     reply = {
                         "kn": "📊 **ವಾಹಕಗಳ ವಿತರಣೆ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು ಮತ್ತು ಸೊಳ್ಳೆಗಳ ಪ್ರಭಾವದ ವಿಶ್ಲೇಷಣೆ ಇಲ್ಲಿದೆ:",
@@ -1276,7 +1348,101 @@ with tab_chat:
                     if c_fig:
                         st.plotly_chart(c_fig, width="stretch")
 
-# ----------------- TAB 3: NEAREST VETERINARY HOSPITALS & MOBILE UNITS -----------------
+# ----------------- TAB 3: GIS OUTBREAK SURVEILLANCE & EPIDEMIC TRACKING -----------------
+with tab_gis:
+    st.subheader(t["gis_header"])
+    st.markdown(t["gis_desc"])
+
+    import gis_outbreak
+
+    # 1. Filter and Visualization Mode Bar
+    g_col1, g_col2, g_col3 = st.columns([1.3, 1.3, 1.4])
+    with g_col1:
+        map_style = st.radio(
+            t["gis_map_style"],
+            [t["gis_style_bubble"], t["gis_style_density"]],
+            horizontal=False,
+            key="gis_map_style_choice"
+        )
+    with g_col2:
+        state_opts = ["All", "Karnataka", "Gujarat", "Rajasthan", "Maharashtra", "Punjab"]
+        selected_state = st.selectbox(
+            t["gis_filter_state"],
+            state_opts,
+            index=0,
+            key="gis_state_filter"
+        )
+    with g_col3:
+        tier_opts = ["All", "Critical Hotspot", "Moderate Alert", "Controlled / Vigilance"]
+        selected_tier = st.selectbox(
+            t["gis_filter_tier"],
+            tier_opts,
+            index=0,
+            key="gis_tier_filter"
+        )
+
+    # Filter outbreak data
+    df_outbreak = gis_outbreak.get_outbreak_dataframe(filter_state=selected_state, filter_tier=selected_tier)
+    kpis = gis_outbreak.get_surveillance_kpis(df_outbreak)
+
+    # 2. Key Epidemiological Surveillance KPI Cards
+    kpi_c1, kpi_c2, kpi_c3, kpi_c4 = st.columns(4)
+    with kpi_c1:
+        st.metric(label=t["gis_kpi_active"], value=f"{kpis['total_active']:,}", delta=f"{kpis['critical_count']} Hotspot Districts", delta_color="inverse")
+    with kpi_c2:
+        st.metric(label=t["gis_kpi_recovered"], value=f"{kpis['total_recovered']:,}", delta=f"{kpis['avg_recovery_rate']}% Herd Recovery")
+    with kpi_c3:
+        st.metric(label=t["gis_kpi_vaccine"], value=f"{kpis['avg_vaccination_rate']}%", delta="Homologous Neethling Target")
+    with kpi_c4:
+        st.metric(label="🚐 Active MVU Units", value=f"{kpis['total_mvu']}", delta="1962 Ambulances Deployed")
+
+    st.markdown("---")
+
+    # 3. Interactive GIS Map Rendering
+    zoom_val = 5.2 if selected_state == "All" else 6.8
+    center_c = {"lat": 14.8, "lon": 75.6} if selected_state in ["All", "Karnataka"] else {"lat": 22.0, "lon": 75.0}
+
+    if map_style == t["gis_style_bubble"]:
+        fig_gis = gis_outbreak.create_outbreak_bubble_map(df_outbreak, center_lat=center_c["lat"], center_lon=center_c["lon"], zoom=zoom_val)
+    else:
+        fig_gis = gis_outbreak.create_outbreak_density_map(df_outbreak, center_lat=center_c["lat"], center_lon=center_c["lon"], zoom=zoom_val)
+
+    if fig_gis:
+        st.plotly_chart(fig_gis, width="stretch")
+    else:
+        st.warning("No district surveillance data matches the selected filter parameters.")
+
+    # 4. District Epidemiological Surveillance & Containment Log Table
+    st.markdown(f"### {t['gis_table_title']}")
+
+    display_cols = ["district", "state", "risk_tier", "active_cases", "recovered_cases", "recovery_rate", "vaccination_rate", "containment_status", "vector_density", "mvu_deployed"]
+    renamed_cols = {
+        "district": "District",
+        "state": "State",
+        "risk_tier": "Epidemiological Risk Tier",
+        "active_cases": "Active Cattle Cases",
+        "recovered_cases": "Recovered Cattle",
+        "recovery_rate": "Recovery Rate (%)",
+        "vaccination_rate": "Vaccination (%)",
+        "containment_status": "Quarantine / Containment Status",
+        "vector_density": "Primary Vector Pressure",
+        "mvu_deployed": "1962 MVUs Deployed"
+    }
+
+    df_display = df_outbreak[display_cols].rename(columns=renamed_cols)
+    st.dataframe(df_display, width="stretch", hide_index=True)
+
+    # 5. Export Bulletin Action
+    csv_bytes = df_display.to_csv(index=False).encode('utf-8')
+    st.download_button(
+        label=t["gis_btn_export"],
+        data=csv_bytes,
+        file_name="GIS_LSD_Outbreak_Surveillance_Bulletin.csv",
+        mime="text/csv",
+        key="dl_gis_bulletin"
+    )
+
+# ----------------- TAB 4: NEAREST VETERINARY HOSPITALS & MOBILE UNITS -----------------
 with tab_hospitals:
     st.subheader(t["hosp_header"])
     st.markdown(t["hosp_desc"])
@@ -1545,7 +1711,7 @@ with tab_hospitals:
             key="dl_hosp_csv"
         )
 
-# ----------------- TAB 4: MODEL BENCHMARKS -----------------
+# ----------------- TAB 5: MODEL BENCHMARKS -----------------
 with tab_benchmarks:
     st.subheader("CNN Architectures Comparative Performance")
     st.markdown("All 6 models were fine-tuned using transfer learning on the Lumpy Skin Disease dataset with a consistent training pipeline (224x224 input, Adam optimizer, lr=0.0001, 10 epochs).")
@@ -1590,7 +1756,7 @@ with tab_benchmarks:
         fig_loss.update_layout(height=280, margin=dict(l=20, r=20, t=40, b=20))
         st.plotly_chart(fig_loss)
 
-# ----------------- TAB 5: REFERENCE PAPERS -----------------
+# ----------------- TAB 6: REFERENCE PAPERS -----------------
 with tab_papers:
     st.subheader("Scientific Literature & Research Context")
     st.markdown("The project builds on extensive research in livestock disease monitoring, veterinary telemetry, and deep learning image diagnostics.")

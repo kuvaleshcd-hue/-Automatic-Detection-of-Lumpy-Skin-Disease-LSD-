@@ -127,6 +127,12 @@ export function DashboardPage() {
           : lang === 'hi'
           ? "🦟 **प्रसार:** खून चूसने वाली मक्खियां, मच्छर और चिचड़ी (Ticks) मुख्य वाहक हैं। बाड़े में नीम तेल या कीटनाशक छिड़कें।"
           : "🦟 **Transmission:** Primarily vector-borne via hematophagous insects (biting flies *Stomoxys*, mosquitoes *Aedes*, and ticks). Disinfect pens with pyrethroid repellents."
+      } else if (qLower.includes('gis') || qLower.includes('outbreak') || qLower.includes('hotspot') || qLower.includes('ಪ್ರಕೋಪ') || qLower.includes('ಹಾಟ್‌ಸ್ಪಾಟ್') || qLower.includes('प्रकोप') || qLower.includes('हॉटस्पॉट')) {
+        replyText = lang === 'kn'
+          ? "🗺️ **GIS ರೋಗ ಪ್ರಕೋಪ ನಕ್ಷೆ & ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು:**\n- ಹಾವೇರಿ, ಧಾರವಾಡ ಮತ್ತು ಬೆಳಗಾವಿ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ಪ್ರಮುಖ ಕಣ್ಗಾವಲು ವಲಯಗಳು ಸಕ್ರಿಯವಾಗಿವೆ.\n- ಶೇ. 84.8% ರಿಂಗ್ ವ್ಯಾಕ್ಸಿನೇಷನ್ ಕವರೇಜ್ ಸಾಧಿಸಲಾಗಿದೆ.\n👉 ವಿವರವಾದ ಜಿಐಎಸ್ ಬಬಲ್ ನಕ್ಷೆ ಮತ್ತು ಥರ್ಮಲ್ ಡೆನ್ಸಿಟಿ ಹೀಟ್‌ಮ್ಯಾಪ್‌ಗಾಗಿ **'🗺️ GIS Outbreak Map'** ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ!"
+          : lang === 'hi'
+          ? "🗺️ **GIS प्रकोप निगरानी मानचित्र एवं हॉटस्पॉट:**\n- हावेरी, धारवाड़ एवं बेलगावी जिलों में उच्च निगरानी क्षेत्र सक्रिय हैं।\n- 84.8% रिंग टीकाकरण कवरेज हासिल किया गया है।\n👉 विस्तृत जीआईएस बबल मैप और थर्मल हीटमैप देखने के लिए **'🗺️ GIS Outbreak Map'** टैब देखें!"
+          : "🗺️ **GIS Outbreak Surveillance & Epidemiological Map:**\n- Active surveillance clusters identified across Haveri, Dharwad, Belagavi, and national dairy corridors.\n- 84.8% Ring Vaccination Coverage achieved with containment zones active.\n👉 Switch to the **'🗺️ GIS Outbreak Map'** tab to inspect interactive bubble risk clusters, thermal viral density, and download the containment CSV bulletin!"
       } else if (qLower.includes('hospital') || qLower.includes('clinic') || qLower.includes('doctor') || qLower.includes('1962') || qLower.includes('ಆಸ್ಪತ್ರೆ') || qLower.includes('ಕ್ಲಿನಿಕ್') || qLower.includes('ವೈದ್ಯ') || qLower.includes('अस्पताल') || qLower.includes('क्लिनिक')) {
         replyText = lang === 'kn'
           ? "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** 📞 **1962** (ಮನೆಬಾಗಿಲಿಗೆ ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನೆ:** **8277100200**\n- ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರು ಹೆಬ್ಬಾಳ ಸೂಪರ್ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಗಳು ಲಭ್ಯವಿವೆ.\n👉 ಪೂರ್ಣ ಜಿಪಿಎಸ್ ನಕ್ಷೆ ಮತ್ತು ನೇರ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ನೋಡಿ!"
