@@ -8,13 +8,52 @@
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Plotly](https://img.shields.io/badge/Plotly-GIS%20Maps-3F4F75?style=flat&logo=plotly&logoColor=white)](https://plotly.com/)
+[![ReportLab](https://img.shields.io/badge/ReportLab-PDF%20Certificates-D13838?style=flat&logo=adobeacrobatreader&logoColor=white)](https://www.reportlab.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ![LSD Cover](assets/Lumpy-Skin-Disease.jpg)
 
 An end-to-end deep learning diagnostic suite, epidemiological surveillance system, and interactive web platform for the automatic detection, explainable clinical triage, and geo-spatial tracking of **Lumpy Skin Disease (LSD)** in cattle (*Bos taurus* / *Bos indicus*).
 
-The system integrates fine-tuned Convolutional Neural Networks (**MobileNetV2** reaching **94.16% diagnostic accuracy**), **Offline Edge AI Model Compression (TensorFlow Lite INT8 Quantization down to 2.73 MB & ONNX Runtime)**, **Grad-CAM visual heatmaps (Explainable AI)**, automated **PDF Clinical Diagnostic Reports**, a trilingual **Dr. Bovine AI Chatbot & Chart Studio**, a live **GIS Outbreak Surveillance Heatmap**, a GPS-powered **Nearest Veterinary Hospital Locator**, and a modern **React + Vite dashboard**.
+The platform integrates fine-tuned Convolutional Neural Networks (**MobileNetV2** reaching **94.16% diagnostic accuracy**), **Offline Edge AI Model Compression (TensorFlow Lite INT8 Quantization down to 2.73 MB & ONNX Runtime)**, **Grad-CAM visual heatmaps (Explainable AI)**, automated **PDF Clinical Diagnostic Reports**, a trilingual **Dr. Bovine AI Chatbot & Chart Studio**, a live **GIS Outbreak Surveillance Heatmap**, a GPS-powered **Nearest Veterinary Hospital Locator**, and a modern **React 18 + Vite dashboard**.
+
+---
+
+## 🏗️ End-to-End System Architecture
+
+```
+                                  [ Cattle Dermis Image Input ]
+                                  /                           \
+                   📁 Direct Photo Upload           📸 Live Field Camera Capture
+                                  \                           /
+                                 ▼                             ▼
+                ┌─────────────────────────────────────────────────────────────┐
+                │          HIGH-SPEED INFERENCE & EDGE COMPRESSION             │
+                │                                                             │
+                │   ⚡ TFLite INT8 Quantized (2.73 MB, 5.5 ms) - 100% OFFLINE │
+                │   📱 TFLite Float32 (9.73 MB, 9.3 ms)                      │
+                │   🌐 ONNX Runtime (9.76 MB, 4.9 ms) - Cross-Platform Edge   │
+                │   🧠 TensorFlow / Keras Baseline (22.0 MB, 32.0 ms)         │
+                └──────────────────────────────┬──────────────────────────────┘
+                                               │
+                                               ▼
+         ┌─────────────────────────────────────────────────────────────────────────────┐
+         │                    CLINICAL DECISION SUPPORT & EXPLAINABILITY               │
+         ├─────────────────────────────┬───────────────────────────────┬───────────────┤
+         │ 🔥 Grad-CAM Heatmaps (XAI)  │ 📑 Certified PDF Diagnostic   │ 🏥 Nearest Vet│
+         │ Localizes nodular lesions   │ Reports with Animal Ear Tag   │ Hospitals with│
+         │ directly on cow dermis      │ ID, biosecurity & 1962 hotline│ GPS directions│
+         └─────────────────────────────┴───────────────────────────────┴───────────────┘
+                                               │
+                                               ▼
+         ┌─────────────────────────────────────────────────────────────────────────────┐
+         │                   EPIDEMIOLOGICAL SURVEILLANCE & TRIAGE                     │
+         ├─────────────────────────────────────────────┬───────────────────────────────┤
+         │ 🗺️ GIS Outbreak Bubble & Heatmaps            │ 🤖 Trilingual Dr. Bovine AI   │
+         │ Regional cluster telemetry, vaccination &   │ Chatbot & Interactive Chart   │
+         │ 1962 Mobile Veterinary Unit (MVU) tracking  │ Studio (English, ಕನ್ನಡ, हिन्दी)│
+         └─────────────────────────────────────────────┴───────────────────────────────┘
+```
 
 ---
 
@@ -196,6 +235,20 @@ To re-export or benchmark the compressed models:
 ```bash
 python edge_converter.py
 ```
+
+---
+
+## 📶 Testing 100% Offline Mode (Without Wi-Fi / Internet)
+
+The web application and AI inference engines run completely on your local computer's hardware without needing any internet connection:
+
+1. **Launch the Web App:**
+   ```bash
+   streamlit run app.py
+   ```
+2. **Turn Wi-Fi OFF:** Turn off Wi-Fi or enable Airplane Mode on your device.
+3. **Open Browser:** Navigate to `http://localhost:8501`.
+4. **Run Diagnostics:** Upload any cow photo or use your webcam. It executes locally in **~5 milliseconds** using the **2.73 MB** TensorFlow Lite model, displays the **📶 100% Offline Mode Active** badge, and generates certified PDF reports with zero internet access!
 
 ---
 
