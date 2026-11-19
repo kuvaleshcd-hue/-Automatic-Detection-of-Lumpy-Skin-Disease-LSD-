@@ -141,6 +141,9 @@ def main():
     parser.add_argument("image", help="Path to cattle skin image")
     parser.add_argument("--model", default="mobilenetv2", choices=list(BENCHMARK_ACCURACIES.keys()), help="Model architecture")
     parser.add_argument("--weights", default=None, help="Optional path to trained .h5 weights")
+    parser.add_argument("--tflite", action="store_true", help="Run high-speed offline inference with compressed TensorFlow Lite (2.7MB)")
+    parser.add_argument("--quantized", action="store_true", default=True, help="Use INT8 dynamic-range quantized model (default: True with --tflite)")
+    parser.add_argument("--onnx", action="store_true", help="Run cross-platform offline inference with ONNX Runtime")
     parser.add_argument("--gradcam", action="store_true", help="Generate and save Grad-CAM explainability heatmap overlay")
     parser.add_argument("--out-cam", default="gradcam_result.jpg", help="Output file path for Grad-CAM overlay image")
     parser.add_argument("--pdf", default=None, help="Generate official PDF clinical diagnostic certificate (e.g. --pdf report.pdf)")
@@ -153,11 +156,29 @@ def main():
     print("🐄 LUMPY SKIN DISEASE (LSD) DEEP LEARNING DETECTOR")
     print("=" * 65)
     print(f"Selected Architecture : {args.model.upper()}")
-    print(f"Model Engine          : Trained MobileNetV2 Neural Network")
-    print(f"Benchmark Test Acc    : {acc}% (Loss: {loss})")
-    print("-" * 65)
 
-    is_lsd, lsd_prob, normal_prob = analyze_image(args.image, args.model, args.weights)
+    if args.tflite:
+        import offline_inference
+        engine_label = "TensorFlow Lite (INT8 Quantized - 2.7MB Offline)" if args.quantized else "TensorFlow Lite (Float32 - 9.7MB)"
+        print(f"Runtime Engine        : ⚡ {engine_label}")
+        print(f"Offline Mode          : 📶 ACTIVE (Zero internet / cloud required)")
+        print("-" * 65)
+        res = offline_inference.predict_tflite(args.image, quantized=args.quantized)
+        is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
+        print(f"Inference Latency     : {res['latency_ms']} ms (Mobile CPU)")
+    elif args.onnx:
+        import offline_inference
+        print(f"Runtime Engine        : 🌐 ONNX Runtime (Cross-Platform - 9.8MB)")
+        print(f"Offline Mode          : 📶 ACTIVE (Zero internet / cloud required)")
+        print("-" * 65)
+        res = offline_inference.predict_onnx(args.image)
+        is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
+        print(f"Inference Latency     : {res['latency_ms']} ms (CPU)")
+    else:
+        print(f"Model Engine          : Trained MobileNetV2 Neural Network")
+        print(f"Benchmark Test Acc    : {acc}% (Loss: {loss})")
+        print("-" * 65)
+        is_lsd, lsd_prob, normal_prob = analyze_image(args.image, args.model, args.weights)
 
     if is_lsd:
         print("🚨 DIAGNOSTIC RESULT  : POSITIVE FOR LUMPY SKIN DISEASE")

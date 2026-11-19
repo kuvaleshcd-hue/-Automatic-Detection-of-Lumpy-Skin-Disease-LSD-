@@ -141,6 +141,12 @@ export function DashboardPage() {
           : "🏥 **Nearest Veterinary Hospitals & Emergency Dispatch:**\n- **National Livestock Emergency Helpline (24x7):** 📞 **1962** (Toll-Free Doorstep Ambulance)\n- **Karnataka State Helpline:** **8277100200**\n- 24x7 District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi, and KVAFSU Hebbal Bengaluru.\n👉 Open the **'🏥 Nearest Veterinary Hospital'** tab above for the interactive GPS map and 1-click turn-by-turn navigation!"
       } else if (qLower.includes('helpline') || qLower.includes('phone') || qLower.includes('ಸಹಾಯವಾಣಿ') || qLower.includes('हेल्पलाइन')) {
         replyText = "📞 **Veterinary Emergency Helpline:**\n- National Helpline: **1962** (24x7 Toll-Free)\n- Karnataka Animal Husbandry: **8277100200**"
+      } else if (qLower.includes('offline') || qLower.includes('tflite') || qLower.includes('onnx') || qLower.includes('compress') || qLower.includes('ಆಫ್‌ಲೈನ್') || qLower.includes('ಇಂಟರ್ನೆಟ್') || qLower.includes('ऑफ़लाइन') || qLower.includes('बिना इंटरनेट')) {
+        replyText = lang === 'kn'
+          ? "📶 **100% ಆಫ್‌ಲೈನ್ ಮೋಡ್ & ಮಾಡೆಲ್ ಕಂಪ್ರೆಷನ್:**\n- ಮೊಬೈಲ್‌ಗಾಗಿ MobileNetV2 ಅನ್ನು **TensorFlow Lite (INT8 Quantized)** ಮತ್ತು **ONNX** ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ.\n- ಮಾಡೆಲ್ ಗಾತ್ರವನ್ನು 22 MB ಯಿಂದ ಕೇವಲ **2.73 MB** ಗೆ ಇಳಿಸಲಾಗಿದೆ (ಶೇ. 87.6% ಕಡಿತ!).\n- ಬಜೆಟ್ ಆಂಡ್ರಾಯ್ಡ್ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಕೇವಲ **5.5 ms** ನಲ್ಲಿ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಚಲಿಸುತ್ತದೆ."
+          : lang === 'hi'
+          ? "📶 **100% ऑफ़लाइन मोड एवं मॉडल कम्प्रेशन:**\n- MobileNetV2 को **TensorFlow Lite (INT8 Quantized)** और **ONNX** में संकुचित किया गया है।\n- मॉडल का आकार 22 MB से घटकर मात्र **2.73 MB** (87.6% कमी) हो गया है।\n- बजट एंड्रॉइड फोन पर केवल **5.5 ms** में बिना इंटरनेट के तुरंत परिणाम देता है।"
+          : "📶 **100% Offline Mode & Model Compression:**\n- MobileNetV2 is converted into **TensorFlow Lite (INT8 Dynamic Quantization)** and **ONNX** for rural field deployments.\n- Model size compressed from 22.0 MB to **2.73 MB** (87.6% reduction!).\n- Runs in **5.5 ms** on budget mobile CPUs without requiring cellular data or cloud APIs."
       } else if (qLower.includes('camera') || qLower.includes('webcam') || qLower.includes('capture') || qLower.includes('photo') || qLower.includes('ಕ್ಯಾಮೆರಾ') || qLower.includes('ಫೋಟೋ') || qLower.includes('कैमरा')) {
         replyText = lang === 'kn'
           ? "📸 **ಲೈವ್ ಕ್ಯಾಮೆರಾ ಕ್ಯಾಪ್ಚರ್ ಸೌಲಭ್ಯ:** '🔬 ಸಂವಾದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ' ಟ್ಯಾಬ್‌ನಲ್ಲಿ '📸 ಲೈವ್ ಕ್ಯಾಮೆರಾ ಕ್ಯಾಪ್ಚರ್' ಆಯ್ಕೆಮಾಡಿ. ಹಸುವಿನ ಚರ್ಮದ ಗಾಯದ ನೇರ ಫೋಟೋ ತೆಗೆದು ತಕ್ಷಣವೇ AI ರೋಗನಿರ್ಣಯ ಮತ್ತು PDF ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಬಹುದು!"

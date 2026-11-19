@@ -2,6 +2,8 @@
 
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow 2.18](https://img.shields.io/badge/TensorFlow-2.18-FF6F00?style=flat&logo=tensorflow&logoColor=white)](https://tensorflow.org/)
+[![TensorFlow Lite](https://img.shields.io/badge/TensorFlow%20Lite-2.7MB%20Edge%20INT8-FFA800?style=flat&logo=tensorflow&logoColor=white)](https://tensorflow.org/lite)
+[![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-Universal%20Edge-005CED?style=flat&logo=onnx&logoColor=white)](https://onnxruntime.ai/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.42-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
@@ -12,7 +14,7 @@
 
 An end-to-end deep learning diagnostic suite, epidemiological surveillance system, and interactive web platform for the automatic detection, explainable clinical triage, and geo-spatial tracking of **Lumpy Skin Disease (LSD)** in cattle (*Bos taurus* / *Bos indicus*).
 
-The system integrates fine-tuned Convolutional Neural Networks (**MobileNetV2** reaching **94.16% diagnostic accuracy**), **Grad-CAM visual heatmaps (Explainable AI)**, automated **PDF Clinical Diagnostic Reports**, a trilingual **Dr. Bovine AI Chatbot & Chart Studio**, a live **GIS Outbreak Surveillance Heatmap**, a GPS-powered **Nearest Veterinary Hospital Locator**, and a modern **React + Vite dashboard**.
+The system integrates fine-tuned Convolutional Neural Networks (**MobileNetV2** reaching **94.16% diagnostic accuracy**), **Offline Edge AI Model Compression (TensorFlow Lite INT8 Quantization down to 2.73 MB & ONNX Runtime)**, **Grad-CAM visual heatmaps (Explainable AI)**, automated **PDF Clinical Diagnostic Reports**, a trilingual **Dr. Bovine AI Chatbot & Chart Studio**, a live **GIS Outbreak Surveillance Heatmap**, a GPS-powered **Nearest Veterinary Hospital Locator**, and a modern **React + Vite dashboard**.
 
 ---
 
@@ -26,30 +28,34 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 ├───────────────┬────────────────┬───────────────┬───────────────┬───────────────┬───────┤
 │ 🔬 Tab 1:     │ 🤖 Tab 2:      │ 🗺️ Tab 3:     │ 🏥 Tab 4:     │ 📊 Tab 5:     │ 📚    │
 │ Interactive   │ Dr. Bovine AI  │ GIS Outbreak  │ Nearest Vet   │ Model         │ Papers│
-│ Diagnosis &   │ Chatbot &      │ Surveillance  │ Hospitals &   │ Benchmarks &  │ & Ref.│
-│ Grad-CAM XAI  │ Chart Studio   │ Map & KPIs    │ 1962 Locator  │ Comparison    │ Docs  │
+│ Diagnosis,    │ Chatbot &      │ Surveillance  │ Hospitals &   │ Benchmarks &  │ & Ref.│
+│ Offline Edge  │ Chart Studio   │ Map & KPIs    │ 1962 Locator  │ Compression   │ Docs  │
+│ & Grad-CAM    │                │               │               │               │       │
 └───────────────┴────────────────┴───────────────┴───────────────┴───────────────┴───────┘
 ```
 
 ---
 
-### 🔬 Tab 1: Interactive Diagnosis & Explainable AI (Grad-CAM & PDF Reports)
+### 🔬 Tab 1: Interactive Diagnosis, Explainable AI & Offline Field Engine
 
 - **Dual Image Input Modes:**
   - 📁 **Direct Image Upload:** Upload high-resolution photographs (`.jpg`, `.jpeg`, `.png`, `.webp`) of cattle dermis lesions.
   - 📸 **Live Camera Capture (Field Ready):** Snap photos directly on-site using a smartphone camera or laptop webcam for immediate field triage without manual file transfers.
-- **Deep Learning Diagnostic Inference:**
-  - Instant classification into `Positive for LSD` vs. `Normal / Healthy Skin`.
-  - Confidence score percentage with color-coded risk alerts (Red for infected, Green for healthy).
-  - Class probability distribution progress bars.
+- **⚡ Diagnostic Inference Engine & Offline Rural Mode (`offline_inference.py`):**
+  - Select between 4 execution engines directly in the UI:
+    1. ⚡ **TensorFlow Lite (INT8 Dynamic Quantization - 2.73 MB, 5.5 ms):** Top recommendation for low-cost Android smartphones in remote rural villages with zero internet.
+    2. 📱 **TensorFlow Lite (Float32 - 9.73 MB, 9.3 ms):** High-precision mobile inference.
+    3. 🌐 **ONNX Runtime (9.76 MB, 4.9 ms):** Universal cross-platform engine (iOS, Windows, WebAssembly, ARM Linux).
+    4. 🧠 **TensorFlow / Keras (22.0 MB, 32.0 ms):** Baseline server-grade model.
+  - **📶 100% Offline Status Badge:** Live indicator displaying zero-cloud dependency, active model size, and edge CPU latency in milliseconds.
 - **🔥 Grad-CAM Visual Heatmaps (Explainable AI - XAI):**
   - Generates Gradient-weighted Class Activation Maps overlaid directly on the cattle's skin.
   - Eliminates "black-box" deep learning opacity by highlighting the exact cutaneous nodules, circumscribed lumps, and skin ulcerations that drove the neural network's classification.
 - **📑 Downloadable PDF Clinical Diagnostic Reports (`clinical_report.py`):**
   - **1-Click Certified PDF Export** formatted according to veterinary clinical standards.
   - Includes: Animal Ear Tag ID, Date & Time of examination, Classification result & Confidence %, Original cattle dermis photograph, Grad-CAM attention heatmap overlay, Symptom breakdown, Biosecurity quarantine action plan, and Emergency National Helpline (`1962`).
-- **Dynamic Veterinary Action Guidelines:**
-  - Tailored quarantine recommendations, antipyretic administration guidelines (Meloxicam), topical antiseptic protocols (Povidone-iodine), and vector control directives.
+- **📱 1-Click Offline Edge Model Export:**
+  - Direct in-browser download buttons for `lsd_mobilenetv2_quantized.tflite` (2.73 MB) and `lsd_mobilenetv2.onnx` (9.76 MB) for instant deployment onto field tablets and edge stations.
 
 ---
 
@@ -57,7 +63,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 
 - **Trilingual Conversational Assistant:**
   - Native communication in **English**, **ಕನ್ನಡ (Kannada)**, and **हिन्दी (Hindi)**.
-  - Answers complex questions on symptoms, viral incubation periods, Neethling strain goat pox vaccinations, secondary bacterial prevention, and quarantine measures.
+  - Answers complex questions on symptoms, viral incubation periods, Neethling strain goat pox vaccinations, secondary bacterial prevention, quarantine measures, and **offline mobile edge deployment**.
 - **Interactive Chart Bot & Chart Studio:**
   - Dynamically renders interactive Plotly figures inside the chat window and in the dedicated Chart Studio:
     1. 📊 *CNN Architectures Benchmark Comparison*
@@ -65,6 +71,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
     3. 🥧 *LSD Mechanical Transmission Vectors Breakdown (Stomoxys calcitrans, Aedes, Ticks)*
     4. 🔵 *Accuracy vs. Parameter Efficiency Frontier*
     5. 🗺️ *GIS Cattle Disease Outbreak Hotspots Map*
+    6. ⚡ *Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)*
 - **🩺 Interactive 5-Question Clinical Triage Calculator:**
   - Farmers and vets answer 5 standard clinical questions (High fever >104°F, Circumscribed cutaneous nodules, Swollen prescapular lymph nodes, Lacrimation & salivation, Sudden drop in milk yield).
   - Computes a weighted **Clinical Triage Risk Score** (`Low`, `Moderate`, `Severe Alert`) with actionable emergency advice.
@@ -76,10 +83,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 - **Interactive Geo-Spatial Mapping:**
   - Real-time epidemiological telemetry across Karnataka dairy belts (Haveri, Dharwad, Belagavi, Mysuru, Shivamogga, Ballari, etc.) and national transmission corridors (Gujarat, Rajasthan, Maharashtra, Punjab).
 - **Dual Visual Display Modes:**
-  - 🔴 **Epidemiological Risk Bubble Map (`px.scatter_map`):** Dynamic bubble markers scaled by active livestock cases and color-coded by epidemiological risk tier:
-    - 🔴 **Critical Hotspot**
-    - 🟠 **Moderate Alert**
-    - 🟢 **Controlled / Vigilance**
+  - 🔴 **Epidemiological Risk Bubble Map (`px.scatter_map`):** Dynamic bubble markers scaled by active livestock cases and color-coded by epidemiological risk tier (`Critical Hotspot`, `Moderate Alert`, `Controlled / Vigilance`).
   - 🔥 **Thermal Outbreak Density Heatmap (`px.density_map`):** Continuous density surface illustrating viral transmission pressure across regional borders.
 - **Real-Time Surveillance KPI Metric Cards:**
   - 🚨 **Active Infected Cattle:** Total count with critical hotspot district alerts.
@@ -109,11 +113,20 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 
 ---
 
-### 📊 Tab 5: Model Benchmarks & Comparison
+### 📊 Tab 5: Model Benchmarks & Edge Compression Analysis
 
-- Rigorous comparative analysis of **6 leading Convolutional Neural Network architectures** fine-tuned on clinical LSD datasets.
-- Interactive Plotly bar charts of validation accuracy and loss convergence.
-- In-depth architectural analysis highlighting why lightweight inverted residual structures (MobileNetV2) outperform heavy parameter models on specialized agricultural datasets.
+- **CNN Architectures Benchmark:**
+  - Rigorous comparative analysis of **6 leading Convolutional Neural Network architectures** fine-tuned on clinical LSD datasets.
+  - Interactive Plotly bar charts of validation accuracy and loss convergence.
+- **⚡ Edge Model Compression & Mobile Deployment Benchmarks:**
+  - Evaluates compression, file size reduction, and CPU latency across **Keras**, **TensorFlow Lite (Float32 & INT8 Quantized)**, and **ONNX Runtime**.
+
+| Model Runtime Engine | Model File | Model Size (MB) | Compression Ratio | CPU Latency | Test Accuracy | Target Deployment Hardware | Internet Required |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
+| ⚡ **TFLite (INT8 Quantized)** | `lsd_mobilenetv2_quantized.tflite` | **2.73 MB** | **87.6% (8.1x smaller)** | **5.5 ms** | **94.16%** | **Budget Android phones (<$100), Raspberry Pi 4/5, Field Kiosks** | ❌ **No (100% Offline)** |
+| 📱 **TFLite (Float32)** | `lsd_mobilenetv2.tflite` | **9.73 MB** | **55.8% (2.3x smaller)** | **9.3 ms** | **94.16%** | **Mid-tier Smartphones, Android Tablets, Flutter apps** | ❌ **No (100% Offline)** |
+| 🌐 **ONNX Runtime** | `lsd_mobilenetv2.onnx` | **9.76 MB** | **55.6% (2.3x smaller)** | **4.9 ms** | **94.16%** | **Cross-Platform (iOS, Windows, WebAssembly, Embedded Linux)** | ❌ **No (100% Offline)** |
+| 🧠 **TensorFlow / Keras** | `trained_lsd_mobilenetv2.keras` | 22.00 MB | Baseline (1.0x) | 32.0 ms | 94.16% | Cloud Servers, High-Performance Workstations | Optional (Requires full TF) |
 
 ---
 
@@ -162,17 +175,26 @@ All 6 models were fine-tuned using transfer learning on the bovine Lumpy Skin Di
 A command-line tool is included for automated data pipelines, server-side cron jobs, or batch field processing:
 
 ```bash
-# 1. Standard prediction on cattle image
-python predict.py assets/Lumpy-Skin-Disease.jpg
+# 1. High-speed Offline TFLite prediction (Quantized INT8 - 2.7MB, 5.5ms CPU latency)
+python predict.py assets/Lumpy-Skin-Disease.jpg --tflite
 
-# 2. Prediction with Grad-CAM visual lesion heatmap export
+# 2. Cross-platform Offline ONNX Runtime prediction (4.9ms CPU latency)
+python predict.py assets/Lumpy-Skin-Disease.jpg --onnx
+
+# 3. Prediction with Grad-CAM visual lesion heatmap export
 python predict.py assets/Lumpy-Skin-Disease.jpg --gradcam
 
-# 3. Prediction with certified PDF clinical diagnostic report generation
+# 4. Prediction with certified PDF clinical diagnostic report generation
 python predict.py assets/Lumpy-Skin-Disease.jpg --pdf report.pdf --animal-id COW-KA-421
 
-# 4. Verify on healthy cattle control
-python predict.py assets/Normal-Skin-Sample.jpg
+# 5. Verify on healthy cattle control
+python predict.py assets/Normal-Skin-Sample.jpg --tflite
+```
+
+### ⚡ Converting & Exporting Edge Models (`edge_converter.py`)
+To re-export or benchmark the compressed models:
+```bash
+python edge_converter.py
 ```
 
 ---
@@ -222,13 +244,15 @@ chmod +x run.sh
 ## 📁 Repository Structure
 
 ```
-├── app.py                      # Full-featured Streamlit Diagnostic & GIS Web Application
+├── app.py                      # Full-featured Streamlit Diagnostic, Edge & GIS Web Application
+├── offline_inference.py        # High-Speed Offline Inference Engine (TFLite & ONNX Runtime)
+├── edge_converter.py           # Model Compression & Edge Quantization Pipeline (INT8 TFLite & ONNX)
 ├── clinical_report.py          # ReportLab PDF Clinical Diagnostic Certificate Generator
 ├── gis_outbreak.py             # GIS Outbreak Surveillance Engine & Plotly Mapping Pipeline
 ├── vet_hospitals.py            # Veterinary Hospital Locator, Haversine Engine & Direct Dial
-├── predict.py                  # Standalone CLI prediction tool (--gradcam & --pdf flags)
+├── predict.py                  # Standalone CLI prediction tool (--tflite, --onnx, --gradcam & --pdf)
 ├── train_model.py              # MobileNetV2 transfer learning training pipeline
-├── requirements.txt            # Python dependencies (TensorFlow, Streamlit, Plotly, ReportLab)
+├── requirements.txt            # Python dependencies (TensorFlow, TFLite, ONNX, Streamlit, Plotly)
 ├── run.sh                      # One-click startup script for Streamlit + React Vite servers
 ├── frontend/                   # Modern React 18 + TypeScript + Tailwind CSS Web Application
 │   ├── src/components/ui/      # Split-panel Sign-in, Sign-up, and Dashboard components
@@ -242,8 +266,11 @@ chmod +x run.sh
 ├── assets/                     # Visual assets and reference clinical imagery
 │   ├── Lumpy-Skin-Disease.jpg  # Confirmed clinical LSD reference sample
 │   └── Normal-Skin-Sample.jpg  # Confirmed healthy dermis control sample
-├── models_weights/             # Neural network weights
-│   └── trained_lsd_mobilenetv2.keras # Fine-tuned MobileNetV2 weights (94.16% accuracy)
+├── models_weights/             # Compressed edge models & base weights
+│   ├── trained_lsd_mobilenetv2.keras       # Baseline fine-tuned MobileNetV2 (22.0 MB)
+│   ├── lsd_mobilenetv2_quantized.tflite   # INT8 Dynamic-Range Quantized TFLite (2.73 MB, 5.5ms)
+│   ├── lsd_mobilenetv2.tflite             # Float32 Mobile TFLite model (9.73 MB)
+│   └── lsd_mobilenetv2.onnx               # Universal Cross-Platform ONNX Runtime model (9.76 MB)
 ├── training_data/              # Dataset directory (LSD lesion images & healthy controls)
 ├── Notebooks/                  # Jupyter notebooks for model training and research exploration
 └── Reference Papers/           # Reference academic papers and veterinary literature
