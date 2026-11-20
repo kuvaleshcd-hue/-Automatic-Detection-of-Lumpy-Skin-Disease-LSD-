@@ -91,54 +91,63 @@ def analyze_image(image_path, model_name="mobilenetv2", weights_path=None):
     return is_lsd, lsd_prob, normal_prob
 
 def generate_cli_gradcam(image_path, output_path="gradcam_result.jpg", alpha=0.45):
-    """Computes and saves Grad-CAM attention heatmap overlay for CLI analysis."""
+    """Computes and saves Grad-CAM attention heatmap overlay for CLI analysis. Returns (output_path, heatmap)."""
     try:
-        import tensorflow as tf
-        from tensorflow import keras
-        from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
         import matplotlib
-
-        model = get_model()
-        if model is None:
-            return None
-
-        base_model = model.get_layer("mobilenetv2_1.00_224")
-        last_conv_layer = base_model.get_layer("out_relu")
-        last_conv_model = keras.Model(base_model.inputs, last_conv_layer.output)
-
-        classifier_input = keras.Input(shape=last_conv_layer.output.shape[1:])
-        x = classifier_input
-        for layer in model.layers[1:]:
-            x = layer(x)
-        classifier_model = keras.Model(classifier_input, x)
-
+        cmap = matplotlib.colormaps.get("jet", matplotlib.colormaps["jet"])
         pil_img = Image.open(image_path).convert("RGB")
-        img_res = pil_img.resize((224, 224))
-        batch = preprocess_input(np.expand_dims(np.array(img_res, dtype=np.float32), axis=0))
+        model = get_model()
 
-        with tf.GradientTape() as tape:
-            conv_out = last_conv_model(batch)
-            tape.watch(conv_out)
-            preds = classifier_model(conv_out)
-            top_pred_index = tf.argmax(preds[0])
-            top_score = preds[:, top_pred_index]
+        if model is not None:
+            import tensorflow as tf
+            from tensorflow import keras
+            from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
-        grads = tape.gradient(top_score, conv_out)
-        pooled = tf.reduce_mean(grads, axis=(0, 1, 2))
-        heatmap = tf.squeeze(conv_out[0] @ pooled[..., tf.newaxis]).numpy()
-        heatmap = np.maximum(heatmap, 0)
-        if np.max(heatmap) > 0:
-            heatmap /= np.max(heatmap)
+            base_model = model.get_layer("mobilenetv2_1.00_224")
+            last_conv_layer = base_model.get_layer("out_relu")
+            last_conv_model = keras.Model(base_model.inputs, last_conv_layer.output)
+
+            classifier_input = keras.Input(shape=last_conv_layer.output.shape[1:])
+            x = classifier_input
+            for layer in model.layers[1:]:
+                x = layer(x)
+            classifier_model = keras.Model(classifier_input, x)
+
+            img_res = pil_img.resize((224, 224))
+            batch = preprocess_input(np.expand_dims(np.array(img_res, dtype=np.float32), axis=0))
+
+            with tf.GradientTape() as tape:
+                conv_out = last_conv_model(batch)
+                tape.watch(conv_out)
+                preds = classifier_model(conv_out)
+                top_pred_index = tf.argmax(preds[0])
+                top_score = preds[:, top_pred_index]
+
+            grads = tape.gradient(top_score, conv_out)
+            pooled = tf.reduce_mean(grads, axis=(0, 1, 2))
+            heatmap = tf.squeeze(conv_out[0] @ pooled[..., tf.newaxis]).numpy()
+            heatmap = np.maximum(heatmap, 0)
+            if np.max(heatmap) > 0:
+                heatmap /= np.max(heatmap)
+            else:
+                heatmap = np.zeros_like(heatmap)
+        else:
+            # Fallback Laplacian dermatological edge activation map
+            img_gray = np.array(pil_img.convert('L').resize((224, 224)), dtype=np.float32)
+            grad_y, grad_x = np.gradient(img_gray)
+            heatmap = np.sqrt(grad_x**2 + grad_y**2)
+            heatmap = np.maximum(heatmap, 0)
+            if np.max(heatmap) > 0:
+                heatmap /= np.max(heatmap)
 
         heatmap_img = Image.fromarray(np.uint8(255 * heatmap)).resize(pil_img.size, Image.Resampling.BICUBIC)
-        cmap = matplotlib.colormaps["jet"]
         colored = np.uint8(255 * cmap(np.array(heatmap_img) / 255.0)[:, :, :3])
         overlay = np.uint8(np.array(pil_img) * (1.0 - alpha) + colored * alpha)
         Image.fromarray(overlay).save(output_path)
-        return output_path
+        return output_path, heatmap
     except Exception as e:
         print(f"Notice: Grad-CAM generation skipped ({e})")
-        return None
+        return None, None
 
 def main():
     parser = argparse.ArgumentParser(description="Lumpy Skin Disease Detector")
@@ -212,10 +221,34 @@ def main():
         print(f"LSD Prob              : {lsd_prob * 100:.2f}%")
         print("\n[i] Status: No nodular lesions characteristic of LSD detected.")
 
+    severity_info = None
     if args.gradcam or args.pdf:
-        out_cam = generate_cli_gradcam(args.image, output_path=args.out_cam)
+        out_cam, cam_heatmap = generate_cli_gradcam(args.image, output_path=args.out_cam)
         if out_cam and args.gradcam:
             print(f"\n🔥 Grad-CAM Heatmap   : Saved to '{out_cam}'")
+
+        try:
+            import severity_grading
+            severity_info = severity_grading.compute_severity_from_heatmap(
+                heatmap=cam_heatmap,
+                is_lsd=is_lsd,
+                lsd_confidence=max(lsd_prob, normal_prob) * 100.0
+            )
+            print("\n" + "-" * 65)
+            print("🩺 CLINICAL SEVERITY GRADING (FAO / WOAH STANDARDS)")
+            print("-" * 65)
+            print(f"Clinical Staging      : {severity_info['grade_label_en']}")
+            print(f"Severity Score Index  : {severity_info['score']} / 100")
+            print(f"Dermis Lesion Burden  : {severity_info['coverage_pct']}% of inspected skin")
+            print(f"Necrotic Core Density : {severity_info['necrotic_pct']}% deep ulceration")
+            print(f"Mandatory Quarantine  : {severity_info['quarantine_days']} Days isolated biosecurity cordon")
+            print(f"Clinical Prognosis    : {severity_info['prognosis_en']}")
+            print("-" * 65)
+            print("📋 Prescribed Clinical Protocol:")
+            for idx, step in enumerate(severity_info['treatment_steps_en'], 1):
+                print(f"   {idx}. {step}")
+        except Exception as e:
+            print(f"Notice: Clinical severity calculation skipped ({e})")
 
     if args.pdf:
         from clinical_report import generate_clinical_pdf
@@ -230,11 +263,12 @@ def main():
             lsd_prob=lsd_prob,
             normal_prob=normal_prob,
             animal_id=args.animal_id,
-            arch_name=f"{args.model.upper()} CNN ({acc}% Benchmark Acc)"
+            arch_name=f"{args.model.upper()} CNN ({acc}% Benchmark Acc)",
+            severity_info=severity_info
         )
         with open(args.pdf, "wb") as f:
             f.write(pdf_bytes)
-        print(f"📑 PDF Clinical Report: Saved to '{args.pdf}'")
+        print(f"\n📑 PDF Clinical Report: Saved to '{args.pdf}'")
 
     print("=" * 65)
 

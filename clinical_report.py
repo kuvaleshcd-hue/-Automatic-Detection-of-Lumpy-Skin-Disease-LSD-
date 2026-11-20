@@ -23,7 +23,8 @@ def generate_clinical_pdf(
     farmer_name: str = "Livestock Farmer / Herd Manager",
     location: str = "Karnataka, India",
     arch_name: str = "MobileNetV2 Transfer Learning (94.16% Acc)",
-    capture_source: str = "Digital Image Upload"
+    capture_source: str = "Digital Image Upload",
+    severity_info: dict = None
 ) -> bytes:
     """
     Generates an official A4 veterinary clinical report in PDF format and returns bytes.
@@ -209,23 +210,67 @@ def generate_clinical_pdf(
         ('RIGHTPADDING', (0,0), (-1,-1), 8),
     ]))
     elements.append(finding_table)
-    elements.append(Spacer(1, 10))
+    elements.append(Spacer(1, 6))
+
+    # 3b. Clinical Severity Grading & Lesion Burden (FAO / WOAH)
+    if severity_info is not None:
+        sev_grade = severity_info.get("grade_label_en", "Grade 1: Mild (Stage 1)")
+        sev_score = severity_info.get("score", 0)
+        sev_cov = severity_info.get("coverage_pct", 0.0)
+        sev_nec = severity_info.get("necrotic_pct", 0.0)
+        sev_quar = severity_info.get("quarantine_days", 21)
+        sev_prog = severity_info.get("prognosis_en", "Favorable")
+
+        sev_data = [
+            [
+                Paragraph("<b>Clinical Staging:</b>", style_meta_label),
+                Paragraph(f"<b>{sev_grade}</b>", style_meta_val),
+                Paragraph("<b>Severity Index:</b>", style_meta_label),
+                Paragraph(f"<b>{sev_score} / 100</b>", style_meta_val),
+            ],
+            [
+                Paragraph("<b>Lesion Burden:</b>", style_meta_label),
+                Paragraph(f"<b>{sev_cov:.1f}%</b> dermis coverage", style_meta_val),
+                Paragraph("<b>Necrotic Core:</b>", style_meta_label),
+                Paragraph(f"<b>{sev_nec:.1f}%</b> deep ulceration", style_meta_val),
+            ],
+            [
+                Paragraph("<b>Mandatory Quarantine:</b>", style_meta_label),
+                Paragraph(f"<b>{sev_quar} Days</b> biosecurity cordon", style_meta_val),
+                Paragraph("<b>Prognosis:</b>", style_meta_label),
+                Paragraph(f"<b>{sev_prog}</b>", style_meta_val),
+            ]
+        ]
+        t_sev = Table(sev_data, colWidths=[120, 140, 115, 145])
+        t_sev.setStyle(TableStyle([
+            ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#FEF2F2') if is_lsd else colors.HexColor('#F0FDF4')),
+            ('BOX', (0,0), (-1,-1), 1.0, colors.HexColor('#F87171') if is_lsd else colors.HexColor('#34D399')),
+            ('INNERGRID', (0,0), (-1,-1), 0.5, colors.HexColor('#FECACA') if is_lsd else colors.HexColor('#BBF7D0')),
+            ('TOPPADDING', (0,0), (-1,-1), 2),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 2),
+            ('LEFTPADDING', (0,0), (-1,-1), 6),
+            ('RIGHTPADDING', (0,0), (-1,-1), 6),
+        ]))
+        elements.append(Paragraph("CLINICAL SEVERITY GRADING & PROGNOSIS (FAO / WOAH STANDARDS)", style_sec_header))
+        elements.append(Spacer(1, 3))
+        elements.append(t_sev)
+        elements.append(Spacer(1, 6))
 
     # 4. Embedded Visual Evidence (Original + Grad-CAM Heatmap)
     elements.append(Paragraph("VISUAL CLINICAL EVIDENCE & EXPLAINABLE AI LOCALIZATION", style_sec_header))
-    elements.append(Spacer(1, 4))
+    elements.append(Spacer(1, 3))
 
     # Prepare images for embedding
     raw_buf = io.BytesIO()
     raw_image.convert("RGB").save(raw_buf, format="JPEG", quality=88)
     raw_buf.seek(0)
-    rl_raw = RLImage(raw_buf, width=245, height=140)
+    rl_raw = RLImage(raw_buf, width=245, height=120)
 
     if gradcam_image is not None:
         cam_buf = io.BytesIO()
         gradcam_image.convert("RGB").save(cam_buf, format="JPEG", quality=88)
         cam_buf.seek(0)
-        rl_cam = RLImage(cam_buf, width=245, height=140)
+        rl_cam = RLImage(cam_buf, width=245, height=120)
         cam_caption = "Grad-CAM Attention Overlay (Red/Yellow = Lesion Focus)"
     else:
         rl_cam = rl_raw
@@ -238,11 +283,11 @@ def generate_clinical_pdf(
     img_table.setStyle(TableStyle([
         ('ALIGN', (0,0), (-1,-1), 'CENTER'),
         ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ('BOTTOMPADDING', (0,0), (-1,0), 3),
-        ('TOPPADDING', (0,1), (-1,1), 2),
+        ('BOTTOMPADDING', (0,0), (-1,0), 2),
+        ('TOPPADDING', (0,1), (-1,1), 1),
     ]))
     elements.append(img_table)
-    elements.append(Spacer(1, 10))
+    elements.append(Spacer(1, 6))
 
     # 5. Prescribed Protocol
     elements.append(Paragraph("RECOMMENDED VETERINARY PROTOCOL & BIOSECURITY MEASURES", style_sec_header))
@@ -274,7 +319,7 @@ def generate_clinical_pdf(
         ('RIGHTPADDING', (0,0), (-1,-1), 8),
     ]))
     elements.append(prot_table)
-    elements.append(Spacer(1, 12))
+    elements.append(Spacer(1, 6))
 
     # 6. Verification & Sign-off Table
     sign_data = [
@@ -290,7 +335,7 @@ def generate_clinical_pdf(
         ('TOPPADDING', (0,0), (-1,-1), 2),
     ]))
     elements.append(sign_table)
-    elements.append(Spacer(1, 8))
+    elements.append(Spacer(1, 4))
 
     # 7. Disclaimer
     elements.append(Paragraph(

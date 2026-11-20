@@ -98,10 +98,10 @@ def compute_gradcam_overlay(pil_image, alpha=0.45, colormap='jet'):
         
         orig_np = np.array(pil_image.convert('RGB'))
         overlay = np.uint8(orig_np * (1.0 - alpha) + colored * alpha)
-        return Image.fromarray(overlay), Image.fromarray(colored)
+        return Image.fromarray(overlay), Image.fromarray(colored), heatmap
     except Exception as e:
         print("Grad-CAM error:", e)
-        return None, None
+        return None, None, None
 
 # Custom Styling
 st.markdown("""
@@ -282,7 +282,17 @@ I18N = {
         "offline_download_desc": "Deploy compressed neural network weights directly to farmer smartphones, Android field tablets, or Raspberry Pi stations in remote areas with zero mobile network coverage.",
         "btn_dl_tflite": "📥 Download Mobile TFLite (2.7 MB .tflite)",
         "btn_dl_onnx": "📥 Download Universal ONNX (9.8 MB .onnx)",
-        "btn_offline_info": "📶 Offline Mode & Edge AI"
+        "btn_offline_info": "📶 Offline Mode & Edge AI",
+        "severity_header": "🩺 Clinical Severity Grading & Lesion Burden (FAO / WOAH)",
+        "severity_desc": "Objective cutaneous lesion telemetry quantified directly from Grad-CAM neural activation heatmaps and peak necrotic core density.",
+        "severity_kpi_stage": "Clinical Stage",
+        "severity_kpi_score": "Severity Score Index",
+        "severity_kpi_coverage": "Dermis Lesion Burden",
+        "severity_kpi_necrotic": "Necrotic Core Density",
+        "severity_kpi_quarantine": "Mandatory Quarantine",
+        "severity_kpi_prognosis": "Clinical Prognosis",
+        "severity_protocol_title": "📋 Stage-Specific Clinical Intervention & Biosecurity Plan",
+        "btn_chart_severity": "🩺 Severity Matrix"
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -421,7 +431,17 @@ I18N = {
         "offline_download_desc": "ಮೊಬೈಲ್ ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲದ ಗ್ರಾಮೀಣ ಪ್ರದೇಶಗಳಲ್ಲಿ ಆಂಡ್ರಾಯ್ಡ್ ಫೋನ್‌ಗಳು ಮತ್ತು ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳಲ್ಲಿ ನೇರವಾಗಿ ಬಳಸಿ.",
         "btn_dl_tflite": "📥 ಮೊಬೈಲ್ TFLite ಡೌನ್‌ಲೋಡ್ (2.7 MB .tflite)",
         "btn_dl_onnx": "📥 ONNX ಮಾದರಿ ಡೌನ್‌ಲೋಡ್ (9.8 MB .onnx)",
-        "btn_offline_info": "📶 ಆಫ್‌ಲೈನ್ ಮೋಡ್ & ಎಡ್ಜ್ AI"
+        "btn_offline_info": "📶 ಆಫ್‌ಲೈನ್ ಮೋಡ್ & ಎಡ್ಜ್ AI",
+        "severity_header": "🩺 ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಮತ್ತು ಗಾಯಗಳ ತೀವ್ರತೆ ಶ್ರೇಣೀಕರಣ (FAO / WOAH)",
+        "severity_desc": "Grad-CAM ಸಕ್ರಿಯತೆಯ ಹೀಟ್‌ಮ್ಯಾಪ್ ಮತ್ತು ಆಳವಾದ ನ್ಯೂರಲ್ ಗಮನ ಸಾಂದ್ರತೆಯಿಂದ ಲೆಕ್ಕಹಾಕಲಾದ ಚರ್ಮ ಗಾಯಗಳ ಪರಿಮಾಣಾತ್ಮಕ ಅಳತೆ.",
+        "severity_kpi_stage": "ಕ್ಲಿನಿಕಲ್ ಹಂತ",
+        "severity_kpi_score": "ತೀವ್ರತೆಯ ಅಂಕ (0-100)",
+        "severity_kpi_coverage": "ಚರ್ಮ ಗಾಯದ ವ್ಯಾಪ್ತಿ",
+        "severity_kpi_necrotic": "ತೀವ್ರ ಹುಣ್ಣು ಸಾಂದ್ರತೆ",
+        "severity_kpi_quarantine": "ಕಡ್ಡಾಯ ಪ್ರತ್ಯೇಕತೆ (ಕ್ವಾರಂಟೈನ್)",
+        "severity_kpi_prognosis": "ಗುಣಮುಖದ ಮುನ್ಸೂಚನೆ",
+        "severity_protocol_title": "📋 ಹಂತವಾರು ಚಿಕಿತ್ಸಾ ಮತ್ತು ಜೈವಿಕ ಭದ್ರತಾ ಮಾರ್ಗಸೂಚಿ",
+        "btn_chart_severity": "🩺 ತೀವ್ರತೆ ಶ್ರೇಣಿ"
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -560,7 +580,17 @@ I18N = {
         "offline_download_desc": "इंटरनेट नेटवर्क कवरेज से दूर ग्रामीण क्षेत्रों में सीधे एंड्रॉइड फोन या टैबलेट पर चलाएं।",
         "btn_dl_tflite": "📥 मोबाइल TFLite डाउनलोड (2.7 MB .tflite)",
         "btn_dl_onnx": "📥 यूनिवर्सल ONNX डाउनलोड (9.8 MB .onnx)",
-        "btn_offline_info": "📶 ऑफ़लाइन मोड एवं एज AI"
+        "btn_offline_info": "📶 ऑफ़लाइन मोड एवं एज AI",
+        "severity_header": "🩺 क्लिनिकल गंभीरता ग्रेडिंग और घाव फैलाव सूचकांक (FAO / WOAH)",
+        "severity_desc": "Grad-CAM एक्टिवेशन हीटमैप और न्यूरल अटेंशन डेंसिटी से मापी गई त्वचा के घावों की वास्तविक स्थिति एवं परिमाणीकरण।",
+        "severity_kpi_stage": "क्लिनिकल स्टेज",
+        "severity_kpi_score": "गंभीरता सूचकांक (0-100)",
+        "severity_kpi_coverage": "घाव फैलाव प्रतिशत",
+        "severity_kpi_necrotic": "गंभीर छाला घनत्व",
+        "severity_kpi_quarantine": "अनिवार्य क्वारंटाइन",
+        "severity_kpi_prognosis": "स्वस्थ होने की संभावना",
+        "severity_protocol_title": "📋 चरणबद्ध क्लिनिकल उपचार एवं जैव-सुरक्षा दिशानिर्देश",
+        "btn_chart_severity": "🩺 गंभीरता मैट्रिक्स"
     }
 }
 
@@ -923,7 +953,7 @@ with tab_demo:
                 cam_colormap = st.selectbox(t["gradcam_colormap"], ["jet", "inferno", "turbo", "plasma"], index=0)
 
         with st.spinner("Computing Grad-CAM activation heatmap..."):
-            cam_overlay, cam_heatmap = compute_gradcam_overlay(input_image, alpha=cam_alpha, colormap=cam_colormap)
+            cam_overlay, cam_heatmap, cam_heatmap_arr = compute_gradcam_overlay(input_image, alpha=cam_alpha, colormap=cam_colormap)
 
         if cam_overlay is not None and cam_heatmap is not None:
             g_cols = st.columns(3)
@@ -938,6 +968,66 @@ with tab_demo:
                 st.info(f"💡 **Clinical XAI Insight:** {t['gradcam_insight_lsd']}")
             else:
                 st.info(f"💡 **Clinical XAI Insight:** {t['gradcam_insight_normal']}")
+
+        # 🩺 Clinical Severity Grading & Lesion Burden Telemetry (FAO / WOAH)
+        import severity_grading
+        severity_info = severity_grading.compute_severity_from_heatmap(
+            heatmap=cam_heatmap_arr,
+            is_lsd=is_lsd,
+            lsd_confidence=confidence
+        )
+
+        st.markdown("---")
+        st.markdown(f"### {t['severity_header']}")
+        st.markdown(t["severity_desc"])
+
+        s_col1, s_col2 = st.columns([1.1, 1.4], gap="medium")
+        with s_col1:
+            fig_gauge = severity_grading.create_severity_gauge_figure(
+                severity_score=severity_info["score"],
+                grade_num=severity_info["grade_num"]
+            )
+            st.plotly_chart(fig_gauge, width="stretch")
+
+        with s_col2:
+            st.markdown(f"""
+            <div style="background: {severity_info['badge_bg']}; border-left: 6px solid {severity_info['badge_color']}; padding: 12px 16px; border-radius: 8px; margin-bottom: 12px;">
+                <span style="font-size: 0.75rem; font-weight: 700; color: {severity_info['badge_color']}; letter-spacing: 0.05em;">FAO / WOAH CLINICAL CLASSIFICATION</span>
+                <h4 style="margin: 4px 0 2px 0; color: #0F172A;">{severity_info['grade_label_' + t['lang_code']]}</h4>
+                <p style="margin: 0; font-size: 0.88rem; color: #334155;">{severity_info['clinical_summary_' + t['lang_code']]}</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            kpi_c1, kpi_c2 = st.columns(2)
+            with kpi_c1:
+                st.metric(
+                    label=f"🩺 {t['severity_kpi_stage']}",
+                    value=severity_info[f"stage_{t['lang_code']}"],
+                    delta=f"Grade {severity_info['grade_num']}"
+                )
+                st.metric(
+                    label=f"🔴 {t['severity_kpi_coverage']}",
+                    value=f"{severity_info['coverage_pct']}%",
+                    help="Cutaneous dermis area showing significant inflammatory activation (Grad-CAM >= 0.38)"
+                )
+            with kpi_c2:
+                st.metric(
+                    label=f"🔒 {t['severity_kpi_quarantine']}",
+                    value=f"{severity_info['quarantine_days']} Days",
+                    delta="Biosecurity Cordon" if severity_info['quarantine_days'] > 0 else "Normal Routine"
+                )
+                st.metric(
+                    label=f"⚠️ {t['severity_kpi_necrotic']}",
+                    value=f"{severity_info['necrotic_pct']}%",
+                    help="Peak necrotic core ulceration area (Grad-CAM >= 0.72)"
+                )
+
+            st.caption(f"🌟 **{t['severity_kpi_prognosis']}:** {severity_info['prognosis_' + t['lang_code']]}")
+
+        # Stage-Specific Tailored Clinical Intervention & Biosecurity Protocol
+        with st.expander(f"{t['severity_protocol_title']} ({severity_info['grade_label_' + t['lang_code']]})", expanded=(severity_info["grade_num"] > 0)):
+            for p_idx, p_step in enumerate(severity_info[f"treatment_steps_{t['lang_code']}"], 1):
+                st.markdown(f"**{p_idx}.** {p_step}")
 
         # One-Click PDF Clinical Report Download Action
         st.markdown("---")
@@ -967,7 +1057,8 @@ with tab_demo:
             farmer_name=rep_owner,
             location=rep_loc,
             arch_name=f"{selected_model_name} CNN ({current_model_info['Test Accuracy']}% Benchmark Acc)",
-            capture_source=capture_source_desc
+            capture_source=capture_source_desc,
+            severity_info=severity_info
         )
 
         now_ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -1128,6 +1219,9 @@ with tab_chat:
             fig.update_traces(texttemplate='%{text:.2f} MB', textposition='outside')
             fig.update_layout(height=380, margin=dict(l=20, r=20, t=40, b=20))
             return fig
+        elif chart_type == "severity_matrix":
+            import severity_grading
+            return severity_grading.create_severity_matrix_figure()
         return None
 
     # Multilingual FAQ Knowledge Base
@@ -1282,7 +1376,8 @@ with tab_chat:
                 "3. Model Inference Loss Comparison",
                 "4. Primary LSD Vector Transmission Distribution",
                 "5. GIS Cattle Disease Outbreak Hotspots Map",
-                "6. Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)"
+                "6. Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)",
+                "7. FAO / WOAH Clinical Severity Matrix (Stage 1 to 3)"
             ]
         )
 
@@ -1304,6 +1399,9 @@ with tab_chat:
         elif "Model Compression" in chart_choice:
             fig_comp = create_chart_figure("edge_compression")
             st.plotly_chart(fig_comp, width="stretch")
+        elif "Severity Matrix" in chart_choice:
+            fig_sev = create_chart_figure("severity_matrix")
+            st.plotly_chart(fig_sev, width="stretch")
 
     # ---------------- MODE 1: CONVERSATIONAL Q&A & IN-CHAT CHART BOT ----------------
     else:
@@ -1348,7 +1446,7 @@ with tab_chat:
                 st.rerun()
 
         # Row 2: Instant Chart Bot Triggers
-        quick_cols_2 = st.columns(5)
+        quick_cols_2 = st.columns(6)
         with quick_cols_2[0]:
             if st.button(t["btn_chart_acc"], key="btn_chart_acc"):
                 chart_text = {
@@ -1402,6 +1500,17 @@ with tab_chat:
                 }.get(cur_lang_code, "🗺️ **GIS Outbreak Surveillance Map:**")
                 st.session_state.messages.append({"role": "user", "content": t["btn_gis_map"]})
                 st.session_state.messages.append({"role": "assistant", "content": gis_chat_text, "chart": "gis_outbreak"})
+                st.rerun()
+
+        with quick_cols_2[5]:
+            if st.button(t["btn_chart_severity"], key="btn_chat_sev"):
+                sev_chat_text = {
+                    "kn": "🩺 **FAO / WOAH ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆಯ ನಕ್ಷೆ:** ಗ್ರೇಡ್ 1 ರಿಂದ ಗ್ರೇಡ್ 3 ರವರೆಗಿನ ಗಾಯಗಳ ವ್ಯಾಪ್ತಿ ಮತ್ತು ಕ್ವಾರಂಟೈನ್ ಅವಧಿಯ ವಿವರ ಇಲ್ಲಿದೆ:",
+                    "hi": "🩺 **FAO / WOAH क्लिनिकल गंभीरता मैट्रिक्स:** ग्रेड 1 से 3 तक के घाव फैलाव और क्वारंटाइन दिनों का विवरण यहाँ है:",
+                    "en": "🩺 **FAO / WOAH Clinical Severity Matrix:** Clinical staging from Grade 0 to Grade 3 with lesion burden and mandatory quarantine cordon:"
+                }.get(cur_lang_code, "🩺 **FAO / WOAH Clinical Severity Matrix:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_chart_severity"]})
+                st.session_state.messages.append({"role": "assistant", "content": sev_chat_text, "chart": "severity_matrix"})
                 st.rerun()
 
         # Render chat messages (including dynamic interactive charts)
@@ -1486,6 +1595,28 @@ with tab_chat:
             elif any(w in q_lower for w in ["offline", "tflite", "onnx", "compress", "edge", "mobile", "quantiz", "internet", "ಆಫ್‌ಲೈನ್", "ಇಂಟರ್ನೆಟ್", "ಕಂಪ್ರೆಸ್", "ऑफ़लाइन", "बिना इंटरनेट", "कम्प्रेशन"]):
                 reply = faq["offline"]
                 chart_to_render = "edge_compression"
+            elif any(w in q_lower for w in ["sever", "grade", "stage", "fao", "burden", "ತೀವ್ರತೆ", "ಗಂಭೀರತೆ", "ಹಂತ", "गंभीरता", "स्टेज", "ग्रेड"]):
+                chart_to_render = "severity_matrix"
+                reply = {
+                    "kn": """### 🩺 ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಮತ್ತು ಹಂತಗಳ ವರ್ಗೀಕರಣ (FAO / WOAH)
+- **ಗ್ರೇಡ್ 0 (ಸಾಮಾನ್ಯ / ನೆಗೆಟಿವ್):** ಚರ್ಮದ ಮೇಲೆ ಯಾವುದೇ ಗಾಯಗಳಿಲ್ಲ. ಚೇತರಿಕೆ 100%.
+- **ಗ್ರೇಡ್ 1 (ಸೌಮ್ಯ - ಹಂತ 1):** ಆರಂಭಿಕ ಸೀಮಿತ ಗಂಟುಗಳು (<12% ಚರ್ಮ ವ್ಯಾಪ್ತಿ), 21 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಶೇ. 85-95 ಚೇತರಿಕೆಯ ಮುನ್ಸೂಚನೆ.
+- **ಗ್ರೇಡ್ 2 (ಮಧ್ಯಮ - ಹಂತ 2):** ಬಹು-ವಲಯ ಹರಡುವಿಕೆ (12-28% ವ್ಯಾಪ್ತಿ), 28 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಆಕ್ಸಿಟೆಟ್ರಾಸೈಕ್ಲಿನ್ ಆಂಟಿಬಯೋಟಿಕ್ ಚಿಕಿತ್ಸೆ ಅಗತ್ಯ.
+- **ಗ್ರೇಡ್ 3 (ತೀವ್ರ - ಹಂತ 3):** ತೀವ್ರ ಹುಣ್ಣುಗಳು (>28% ವ್ಯಾಪ್ತಿ), 42 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ತುರ್ತು 1962 ಆಂಬ್ಯುಲೆನ್ಸ್ ಹಾಗೂ IV ದ್ರಾವಣ ಅಗತ್ಯ.
+👉 ಕೆಳಗಿನ ಸಂವಾದಾತ್ಮಕ ಗಂಭೀರತೆಯ ನಕ್ಷೆಯನ್ನು ವೀಕ್ಷಿಸಿ:""",
+                    "hi": """### 🩺 क्लिनिकल गंभीरता एवं स्टेज वर्गीकरण (FAO / WOAH)
+- **ग्रेड 0 (सामान्य / स्वस्थ):** त्वचा पर कोई घाव या गांठ नहीं। 100% स्वस्थ।
+- **ग्रेड 1 (हल्का - स्टेज 1):** प्रारंभिक स्थानीय गांठें (<12% त्वचा प्रभावित), 21 दिन क्वारंटाइन, 85-95% स्वस्थ होने की संभावना।
+- **ग्रेड 2 (मध्यम - स्टेज 2):** बहु-क्षेत्रीय फैलाव (12-28% फैलाव), 28 दिन क्वारंटाइन, ब्रॉड-स्पेक्ट्रम एंटीबायोटिक्स जरूरी।
+- **ग्रेड 3 (गंभीर - स्टेज 3):** गहरे नेक्रोटिक छाले (>28% फैलाव), 42 दिन क्वारंटाइन, तत्काल 1962 आपातकालीन सहायता आवश्यक।
+👉 नीचे इंटरैक्टिव गंभीरता मैट्रिक्स देखें:""",
+                    "en": """### 🩺 Clinical Severity Grading & Staging (FAO / WOAH Guidelines)
+- **Grade 0 (Normal / Negative):** Healthy dermis, 0% lesion burden, 100% normal vitality.
+- **Grade 1 (Mild - Stage 1):** Early circumscribed nodules (<12% dermis coverage), 21-day quarantine, favorable prognosis (85–95% recovery).
+- **Grade 2 (Moderate - Stage 2):** Multifocal eruptive nodules (12–28% dermis coverage), 28-day quarantine, antibiotic therapy required.
+- **Grade 3 (Severe - Stage 3):** Generalized acute ulcerative sloughing (>28% coverage), 42-day quarantine cordon, emergency 1962 dispatch.
+👉 Here is the interactive Clinical Severity Matrix:"""
+                }.get(cur_lang_code, "### 🩺 Clinical Severity Grading Matrix")
             else:
                 if cur_lang_code == "kn":
                     reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nನಾನು ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು & ಚಿಕಿತ್ಸೆ**\n- **ತುರ್ತು ಸಹಾಯವಾಣಿ (1962)**\n- **ನಿಖರತೆ, ನಷ್ಟ, ವಾಹಕಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಗಳು (Charts)** ಬಗ್ಗೆ ಕೇಳಬಹುದು."

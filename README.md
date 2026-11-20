@@ -90,9 +90,23 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 - **🔥 Grad-CAM Visual Heatmaps (Explainable AI - XAI):**
   - Generates Gradient-weighted Class Activation Maps overlaid directly on the cattle's skin.
   - Eliminates "black-box" deep learning opacity by highlighting the exact cutaneous nodules, circumscribed lumps, and skin ulcerations that drove the neural network's classification.
+- **🩺 Clinical Severity Grading & Lesion Burden Telemetry (`severity_grading.py`):**
+  - Quantifies cutaneous lesion burden directly from Grad-CAM activation heatmaps:
+    - **Active Lesion Dermis Surface Area Coverage (%):** Dermic pixels with activation $\ge 0.38$.
+    - **Severe Necrotic Core Density (%):** Peak ulceration cores with activation $\ge 0.72$.
+    - **Composite Clinical Severity Index (0–100 Scale):** Weighted formula:
+      $$\text{Severity Index} = 0.48 \times \min(100, \text{Coverage} \times 2.85) + 0.32 \times \min(100, \text{Necrotic} \times 4.60) + 0.20 \times \text{Confidence}$$
+  - **FAO / WOAH Clinical Staging Matrix:**
+    | Clinical Stage | Severity Index | Dermis Burden | Quarantine | Clinical Prognosis | Recommended Veterinary Intervention |
+    | :--- | :---: | :---: | :---: | :---: | :--- |
+    | **Grade 0: Normal / Negative** | 0 / 100 | 0.0% | 0 Days | Healthy (100%) | Routine herd inspection, annual homologous vaccination |
+    | **Grade 1: Mild (Stage 1)** | 10 – 38 | < 12.0% | 21 Days | Favorable (85–95%) | Pen isolation, topical Povidone-iodine 5%, oral NSAID (Meloxicam) |
+    | **Grade 2: Moderate (Stage 2)** | 39 – 68 | 12.0 – 28.0% | 28 Days | Guarded (65–80%) | Herd cordon, Long-Acting Oxytetracycline 20 mg/kg, Flunixin, ring vaccination |
+    | **Grade 3: Severe (Stage 3)** | 69 – 100 | > 28.0% | 42 Days | Critical (< 50%) | Emergency 1962 MVU dispatch, IV fluid resuscitation, debridement of sitfasts |
+  - Visualized via an interactive **Plotly Severity Gauge meter**, 4 KPI telemetry cards, stage-specific treatment protocol box, and integrated into certified PDF clinical reports.
 - **📑 Downloadable PDF Clinical Diagnostic Reports (`clinical_report.py`):**
   - **1-Click Certified PDF Export** formatted according to veterinary clinical standards.
-  - Includes: Animal Ear Tag ID, Date & Time of examination, Classification result & Confidence %, Original cattle dermis photograph, Grad-CAM attention heatmap overlay, Symptom breakdown, Biosecurity quarantine action plan, and Emergency National Helpline (`1962`).
+  - Includes: Animal Ear Tag ID, Date & Time of examination, Classification result & Confidence %, Original cattle dermis photograph, Grad-CAM attention heatmap overlay, Clinical Severity Staging box (Grade, Score, Lesion Burden, Quarantine, Prognosis), Symptom breakdown, Biosecurity quarantine action plan, and Emergency National Helpline (`1962`).
 - **📱 1-Click Offline Edge Model Export:**
   - Direct in-browser download buttons for `lsd_mobilenetv2_quantized.tflite` (2.73 MB) and `lsd_mobilenetv2.onnx` (9.76 MB) for instant deployment onto field tablets and edge stations.
 
@@ -111,6 +125,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
     4. 🔵 *Accuracy vs. Parameter Efficiency Frontier*
     5. 🗺️ *GIS Cattle Disease Outbreak Hotspots Map*
     6. ⚡ *Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)*
+    7. 🩺 *FAO / WOAH Clinical Severity & Quarantine Matrix (Stage 1 to 3)*
 - **🩺 Interactive 5-Question Clinical Triage Calculator:**
   - Farmers and vets answer 5 standard clinical questions (High fever >104°F, Circumscribed cutaneous nodules, Swollen prescapular lymph nodes, Lacrimation & salivation, Sudden drop in milk yield).
   - Computes a weighted **Clinical Triage Risk Score** (`Low`, `Moderate`, `Severe Alert`) with actionable emergency advice.

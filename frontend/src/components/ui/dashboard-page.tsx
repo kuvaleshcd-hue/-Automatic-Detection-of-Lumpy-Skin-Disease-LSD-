@@ -153,6 +153,12 @@ export function DashboardPage() {
           : lang === 'hi'
           ? "📸 **लाइव कैमरा कैप्चर सुविधा:** '🔬 इंटरैक्टिव निदान' टैब में '📸 लाइव कैमरा कैप्चर' चुनें। अपने मोबाइल या लैपटॉप कैमरे से मवेशी की त्वचा की लाइव फोटो लें और तुरंत AI विश्लेषण एवं PDF रिपोर्ट पाएं!"
           : "📸 **Live Camera Field Inspection:** Select '📸 Live Camera Capture (Field Ready)' under the Interactive Diagnosis tab to snap cattle dermis lesions directly with your phone/webcam for instant Grad-CAM heatmaps and PDF reports!"
+      } else if (qLower.includes('sever') || qLower.includes('grade') || qLower.includes('stage') || qLower.includes('fao') || qLower.includes('burden') || qLower.includes('ತೀವ್ರತೆ') || qLower.includes('ಗಂಭೀರತೆ') || qLower.includes('ಹಂತ') || qLower.includes('गंभीरता') || qLower.includes('स्टेज') || qLower.includes('ग्रेड')) {
+        replyText = lang === 'kn'
+          ? "🩺 **FAO / WOAH ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಶ್ರೇಣೀಕರಣ:**\n• **ಗ್ರೇಡ್ 0 (ಸಾಮಾನ್ಯ):** ಯಾವುದೇ ಗಾಯಗಳಿಲ್ಲ, 100% ಚೇತರಿಕೆ.\n• **ಗ್ರೇಡ್ 1 (ಸೌಮ್ಯ - ಹಂತ 1):** <12% ಚರ್ಮ ಗಾಯ, 21 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಶೇ. 85-95 ಚೇತರಿಕೆಯ ಸಾಧ್ಯತೆ.\n• **ಗ್ರೇಡ್ 2 (ಮಧ್ಯಮ - ಹಂತ 2):** 12-28% ಚರ್ಮ ಗಾಯ, 28 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಆಕ್ಸಿಟೆಟ್ರಾಸೈಕ್ಲಿನ್ ಆಂಟಿಬಯೋಟಿಕ್ ಚಿಕಿತ್ಸೆ.\n• **ಗ್ರೇಡ್ 3 (ತೀವ್ರ - ಹಂತ 3):** >28% ತೀವ್ರ ಹುಣ್ಣುಗಳು, 42 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, 1962 ತುರ್ತು ಆಂಬ್ಯುಲೆನ್ಸ್ ಹಾಗೂ IV ಚಿಕಿತ್ಸೆ ಅಗತ್ಯ."
+          : lang === 'hi'
+          ? "🩺 **FAO / WOAH क्लिनिकल गंभीरता ग्रेडिंग प्रणाली:**\n• **ग्रेड 0 (सामान्य):** कोई घाव नहीं, 100% सामान्य स्थिति।\n• **ग्रेड 1 (हल्का - स्टेज 1):** <12% त्वचा प्रभावित, 21 दिन क्वारंटाइन, 85-95% स्वस्थ होने की दर।\n• **ग्रेड 2 (मध्यम - स्टेज 2):** 12-28% त्वचा प्रभावित, 28 दिन क्वारंटाइन, ब्रॉड-स्पेक्ट्रम एंटीबायोटिक्स जरूरी।\n• **ग्रेड 3 (गंभीर - स्टेज 3):** >28% गंभीर नेक्रोटिक घाव, 42 दिन क्वारंटाइन, तत्काल 1962 आपातकालीन सहायता आवश्यक।"
+          : "🩺 **FAO / WOAH Clinical Severity Grading System:**\n• **Grade 0 (Normal / Negative):** 0% lesion burden, 100% vitality.\n• **Grade 1 (Mild - Stage 1):** Early localized nodules (<12% dermis coverage), 21-day quarantine, favorable prognosis (85-95% recovery).\n• **Grade 2 (Moderate - Stage 2):** Multifocal nodules (12-28% coverage), 28-day quarantine, prophylactic antibiotic therapy.\n• **Grade 3 (Severe - Stage 3):** Generalized ulcerative lesions (>28% coverage), 42-day quarantine cordon, emergency 1962 dispatch."
       } else {
         replyText = lang === 'kn'
           ? `ಧನ್ಯವಾದಗಳು! ನಾನು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ, ಲಕ್ಷಣಗಳು ಮತ್ತು AI ನಕ್ಷೆಗಳ (Charts) ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಬಲ್ಲೆ. ನೀವು ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಮಾದರಿ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು.`
@@ -290,6 +296,12 @@ export function DashboardPage() {
               className="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 hover:border-indigo-400 text-indigo-700 whitespace-nowrap shadow-sm hover:bg-indigo-100 transition cursor-pointer font-medium"
             >
               🥧 {lang === 'kn' ? 'ವಾಹಕ ನಕ್ಷೆ' : lang === 'hi' ? 'वाहक चार्ट' : 'Vectors Chart'}
+            </button>
+            <button
+              onClick={() => handleSendMessage(lang === 'kn' ? "ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಶ್ರೇಣೀಕರಣ ವಿವರ" : lang === 'hi' ? "क्लिनिकल गंभीरता ग्रेडिंग विवरण" : "Clinical Severity Grading")}
+              className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 hover:border-amber-400 text-amber-700 whitespace-nowrap shadow-sm hover:bg-amber-100 transition cursor-pointer font-medium"
+            >
+              🩺 {lang === 'kn' ? 'ಗಂಭೀರತೆ ಶ್ರೇಣಿ' : lang === 'hi' ? 'गंभीरता ग्रेड' : 'Severity Grading'}
             </button>
             <button
               onClick={() => handleSendMessage(lang === 'kn' ? "ಲಕ್ಷಣಗಳೇನು?" : lang === 'hi' ? "लक्षण क्या हैं?" : "What are the symptoms?")}
