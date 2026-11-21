@@ -159,6 +159,12 @@ export function DashboardPage() {
           : lang === 'hi'
           ? "🩺 **FAO / WOAH क्लिनिकल गंभीरता ग्रेडिंग प्रणाली:**\n• **ग्रेड 0 (सामान्य):** कोई घाव नहीं, 100% सामान्य स्थिति।\n• **ग्रेड 1 (हल्का - स्टेज 1):** <12% त्वचा प्रभावित, 21 दिन क्वारंटाइन, 85-95% स्वस्थ होने की दर।\n• **ग्रेड 2 (मध्यम - स्टेज 2):** 12-28% त्वचा प्रभावित, 28 दिन क्वारंटाइन, ब्रॉड-स्पेक्ट्रम एंटीबायोटिक्स जरूरी।\n• **ग्रेड 3 (गंभीर - स्टेज 3):** >28% गंभीर नेक्रोटिक घाव, 42 दिन क्वारंटाइन, तत्काल 1962 आपातकालीन सहायता आवश्यक।"
           : "🩺 **FAO / WOAH Clinical Severity Grading System:**\n• **Grade 0 (Normal / Negative):** 0% lesion burden, 100% vitality.\n• **Grade 1 (Mild - Stage 1):** Early localized nodules (<12% dermis coverage), 21-day quarantine, favorable prognosis (85-95% recovery).\n• **Grade 2 (Moderate - Stage 2):** Multifocal nodules (12-28% coverage), 28-day quarantine, prophylactic antibiotic therapy.\n• **Grade 3 (Severe - Stage 3):** Generalized ulcerative lesions (>28% coverage), 42-day quarantine cordon, emergency 1962 dispatch."
+      } else if (qLower.includes('different') || qLower.includes('pseudo') || qLower.includes('mimic') || qLower.includes('ringworm') || qLower.includes('dermatophil') || qLower.includes('wart') || qLower.includes('ಹೋಲುವ') || qLower.includes('ಭೇದಾತ್ಮಕ') || qLower.includes('ವ್ಯತ್ಯಾಸ') || qLower.includes('ವಿಭೇದಕ') || qLower.includes('विभेदक') || qLower.includes('समान') || qLower.includes('अंतर')) {
+        replyText = lang === 'kn'
+          ? "🔬 **FAO / WOAH ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ (Differential Diagnosis):**\n• **ಸ್ಯೂಡೋ-LSD (BoHV-2):** ಕೇವಲ ಕೆಚ್ಚಲಿನ ಮೇಲೆ ಮಾತ್ರ ಕುದುರೆ ಲಾಳಾಕಾರದ ಮೇಲ್ಮೈ ಗಾಯಗಳು, ಜ್ವರವಿರುವುದಿಲ್ಲ.\n• **ಡರ್ಮಟೊಫಿಲೋಸಿಸ್:** ಮಳೆಯ ನಂತರ ಬಣ್ಣದ ಕುಂಚದಂತೆ ಕೂದಲು ಅಂಟಿಕೊಳ್ಳುವುದು, ಎಳೆದರೆ ರಕ್ತ ಬರುತ್ತದೆ.\n• **ರಿಂಗ್‌ವರ್ಮ್ (ಗಜಕರ್ಣ):** ಕಣ್ಣುಗಳ ಸುತ್ತ ಬೂದು-ಬಿಳಿ ಸುಣ್ಣದಂತಹ ಕಲೆ, ಜ್ವರವಿಲ್ಲ.\n• **ಪಾಪಿಲೋಮ (ನರಲಿಗಳು):** ಹೂಕೋಸಿನ ಆಕಾರದ ಒಣ ಗಟ್ಟಿಯಾದ ಮೋಲ್.\n• **ಕೀಟ ಅಲರ್ಜಿ:** ತುರಿಕೆಯ ಗುಳ್ಳೆಗಳು 24 ಗಂಟೆಗಳಲ್ಲಿ ಮಾಯವಾಗುತ್ತವೆ."
+          : lang === 'hi'
+          ? "🔬 **FAO / WOAH विभेदक निदान (Differential Diagnosis):**\n• **स्यूडो-लंपी (BoHV-2):** केवल थन और अयन पर घोड़े की नाल जैसे सतही चकत्ते; कोई गहरी सड़न या तेज बुखार नहीं।\n• **डर्मेटोफाइलोसिस:** बारिश के बाद पेंट-ब्रश की तरह बाल चिपकना; पपड़ी हटाने पर खून निकलना।\n• **दाद / रिंगवर्म:** आंखों के चारों ओर चूने जैसी गोल सफेद पपड़ी, कोई बुखार नहीं।\n• **पैपिलोमा (मस्से):** फूलगोभी के आकार के सूखे सख्त मस्से।\n• **कीट एलर्जी:** अचानक निकलने वाले खुजलीदार चकत्ते जो 24-48 घंटों में गायब हो जाते हैं।"
+          : "🔬 **FAO / WOAH Bovine Differential Diagnosis:**\n• **Pseudo-LSD (BoHV-2):** Superficial circular/horseshoe plaques restricted to teats/udder; non-necrotic, afebrile.\n• **Bovine Dermatophilosis:** Paintbrush-like matted crusts; plucking scabs reveals raw bleeding surface.\n• **Ringworm (Dermatophytosis):** Grayish-white asbestos-like circular crusts around eyes/neck, no fever.\n• **Papillomatosis (Warts):** Dry, cauliflower-like epidermal growths, no systemic toxemia.\n• **Insect Bite Allergy:** Transient itchy wheals pitting on pressure, resolves in 24–48 hours."
       } else {
         replyText = lang === 'kn'
           ? `ಧನ್ಯವಾದಗಳು! ನಾನು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ, ಲಕ್ಷಣಗಳು ಮತ್ತು AI ನಕ್ಷೆಗಳ (Charts) ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಬಲ್ಲೆ. ನೀವು ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಮಾದರಿ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು.`
@@ -302,6 +308,12 @@ export function DashboardPage() {
               className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 hover:border-amber-400 text-amber-700 whitespace-nowrap shadow-sm hover:bg-amber-100 transition cursor-pointer font-medium"
             >
               🩺 {lang === 'kn' ? 'ಗಂಭೀರತೆ ಶ್ರೇಣಿ' : lang === 'hi' ? 'गंभीरता ग्रेड' : 'Severity Grading'}
+            </button>
+            <button
+              onClick={() => handleSendMessage(lang === 'kn' ? "ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ ವಿವರಗಳು" : lang === 'hi' ? "विभेदक निदान विवरण" : "Differential Diagnosis Rule-Out")}
+              className="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 hover:border-purple-400 text-purple-700 whitespace-nowrap shadow-sm hover:bg-purple-100 transition cursor-pointer font-medium"
+            >
+              🔬 {lang === 'kn' ? 'ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ' : lang === 'hi' ? 'विभेदक निदान' : 'Differential Diagnosis'}
             </button>
             <button
               onClick={() => handleSendMessage(lang === 'kn' ? "ಲಕ್ಷಣಗಳೇನು?" : lang === 'hi' ? "लक्षण क्या हैं?" : "What are the symptoms?")}

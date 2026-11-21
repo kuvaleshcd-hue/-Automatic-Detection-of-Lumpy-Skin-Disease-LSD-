@@ -104,6 +104,25 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
     | **Grade 2: Moderate (Stage 2)** | 39 – 68 | 12.0 – 28.0% | 28 Days | Guarded (65–80%) | Herd cordon, Long-Acting Oxytetracycline 20 mg/kg, Flunixin, ring vaccination |
     | **Grade 3: Severe (Stage 3)** | 69 – 100 | > 28.0% | 42 Days | Critical (< 50%) | Emergency 1962 MVU dispatch, IV fluid resuscitation, debridement of sitfasts |
   - Visualized via an interactive **Plotly Severity Gauge meter**, 4 KPI telemetry cards, stage-specific treatment protocol box, and integrated into certified PDF clinical reports.
+- **🔬 Differential Diagnosis & Clinical Mimic Rule-Out (`differential_diagnosis.py`):**
+  - Clinical discrimination distinguishing genuine Lumpy Skin Disease (Capripoxvirus) from look-alike bovine dermatological pathologies:
+    1. **Pseudo-LSD / Bovine Herpes Mammillitis (BoHV-2):** Superficial circular/horseshoe plaques confined to teats/udder without deep necrotic sitfasts.
+    2. **Bovine Dermatophilosis (Senkobo Disease / *D. congolensis*):** Matted "paint-brush" hair crusts; plucking scabs reveals bleeding surface.
+    3. **Ringworm (*Trichophyton verrucosum*):** Circular asbestos-like grayish scales, alopecia, afebrile.
+    4. **Bovine Papillomatosis (Warts):** Dry exophytic cauliflower-like horny growths without fever.
+    5. **Insect Bite Hypersensitivity (Urticaria):** Transient itchy plaques pitting on digital pressure (< 24 hrs).
+  - **FAO / WOAH Bovine Dermatological Differential Matrix:**
+    | Pathological Condition | Etiology | Lesion Morphology | Predilection Site | Fever / Pyrexia | Lymph Nodes | Confirmatory Assay |
+    | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+    | **Lumpy Skin Disease (LSD)** | *Capripoxvirus* | Firm intradermal nodules; necrotic 'sitfasts' | Generalized, whole body | **High (>40°C)** | **Marked (4-10x)** | Real-Time PCR (*RPO30/P32*) |
+    | **Pseudo-LSD (Mammillitis)** | *Bovine Herpesvirus 2* | Superficial ring/horseshoe plaques; non-necrotic | Teats, udder, perineum | Absent / Mild | Normal | BoHV-2 PCR / Serology |
+    | **Bovine Dermatophilosis** | *D. congolensis* | Matted paint-brush crusts leaving raw bleeding dermis | Dorsal midline, withers | Normal / Mild | Normal | Giemsa stain ('railroad tracks') |
+    | **Ringworm (Dermatophytosis)** | *T. verrucosum* | Asbestos-like grayish circular crusts; alopecia | Periocular, ears, neck | **Absent (0%)** | Normal | 10% KOH mount / Wood's lamp |
+    | **Bovine Papillomatosis** | *Papillomavirus (BPV)* | Cauliflower-like verrucous horny growths | Head, neck, teats | **Absent (0%)** | Normal | Histopathology / BPV PCR |
+    | **Insect Bite Urticaria** | Allergic / Culicoides | Flat edematous wheals pitting on pressure | Shoulders, flanks, muzzle | **Absent (0%)** | Normal | Rapid response to Antihistamines |
+  - Interactive **Diagnostic Wizard**: Refine Bayesian suspicion scores with on-field physical signs.
+  - Interactive **Plotly Differential Radar** & **Suspicion Percentage Bar Charts**.
+  - Documented in the **Certified PDF Clinical Diagnostic Report**.
 - **📑 Downloadable PDF Clinical Diagnostic Reports (`clinical_report.py`):**
   - **1-Click Certified PDF Export** formatted according to veterinary clinical standards.
   - Includes: Animal Ear Tag ID, Date & Time of examination, Classification result & Confidence %, Original cattle dermis photograph, Grad-CAM attention heatmap overlay, Clinical Severity Staging box (Grade, Score, Lesion Burden, Quarantine, Prognosis), Symptom breakdown, Biosecurity quarantine action plan, and Emergency National Helpline (`1962`).
@@ -126,6 +145,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
     5. 🗺️ *GIS Cattle Disease Outbreak Hotspots Map*
     6. ⚡ *Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)*
     7. 🩺 *FAO / WOAH Clinical Severity & Quarantine Matrix (Stage 1 to 3)*
+    8. 🔬 *FAO / WOAH Bovine Dermatological Differential Biomarker Radar*
 - **🩺 Interactive 5-Question Clinical Triage Calculator:**
   - Farmers and vets answer 5 standard clinical questions (High fever >104°F, Circumscribed cutaneous nodules, Swollen prescapular lymph nodes, Lacrimation & salivation, Sudden drop in milk yield).
   - Computes a weighted **Clinical Triage Risk Score** (`Low`, `Moderate`, `Severe Alert`) with actionable emergency advice.

@@ -292,7 +292,22 @@ I18N = {
         "severity_kpi_quarantine": "Mandatory Quarantine",
         "severity_kpi_prognosis": "Clinical Prognosis",
         "severity_protocol_title": "📋 Stage-Specific Clinical Intervention & Biosecurity Plan",
-        "btn_chart_severity": "🩺 Severity Matrix"
+        "btn_chart_severity": "🩺 Severity Matrix",
+        "diff_header": "🔬 Differential Diagnosis & Clinical Mimic Rule-Out (FAO / WOAH)",
+        "diff_desc": "Multi-pathology discrimination distinguishing true Lumpy Skin Disease (Capripoxvirus) from clinical mimics: Pseudo-LSD (BoHV-2), Dermatophilosis, Ringworm, Warts, and Urticaria.",
+        "diff_refine_title": "🩺 Refine with On-Field Clinical Signs (Diagnostic Wizard)",
+        "diff_sign_fever": "High Biphasic Fever (> 104°F / 40°C)",
+        "diff_sign_lymph": "Prescapular Lymph Node Swelling (Enlarged neck glands)",
+        "diff_sign_teats": "Lesions strictly localized to teats / udder only",
+        "diff_sign_scabs": "Matted paint-brush crusts (Bleeding when plucked / rain history)",
+        "diff_sign_scale": "Circular chalky/gray asbestos-like crusts around eyes (No fever)",
+        "diff_sign_warts": "Dry, cauliflower-like horny growths (No systemic illness)",
+        "diff_sign_wheals": "Transient itchy hives/wheals (Appeared overnight / pitting)",
+        "diff_confidence_label": "Rule-Out Status:",
+        "diff_key_distinction": "🎯 Key Pathognomonic Distinguishing Factor:",
+        "diff_confirmatory_lab": "🧪 Gold-Standard Confirmatory Laboratory Assays:",
+        "diff_table_title": "📋 Full FAO / WOAH Bovine Dermatological Differential Matrix",
+        "btn_chart_diff": "🔬 Differential Radar"
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -441,7 +456,22 @@ I18N = {
         "severity_kpi_quarantine": "ಕಡ್ಡಾಯ ಪ್ರತ್ಯೇಕತೆ (ಕ್ವಾರಂಟೈನ್)",
         "severity_kpi_prognosis": "ಗುಣಮುಖದ ಮುನ್ಸೂಚನೆ",
         "severity_protocol_title": "📋 ಹಂತವಾರು ಚಿಕಿತ್ಸಾ ಮತ್ತು ಜೈವಿಕ ಭದ್ರತಾ ಮಾರ್ಗಸೂಚಿ",
-        "btn_chart_severity": "🩺 ತೀವ್ರತೆ ಶ್ರೇಣಿ"
+        "btn_chart_severity": "🩺 ತೀವ್ರತೆ ಶ್ರೇಣಿ",
+        "diff_header": "🔬 ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ & ಇತರ ಚರ್ಮ ರೋಗಗಳ ಪರಿಶೀಲನೆ (FAO / WOAH)",
+        "diff_desc": "ಚರ್ಮ ಗಂಟು ರೋಗವನ್ನು (LSD) ಇತರ ಹೋಲುವ ರೋಗಗಳಿಂದ (ಸ್ಯೂಡೋ-LSD, ಡರ್ಮಟೊಫಿಲೋಸಿಸ್, ಗಜಕರ್ಣ, ನರಲಿಗಳು, ಕೀಟ ಅಲರ್ಜಿ) ಪ್ರತ್ಯೇಕಿಸುವ ಬಹು-ರೋಗನಿರ್ಣಯ ಪದ್ಧತಿ.",
+        "diff_refine_title": "🩺 ಕ್ಷೇತ್ರದ ಕ್ಲಿನಿಕಲ್ ಲಕ್ಷಣಗಳೊಂದಿಗೆ ನಿಖರಗೊಳಿಸಿ (ಐಚ್ಛಿಕ)",
+        "diff_sign_fever": "ತೀವ್ರ ಜ್ವರ (> 104°F / 40°C)",
+        "diff_sign_lymph": "ಕುತ್ತಿಗೆಯ ದುಗ್ಧರಸ ಗ್ರಂಥಿಗಳ ತೀವ್ರ ಊತ",
+        "diff_sign_teats": "ಗಾಯಗಳು ಕೇವಲ ಕೆಚ್ಚಲು / ಮೊಲೆತೊಟ್ಟುಗಳ ಮೇಲೆ ಮಾತ್ರ ಇವೆ",
+        "diff_sign_scabs": "ಕೂದಲು ಅಂಟಿಕೊಂಡು ಬ್ರಶ್‌ನಂತಾಗುವುದು (ಎಳೆದರೆ ರಕ್ತ ಸೋರುವುದು / ಮಳೆಗಾಲ)",
+        "diff_sign_scale": "ಕಣ್ಣುಗಳ ಸುತ್ತ ಬೂದು-ಬಿಳಿ ಸುಣ್ಣದಂತಹ ಕಲೆ (ಜ್ವರವಿಲ್ಲ)",
+        "diff_sign_warts": "ಹೂಕೋಸಿನ ಆಕಾರದ ಒಣ ನರಲಿಗಳು (ಜ್ವರ ಅಥವಾ ಆಂತರಿಕ ಕಾಯಿಲೆ ಇಲ್ಲ)",
+        "diff_sign_wheals": "ಹಠಾತ್ ಕಾಣಿಸಿಕೊಂಡ ತುರಿಕೆಯ ಗುಳ್ಳೆಗಳು (ಒತ್ತಿದರೆ ಗುಂಡಿ ಬೀಳುವಿಕೆ)",
+        "diff_confidence_label": "ರೋಗ ತೀರ್ಮಾನದ ಸ್ಥಿತಿ:",
+        "diff_key_distinction": "🎯 ನಿರ್ಣಾಯಕ ಭೇದಾತ್ಮಕ ರೋಗ ಲಕ್ಷಣ:",
+        "diff_confirmatory_lab": "🧪 ಅಧಿಕೃತ ಪ್ರಯೋಗಾಲಯ ದೃಢೀಕರಣ ಪರೀಕ್ಷೆಗಳು:",
+        "diff_table_title": "📋 FAO / WOAH ಪೂರ್ಣ ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ ಕೋಷ್ಟಕ",
+        "btn_chart_diff": "🔬 ಭೇದಾತ್ಮಕ ರೇಡಾರ್"
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -590,7 +620,22 @@ I18N = {
         "severity_kpi_quarantine": "अनिवार्य क्वारंटाइन",
         "severity_kpi_prognosis": "स्वस्थ होने की संभावना",
         "severity_protocol_title": "📋 चरणबद्ध क्लिनिकल उपचार एवं जैव-सुरक्षा दिशानिर्देश",
-        "btn_chart_severity": "🩺 गंभीरता मैट्रिक्स"
+        "btn_chart_severity": "🩺 गंभीरता मैट्रिक्स",
+        "diff_header": "🔬 विभेदक निदान एवं संभावित त्वचा रोगों का तुलनात्मक विश्लेषण (FAO / WOAH)",
+        "diff_desc": "लंपी त्वचा रोग को अन्य समान लक्षणों वाली बीमारियों (स्यूडो-लंपी, डर्मेटोफाइलोसिस, दाद, मस्से, कीट एलर्जी) से अलग करने की वैज्ञानिक विश्लेषण प्रणाली।",
+        "diff_refine_title": "🩺 ऑन-फील्ड क्लिनिकल लक्षणों द्वारा अधिक सटीक बनाएं (वैकल्पिक)",
+        "diff_sign_fever": "तेज बुखार (> 104°F / 40°C)",
+        "diff_sign_lymph": "गर्दन के पास लिम्फ नोड्स में भारी सूजन",
+        "diff_sign_teats": "घाव केवल थन / अयन पर ही सीमित हैं",
+        "diff_sign_scabs": "ब्रश की तरह चिपके बाल (पपड़ी खींचने पर खून निकलना / बारिश)",
+        "diff_sign_scale": "आंखों के चारों ओर सफेद-धूसर पपड़ी (बुखार नहीं)",
+        "diff_sign_warts": "फूलगोभी जैसे सूखे सख्त मस्से (कोई बुखार या बीमारी नहीं)",
+        "diff_sign_wheals": "अचानक निकले खुजलीदार चपटे चकत्ते (दबाने पर दबने वाले)",
+        "diff_confidence_label": "विभेदक निदान स्थिति:",
+        "diff_key_distinction": "🎯 प्रमुख विभेदक क्लिनिकल पहचान लक्षण:",
+        "diff_confirmatory_lab": "🧪 स्वर्ण-मानक प्रयोगशाला पुष्टिकरण परीक्षण:",
+        "diff_table_title": "📋 संपूर्ण FAO / WOAH बोवाइन त्वचा रोग विभेदक तालिका",
+        "btn_chart_diff": "🔬 विभेदक रडार"
     }
 }
 
@@ -1029,6 +1074,97 @@ with tab_demo:
             for p_idx, p_step in enumerate(severity_info[f"treatment_steps_{t['lang_code']}"], 1):
                 st.markdown(f"**{p_idx}.** {p_step}")
 
+        # 🔬 Differential Diagnosis & Clinical Mimic Rule-Out (FAO / WOAH)
+        import differential_diagnosis
+
+        st.markdown("---")
+        st.markdown(f"### {t['diff_header']}")
+        st.markdown(t["diff_desc"])
+
+        # Optional Clinical Signs Discriminator
+        with st.expander(t["diff_refine_title"], expanded=False):
+            st.caption("Select observed physical symptoms to refine Bayesian likelihood against mimics:")
+            d_col_a, d_col_b = st.columns(2)
+            with d_col_a:
+                obs_fever = st.checkbox(t["diff_sign_fever"], value=is_lsd, key="chk_fever")
+                obs_lymph = st.checkbox(t["diff_sign_lymph"], value=is_lsd, key="chk_lymph")
+                obs_teats = st.checkbox(t["diff_sign_teats"], value=False, key="chk_teats")
+            with d_col_b:
+                obs_scabs = st.checkbox(t["diff_sign_scabs"], value=False, key="chk_scabs")
+                obs_scale = st.checkbox(t["diff_sign_scale"], value=False, key="chk_scale")
+                obs_warts = st.checkbox(t["diff_sign_warts"], value=False, key="chk_warts")
+                obs_wheals = st.checkbox(t["diff_sign_wheals"], value=False, key="chk_wheals")
+
+        clin_dict = {
+            "fever_high": obs_fever,
+            "lymph_swollen": obs_lymph,
+            "teats_only": obs_teats,
+            "paintbrush_scab": obs_scabs,
+            "asbestos_scale": obs_scale,
+            "cauliflower_warts": obs_warts,
+            "transient_wheals": obs_wheals
+        }
+
+        diff_results = differential_diagnosis.compute_differential_diagnosis(
+            lsd_prob=lsd_prob,
+            is_lsd=is_lsd,
+            heatmap=cam_heatmap_arr,
+            clinical_signs=clin_dict
+        )
+
+        d_col1, d_col2 = st.columns([1.2, 1.3], gap="medium")
+        with d_col1:
+            fig_diff_bar = differential_diagnosis.create_differential_comparison_bar(diff_results, lang=t["lang_code"])
+            st.plotly_chart(fig_diff_bar, width="stretch")
+
+            fig_diff_radar = differential_diagnosis.create_differential_radar_chart(diff_results, lang=t["lang_code"])
+            st.plotly_chart(fig_diff_radar, width="stretch")
+
+        with d_col2:
+            p_prof = diff_results["primary_profile"]
+            r_prof = diff_results["runner_up_profile"]
+            p_name = p_prof.get(f"name_{t['lang_code']}", p_prof["name_en"])
+            r_name = r_prof.get(f"name_{t['lang_code']}", r_prof["name_en"])
+
+            st.markdown(f"""
+            <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 6px solid {p_prof['risk_color']}; padding: 14px 18px; border-radius: 8px; margin-bottom: 12px;">
+                <span style="font-size: 0.75rem; font-weight: 700; color: #64748B; letter-spacing: 0.05em;">PRIMARY PATHOLOGICAL CONCLUSION</span>
+                <h4 style="margin: 4px 0 2px 0; color: #0F172A;">{p_name} ({diff_results['probabilities'][diff_results['primary_id']]:.1f}%)</h4>
+                <p style="margin: 0; font-size: 0.85rem; color: #475569;"><b>Etiology:</b> {p_prof['pathogen']} ({p_prof['family']})</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            st.markdown(f"""
+            <div style="background: #FFFBEB; border: 1px solid #FCD34D; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px;">
+                <div style="font-weight: 700; color: #92400E; font-size: 0.88rem;">{t['diff_confidence_label']} <span style="color: {diff_results['rule_out_color']};">{diff_results['rule_out_confidence']}</span></div>
+                <div style="font-size: 0.82rem; color: #78350F; margin-top: 4px;">
+                    Closest Clinical Look-alike: <b>{r_name}</b> ({diff_results['probabilities'][diff_results['runner_up_id']]:.1f}%). 
+                    Discriminative Margin: <b>+{diff_results['confidence_margin']}%</b>.
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+            st.markdown(f"**{t['diff_key_distinction']}**")
+            st.info(p_prof[f"pathognomonic_sign_{t['lang_code']}"])
+
+            st.markdown(f"**{t['diff_confirmatory_lab']}**")
+            st.markdown(f"• `{p_prof['confirmatory_test']}`")
+
+        # Full Comparative Differential Matrix Expander
+        with st.expander(t["diff_table_title"], expanded=False):
+            table_rows = []
+            for did, dprof in differential_diagnosis.DIFFERENTIAL_PROFILES.items():
+                table_rows.append({
+                    "Condition": dprof.get(f"name_{t['lang_code']}", dprof["name_en"]),
+                    "Pathogen": dprof["pathogen"],
+                    "Predilection Sites": dprof.get(f"predilection_{t['lang_code']}", dprof["predilection_en"]),
+                    "Pyrexia / Fever": dprof["pyrexia_fever"],
+                    "Lymph Nodes": dprof["lymphadenopathy"],
+                    "Contagion": dprof["contagion"],
+                    "Confirmatory Test": dprof["confirmatory_test"]
+                })
+            st.dataframe(pd.DataFrame(table_rows), hide_index=True, width="stretch")
+
         # One-Click PDF Clinical Report Download Action
         st.markdown("---")
         st.markdown(f"### {t['pdf_report_title']}")
@@ -1058,7 +1194,8 @@ with tab_demo:
             location=rep_loc,
             arch_name=f"{selected_model_name} CNN ({current_model_info['Test Accuracy']}% Benchmark Acc)",
             capture_source=capture_source_desc,
-            severity_info=severity_info
+            severity_info=severity_info,
+            diff_results=diff_results
         )
 
         now_ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -1222,6 +1359,10 @@ with tab_chat:
         elif chart_type == "severity_matrix":
             import severity_grading
             return severity_grading.create_severity_matrix_figure()
+        elif chart_type == "differential_radar":
+            import differential_diagnosis
+            diff_sample = differential_diagnosis.compute_differential_diagnosis(0.95, is_lsd=True)
+            return differential_diagnosis.create_differential_radar_chart(diff_sample, lang=t["lang_code"])
         return None
 
     # Multilingual FAQ Knowledge Base
@@ -1377,7 +1518,8 @@ with tab_chat:
                 "4. Primary LSD Vector Transmission Distribution",
                 "5. GIS Cattle Disease Outbreak Hotspots Map",
                 "6. Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)",
-                "7. FAO / WOAH Clinical Severity Matrix (Stage 1 to 3)"
+                "7. FAO / WOAH Clinical Severity Matrix (Stage 1 to 3)",
+                "8. FAO / WOAH Bovine Dermatological Differential Biomarker Radar"
             ]
         )
 
@@ -1402,6 +1544,9 @@ with tab_chat:
         elif "Severity Matrix" in chart_choice:
             fig_sev = create_chart_figure("severity_matrix")
             st.plotly_chart(fig_sev, width="stretch")
+        elif "Differential Biomarker" in chart_choice:
+            fig_diff_r = create_chart_figure("differential_radar")
+            st.plotly_chart(fig_diff_r, width="stretch")
 
     # ---------------- MODE 1: CONVERSATIONAL Q&A & IN-CHAT CHART BOT ----------------
     else:
@@ -1446,7 +1591,7 @@ with tab_chat:
                 st.rerun()
 
         # Row 2: Instant Chart Bot Triggers
-        quick_cols_2 = st.columns(6)
+        quick_cols_2 = st.columns(7)
         with quick_cols_2[0]:
             if st.button(t["btn_chart_acc"], key="btn_chart_acc"):
                 chart_text = {
@@ -1511,6 +1656,17 @@ with tab_chat:
                 }.get(cur_lang_code, "🩺 **FAO / WOAH Clinical Severity Matrix:**")
                 st.session_state.messages.append({"role": "user", "content": t["btn_chart_severity"]})
                 st.session_state.messages.append({"role": "assistant", "content": sev_chat_text, "chart": "severity_matrix"})
+                st.rerun()
+
+        with quick_cols_2[6]:
+            if st.button(t["btn_chart_diff"], key="btn_chat_diff"):
+                diff_chat_text = {
+                    "kn": "🔬 **ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ ರೇಡಾರ್:** LSD ಮತ್ತು ಇತರ ಚರ್ಮ ರೋಗಗಳ (ಸ್ಯೂಡೋ-LSD, ಗಜಕರ್ಣ, ನರಲಿಗಳು) ಕ್ಲಿನಿಕಲ್ ಹೋಲಿಕೆ ಇಲ್ಲಿದೆ:",
+                    "hi": "🔬 **विभेदक निदान रडार:** लंपी रोग एवं अन्य त्वचा रोगों (स्यूडो-लंपी, दाद, मस्से) का क्लिनिकल बायोमार्कर रडार यहाँ है:",
+                    "en": "🔬 **Differential Diagnosis Radar:** Clinical biomarker spider chart comparing LSD vs closest look-alikes:"
+                }.get(cur_lang_code, "🔬 **Differential Diagnosis Radar:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_chart_diff"]})
+                st.session_state.messages.append({"role": "assistant", "content": diff_chat_text, "chart": "differential_radar"})
                 st.rerun()
 
         # Render chat messages (including dynamic interactive charts)
@@ -1617,6 +1773,31 @@ with tab_chat:
 - **Grade 3 (Severe - Stage 3):** Generalized acute ulcerative sloughing (>28% coverage), 42-day quarantine cordon, emergency 1962 dispatch.
 👉 Here is the interactive Clinical Severity Matrix:"""
                 }.get(cur_lang_code, "### 🩺 Clinical Severity Grading Matrix")
+            elif any(w in q_lower for w in ["different", "differential", "pseudo", "mimic", "ringworm", "dermatophilosis", "wart", "papilloma", "urticaria", "ಹೋಲುವ", "ಭೇದಾತ್ಮಕ", "ಗಜಕರ್ಣ", "ವ್ಯತ್ಯಾಸ", "ವಿಭೇದಕ", "विभेदक", "दाद", "समान", "अंतर", "मस्से"]):
+                chart_to_render = "differential_radar"
+                reply = {
+                    "kn": """### 🔬 ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ & ಇತರ ಚರ್ಮ ರೋಗಗಳ ಹೋಲಿಕೆ (FAO / WOAH)
+- **1. ಸ್ಯೂಡೋ-LSD (BoHV-2 ಹರ್ಪಿಸ್):** ಮೇಲ್ಮೈ ಮಟ್ಟದ ಕುದುರೆ ಲಾಳಾಕಾರದ ಚಪ್ಪಟೆ ಗಾಯಗಳು ಕೇವಲ ಕೆಚ್ಚಲು/ಮೊಲೆತೊಟ್ಟುಗಳ ಮೇಲೆ ಮಾತ್ರ ಕಾಣಿಸುತ್ತವೆ; ಆಳವಾದ ಹುಣ್ಣುಗಳು ಆಗುವುದಿಲ್ಲ, ಜ್ವರ ಇರುವುದಿಲ್ಲ.
+- **2. ಬೋವೈನ್ ಡರ್ಮಟೊಫಿಲೋಸಿಸ್:** ಮಳೆಯ ನಂತರ ಬಣ್ಣದ ಕುಂಚದಂತೆ ಕೂದಲು ಅಂಟಿಕೊಳ್ಳುವುದು; ಕಜ್ಜಿ ಎಳೆದರೆ ಕೆಂಪು ರಕ್ತಸ್ರಾವದ ಚರ್ಮ ಕಾಣಿಸುತ್ತದೆ.
+- **3. ರಿಂಗ್‌ವರ್ಮ್ (ಗಜಕರ್ಣ):** ಕಣ್ಣಿನ ಸುತ್ತ ಬೂದು-ಬಿಳಿ ಸುಣ್ಣದಂತಹ ದುಂಡನೆಯ ಗುರುತು, ಜ್ವರ ಇರುವುದಿಲ್ಲ.
+- **4. ಪಾಪಿಲೋಮ (ನರಲಿಗಳು):** ಹೂಕೋಸಿನಂತಿರುವ ಒಣ ನರಲಿಗಳು, ಸೋಂಕಿನ ಜ್ವರವಿಲ್ಲ.
+- **5. ಕೀಟ ಅಲರ್ಜಿ (ಉರ್ಟಿಕೇರಿಯಾ):** ಒತ್ತಿದರೆ ಗುಂಡಿ ಬೀಳುವ ತುರಿಕೆಯ ಗುಳ್ಳೆಗಳು 24-48 ಗಂಟೆಗಳಲ್ಲಿ ಮಾಯವಾಗುತ್ತವೆ.
+👉 ಕೆಳಗಿನ ಕ್ಲಿನಿಕಲ್ ರೇಡಾರ್ ನಕ್ಷೆಯನ್ನು ವೀಕ್ಷಿಸಿ:""",
+                    "hi": """### 🔬 विभेदक निदान एवं संभावित त्वचा रोगों का तुलनात्मक विश्लेषण (FAO / WOAH)
+- **1. स्यूडो-लंपी (BoHV-2 हर्पीस):** केवल थन और अयन पर घोड़े की नाल जैसे सतही चकत्ते; कोई गहरी सड़न नहीं, हल्का या बिना बुखार।
+- **2. डर्मेटोफाइलोसिस:** बारिश के बाद पेंट-ब्रश की तरह बाल चिपकना; पपड़ी खींचने पर खून निकलना।
+- **3. दाद / रिंगवर्म:** आंखों के चारों ओर चूने जैसी गोल सफेद पपड़ी, कोई बुखार नहीं।
+- **4. पैपिलोमा (मस्से):** फूलगोभी के आकार के सूखे सख्त मस्से, बिना किसी बुखार के।
+- **5. कीट एलर्जी (अर्टिकेरिया):** अचानक निकलने वाले खुजलीदार चकत्ते जो एंटी-एलर्जी दवा से 24-48 घंटों में गायब हो जाते हैं।
+👉 नीचे क्लिनिकल बायोमार्कर रडार देखें:""",
+                    "en": """### 🔬 Bovine Dermatological Differential Diagnosis (FAO / WOAH Guidelines)
+- **1. Pseudo-LSD (BoHV-2 Herpes Mammillitis):** Superficial circular/horseshoe plaques strictly confined to teats/udder; non-necrotic, afebrile, rapid healing (10–14 days).
+- **2. Bovine Dermatophilosis (Senkobo Disease):** Paintbrush-like matted hair crusts post-monsoon; plucking scabs leaves raw bleeding surface without deep core.
+- **3. Ringworm (Trichophyton verrucosum):** Asbestos-like grayish circular crusts around eyes/neck, complete alopecia, 100% afebrile.
+- **4. Papillomatosis (Cutaneous Warts):** Dry, cauliflower-like exophytic horny growths, no systemic toxemia.
+- **5. Insect Bite Hypersensitivity (Urticaria):** Transient itchy plaques pitting on pressure, resolves within 24–48 hours.
+👉 Here is the comparative Clinical Biomarker Radar:"""
+                }.get(cur_lang_code, "### 🔬 Bovine Dermatological Differential Diagnosis Matrix")
             else:
                 if cur_lang_code == "kn":
                     reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nನಾನು ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು & ಚಿಕಿತ್ಸೆ**\n- **ತುರ್ತು ಸಹಾಯವಾಣಿ (1962)**\n- **ನಿಖರತೆ, ನಷ್ಟ, ವಾಹಕಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಗಳು (Charts)** ಬಗ್ಗೆ ಕೇಳಬಹುದು."

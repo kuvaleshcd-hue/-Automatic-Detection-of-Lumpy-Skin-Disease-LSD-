@@ -162,6 +162,7 @@ def main():
     parser.add_argument("--pdf", default=None, help="Generate official PDF clinical diagnostic certificate (e.g. --pdf report.pdf)")
     parser.add_argument("--animal-id", default="COW-TAG-CLI", help="Animal identification tag for clinical report")
     parser.add_argument("--district", default="Haveri", help="District for nearest veterinary emergency clinic lookup (default: Haveri)")
+    parser.add_argument("--differential", action="store_true", default=True, help="Compute multi-pathology differential diagnosis (default: True)")
     args = parser.parse_args()
 
     if not os.path.exists(args.image):
@@ -250,6 +251,33 @@ def main():
         except Exception as e:
             print(f"Notice: Clinical severity calculation skipped ({e})")
 
+    diff_results = None
+    if args.differential:
+        try:
+            import differential_diagnosis
+            diff_results = differential_diagnosis.compute_differential_diagnosis(
+                lsd_prob=lsd_prob,
+                is_lsd=is_lsd,
+                heatmap=cam_heatmap if (args.gradcam or args.pdf) else None
+            )
+            p_prof = diff_results["primary_profile"]
+            r_prof = diff_results["runner_up_profile"]
+
+            print("\n" + "-" * 65)
+            print("🔬 DIFFERENTIAL DIAGNOSIS & CLINICAL RULE-OUT (FAO / WOAH)")
+            print("-" * 65)
+            print(f"Primary Pathology     : {p_prof['name_en']} ({diff_results['probabilities'][diff_results['primary_id']]:.1f}%)")
+            print(f"Closest Look-Alike    : {r_prof['name_en']} ({diff_results['probabilities'][diff_results['runner_up_id']]:.1f}%)")
+            print(f"Rule-Out Status       : {diff_results['rule_out_confidence']} (Margin: +{diff_results['confidence_margin']}%)")
+            print(f"Pathognomonic Sign    : {p_prof['pathognomonic_sign_en']}")
+            print(f"Confirmatory Assay    : {p_prof['confirmatory_test']}")
+            print("Differential Spectrum :")
+            for d_id, d_prob in diff_results["sorted_rankings"]:
+                d_name = diff_results["all_profiles"][d_id]["name_en"]
+                print(f"   • {d_name:<40} : {d_prob:>5.1f}%")
+        except Exception as e:
+            print(f"Notice: Differential diagnosis calculation skipped ({e})")
+
     if args.pdf:
         from clinical_report import generate_clinical_pdf
         cam_img = None
@@ -264,7 +292,8 @@ def main():
             normal_prob=normal_prob,
             animal_id=args.animal_id,
             arch_name=f"{args.model.upper()} CNN ({acc}% Benchmark Acc)",
-            severity_info=severity_info
+            severity_info=severity_info,
+            diff_results=diff_results
         )
         with open(args.pdf, "wb") as f:
             f.write(pdf_bytes)

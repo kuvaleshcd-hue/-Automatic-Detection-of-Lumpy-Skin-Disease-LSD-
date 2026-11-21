@@ -24,7 +24,8 @@ def generate_clinical_pdf(
     location: str = "Karnataka, India",
     arch_name: str = "MobileNetV2 Transfer Learning (94.16% Acc)",
     capture_source: str = "Digital Image Upload",
-    severity_info: dict = None
+    severity_info: dict = None,
+    diff_results: dict = None
 ) -> bytes:
     """
     Generates an official A4 veterinary clinical report in PDF format and returns bytes.
@@ -35,8 +36,8 @@ def generate_clinical_pdf(
         pagesize=A4,
         rightMargin=36,
         leftMargin=36,
-        topMargin=28,
-        bottomMargin=28
+        topMargin=18,
+        bottomMargin=18
     )
 
     styles = getSampleStyleSheet()
@@ -46,8 +47,8 @@ def generate_clinical_pdf(
     style_title = ParagraphStyle(
         'RepTitle',
         parent=styles['Heading1'],
-        fontSize=15,
-        leading=18,
+        fontSize=13,
+        leading=15,
         textColor=colors.HexColor('#0F172A'),
         fontName='Helvetica-Bold',
         alignment=1
@@ -55,8 +56,8 @@ def generate_clinical_pdf(
     style_subtitle = ParagraphStyle(
         'RepSubtitle',
         parent=styles['Normal'],
-        fontSize=8.5,
-        leading=11,
+        fontSize=8,
+        leading=10,
         textColor=colors.HexColor('#475569'),
         fontName='Helvetica',
         alignment=1
@@ -64,56 +65,56 @@ def generate_clinical_pdf(
     style_meta_label = ParagraphStyle(
         'MetaLabel',
         parent=styles['Normal'],
-        fontSize=8,
-        leading=10,
+        fontSize=7.5,
+        leading=9.5,
         textColor=colors.HexColor('#64748B'),
         fontName='Helvetica-Bold'
     )
     style_meta_val = ParagraphStyle(
         'MetaVal',
         parent=styles['Normal'],
-        fontSize=8.5,
-        leading=11,
+        fontSize=8,
+        leading=10,
         textColor=colors.HexColor('#1E293B'),
         fontName='Helvetica'
     )
     style_finding_title = ParagraphStyle(
         'FindingTitle',
         parent=styles['Heading2'],
-        fontSize=12,
-        leading=14,
+        fontSize=10.5,
+        leading=12.5,
         textColor=colors.HexColor('#991B1B') if is_lsd else colors.HexColor('#166534'),
         fontName='Helvetica-Bold'
     )
     style_finding_desc = ParagraphStyle(
         'FindingDesc',
         parent=styles['Normal'],
-        fontSize=8.5,
-        leading=12,
+        fontSize=7.5,
+        leading=10,
         textColor=colors.HexColor('#334155'),
         fontName='Helvetica'
     )
     style_sec_header = ParagraphStyle(
         'SecHeader',
         parent=styles['Heading3'],
-        fontSize=9.5,
-        leading=12,
+        fontSize=8.5,
+        leading=10.5,
         textColor=colors.HexColor('#0F172A'),
         fontName='Helvetica-Bold'
     )
     style_protocol = ParagraphStyle(
         'Protocol',
         parent=styles['Normal'],
-        fontSize=8,
-        leading=11,
+        fontSize=7.5,
+        leading=9.5,
         textColor=colors.HexColor('#1E293B'),
         fontName='Helvetica'
     )
     style_caption = ParagraphStyle(
         'ImgCaption',
         parent=styles['Normal'],
-        fontSize=7.5,
-        leading=9.5,
+        fontSize=7,
+        leading=8.5,
         textColor=colors.HexColor('#64748B'),
         fontName='Helvetica-Oblique',
         alignment=1
@@ -121,8 +122,8 @@ def generate_clinical_pdf(
     style_footer = ParagraphStyle(
         'FooterNote',
         parent=styles['Normal'],
-        fontSize=7,
-        leading=9,
+        fontSize=6.5,
+        leading=8,
         textColor=colors.HexColor('#94A3B8'),
         alignment=1
     )
@@ -133,7 +134,7 @@ def generate_clinical_pdf(
 
     elements.append(Paragraph("BOVINE VETERINARY CLINICAL DIAGNOSTIC REPORT", style_title))
     elements.append(Paragraph("Automated Deep Learning Lesion Analysis & Decision Support Certificate", style_subtitle))
-    elements.append(Spacer(1, 8))
+    elements.append(Spacer(1, 4))
 
     # 2. Case & Patient Metadata Table
     meta_data = [
@@ -168,13 +169,13 @@ def generate_clinical_pdf(
         ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#F8FAFC')),
         ('BOX', (0,0), (-1,-1), 0.75, colors.HexColor('#CBD5E1')),
         ('INNERGRID', (0,0), (-1,-1), 0.5, colors.HexColor('#E2E8F0')),
-        ('TOPPADDING', (0,0), (-1,-1), 3),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
-        ('LEFTPADDING', (0,0), (-1,-1), 6),
-        ('RIGHTPADDING', (0,0), (-1,-1), 6),
+        ('TOPPADDING', (0,0), (-1,-1), 2),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 2),
+        ('LEFTPADDING', (0,0), (-1,-1), 5),
+        ('RIGHTPADDING', (0,0), (-1,-1), 5),
     ]))
     elements.append(t_meta)
-    elements.append(Spacer(1, 10))
+    elements.append(Spacer(1, 4))
 
     # 3. Diagnostic Finding Box
     if is_lsd:
@@ -203,14 +204,14 @@ def generate_clinical_pdf(
     ]], colWidths=[520])
     finding_table.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,-1), badge_bg),
-        ('BOX', (0,0), (-1,-1), 1.25, badge_border),
-        ('TOPPADDING', (0,0), (-1,-1), 5),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 5),
-        ('LEFTPADDING', (0,0), (-1,-1), 8),
-        ('RIGHTPADDING', (0,0), (-1,-1), 8),
+        ('BOX', (0,0), (-1,-1), 1.0, badge_border),
+        ('TOPPADDING', (0,0), (-1,-1), 3),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 3),
+        ('LEFTPADDING', (0,0), (-1,-1), 6),
+        ('RIGHTPADDING', (0,0), (-1,-1), 6),
     ]))
     elements.append(finding_table)
-    elements.append(Spacer(1, 6))
+    elements.append(Spacer(1, 4))
 
     # 3b. Clinical Severity Grading & Lesion Burden (FAO / WOAH)
     if severity_info is not None:
@@ -244,33 +245,33 @@ def generate_clinical_pdf(
         t_sev = Table(sev_data, colWidths=[120, 140, 115, 145])
         t_sev.setStyle(TableStyle([
             ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#FEF2F2') if is_lsd else colors.HexColor('#F0FDF4')),
-            ('BOX', (0,0), (-1,-1), 1.0, colors.HexColor('#F87171') if is_lsd else colors.HexColor('#34D399')),
+            ('BOX', (0,0), (-1,-1), 0.75, colors.HexColor('#F87171') if is_lsd else colors.HexColor('#34D399')),
             ('INNERGRID', (0,0), (-1,-1), 0.5, colors.HexColor('#FECACA') if is_lsd else colors.HexColor('#BBF7D0')),
-            ('TOPPADDING', (0,0), (-1,-1), 2),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2),
-            ('LEFTPADDING', (0,0), (-1,-1), 6),
-            ('RIGHTPADDING', (0,0), (-1,-1), 6),
+            ('TOPPADDING', (0,0), (-1,-1), 1.5),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
+            ('LEFTPADDING', (0,0), (-1,-1), 5),
+            ('RIGHTPADDING', (0,0), (-1,-1), 5),
         ]))
         elements.append(Paragraph("CLINICAL SEVERITY GRADING & PROGNOSIS (FAO / WOAH STANDARDS)", style_sec_header))
-        elements.append(Spacer(1, 3))
+        elements.append(Spacer(1, 2))
         elements.append(t_sev)
-        elements.append(Spacer(1, 6))
+        elements.append(Spacer(1, 4))
 
     # 4. Embedded Visual Evidence (Original + Grad-CAM Heatmap)
     elements.append(Paragraph("VISUAL CLINICAL EVIDENCE & EXPLAINABLE AI LOCALIZATION", style_sec_header))
-    elements.append(Spacer(1, 3))
+    elements.append(Spacer(1, 2))
 
     # Prepare images for embedding
     raw_buf = io.BytesIO()
     raw_image.convert("RGB").save(raw_buf, format="JPEG", quality=88)
     raw_buf.seek(0)
-    rl_raw = RLImage(raw_buf, width=245, height=120)
+    rl_raw = RLImage(raw_buf, width=245, height=80)
 
     if gradcam_image is not None:
         cam_buf = io.BytesIO()
         gradcam_image.convert("RGB").save(cam_buf, format="JPEG", quality=88)
         cam_buf.seek(0)
-        rl_cam = RLImage(cam_buf, width=245, height=120)
+        rl_cam = RLImage(cam_buf, width=245, height=80)
         cam_caption = "Grad-CAM Attention Overlay (Red/Yellow = Lesion Focus)"
     else:
         rl_cam = rl_raw
@@ -283,15 +284,59 @@ def generate_clinical_pdf(
     img_table.setStyle(TableStyle([
         ('ALIGN', (0,0), (-1,-1), 'CENTER'),
         ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ('BOTTOMPADDING', (0,0), (-1,0), 2),
+        ('BOTTOMPADDING', (0,0), (-1,0), 1),
         ('TOPPADDING', (0,1), (-1,1), 1),
     ]))
     elements.append(img_table)
-    elements.append(Spacer(1, 6))
+    elements.append(Spacer(1, 3))
+
+    # 4b. Differential Diagnosis Clinical Rule-Out (FAO / WOAH)
+    if diff_results is not None:
+        p_name = diff_results.get("primary_profile", {}).get("name_en", "Lumpy Skin Disease (LSD)")
+        r_name = diff_results.get("runner_up_profile", {}).get("name_en", "Pseudo-LSD (BoHV-2)")
+        r_conf = diff_results.get("rule_out_confidence", "Definitive Rule-Out")
+        patho = diff_results.get("primary_profile", {}).get("pathognomonic_sign_en", "Inverted conical necrotic plug ('sitfast') with prescapular lymphadenopathy.")
+        conf_lab = diff_results.get("primary_profile", {}).get("confirmatory_test", "Real-Time PCR (Capripoxvirus RPO30 / P32 gene)")
+
+        diff_data = [
+            [
+                Paragraph("<b>Primary Pathological Call:</b>", style_meta_label),
+                Paragraph(f"<b>{p_name}</b>", style_meta_val),
+                Paragraph("<b>Rule-Out Confidence:</b>", style_meta_label),
+                Paragraph(f"<b>{r_conf}</b>", style_meta_val)
+            ],
+            [
+                Paragraph("<b>Excluded Mimics:</b>", style_meta_label),
+                Paragraph(f"Ruled Out: <i>{r_name}</i>, Dermatophilosis, Ringworm", style_meta_val),
+                Paragraph("<b>Confirmatory Assay:</b>", style_meta_label),
+                Paragraph(conf_lab, style_meta_val)
+            ],
+            [
+                Paragraph("<b>Pathognomonic Sign:</b>", style_meta_label),
+                Paragraph(f"<b>Key Distinction:</b> {patho}", style_meta_val),
+                Paragraph("", style_meta_label),
+                Paragraph("", style_meta_val)
+            ]
+        ]
+        t_diff = Table(diff_data, colWidths=[120, 140, 115, 145])
+        t_diff.setStyle(TableStyle([
+            ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#F8FAFC')),
+            ('BOX', (0,0), (-1,-1), 0.75, colors.HexColor('#94A3B8')),
+            ('INNERGRID', (0,0), (-1,-1), 0.5, colors.HexColor('#E2E8F0')),
+            ('SPAN', (1,2), (3,2)),
+            ('TOPPADDING', (0,0), (-1,-1), 1.5),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
+            ('LEFTPADDING', (0,0), (-1,-1), 5),
+            ('RIGHTPADDING', (0,0), (-1,-1), 5),
+        ]))
+        elements.append(Paragraph("DIFFERENTIAL DIAGNOSIS CLINICAL RULE-OUT (FAO / WOAH STANDARDS)", style_sec_header))
+        elements.append(Spacer(1, 2))
+        elements.append(t_diff)
+        elements.append(Spacer(1, 3))
 
     # 5. Prescribed Protocol
     elements.append(Paragraph("RECOMMENDED VETERINARY PROTOCOL & BIOSECURITY MEASURES", style_sec_header))
-    elements.append(Spacer(1, 3))
+    elements.append(Spacer(1, 2))
 
     if is_lsd:
         p_text = (
@@ -313,13 +358,13 @@ def generate_clinical_pdf(
     prot_table.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#F1F5F9')),
         ('BOX', (0,0), (-1,-1), 0.75, colors.HexColor('#CBD5E1')),
-        ('TOPPADDING', (0,0), (-1,-1), 5),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 5),
-        ('LEFTPADDING', (0,0), (-1,-1), 8),
-        ('RIGHTPADDING', (0,0), (-1,-1), 8),
+        ('TOPPADDING', (0,0), (-1,-1), 2),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 2),
+        ('LEFTPADDING', (0,0), (-1,-1), 5),
+        ('RIGHTPADDING', (0,0), (-1,-1), 5),
     ]))
     elements.append(prot_table)
-    elements.append(Spacer(1, 6))
+    elements.append(Spacer(1, 3))
 
     # 6. Verification & Sign-off Table
     sign_data = [
@@ -332,10 +377,10 @@ def generate_clinical_pdf(
     sign_table = Table(sign_data, colWidths=[180, 160, 180])
     sign_table.setStyle(TableStyle([
         ('VALIGN', (0,0), (-1,-1), 'TOP'),
-        ('TOPPADDING', (0,0), (-1,-1), 2),
+        ('TOPPADDING', (0,0), (-1,-1), 1),
     ]))
     elements.append(sign_table)
-    elements.append(Spacer(1, 4))
+    elements.append(Spacer(1, 2))
 
     # 7. Disclaimer
     elements.append(Paragraph(
