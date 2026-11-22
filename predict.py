@@ -163,6 +163,11 @@ def main():
     parser.add_argument("--animal-id", default="COW-TAG-CLI", help="Animal identification tag for clinical report")
     parser.add_argument("--district", default="Haveri", help="District for nearest veterinary emergency clinic lookup (default: Haveri)")
     parser.add_argument("--differential", action="store_true", default=True, help="Compute multi-pathology differential diagnosis (default: True)")
+    parser.add_argument("--herd-risk", action="store_true", default=True, help="Evaluate epidemiological herd transmission risk & biosecurity action plan (default: True)")
+    parser.add_argument("--herd-size", type=int, default=25, help="Total cattle in the local farm herd (default: 25)")
+    parser.add_argument("--vax-pct", type=float, default=20.0, help="Herd vaccination coverage percentage (default: 20.0%)")
+    parser.add_argument("--vector-pressure", default="high", choices=["low", "moderate", "high"], help="Mechanical vector (flies/mosquitoes) pressure (default: high)")
+    parser.add_argument("--outbreak-proximity", default="near", choices=["immediate", "near", "moderate", "distant"], help="Proximity to nearest active outbreak (default: near)")
     args = parser.parse_args()
 
     if not os.path.exists(args.image):
@@ -278,6 +283,35 @@ def main():
         except Exception as e:
             print(f"Notice: Differential diagnosis calculation skipped ({e})")
 
+    herd_risk_info = None
+    if args.herd_risk:
+        try:
+            import herd_risk_planner
+            herd_risk_info = herd_risk_planner.compute_herd_risk(
+                is_lsd=is_lsd,
+                severity_info=severity_info,
+                herd_size=args.herd_size,
+                vaccinated_pct=args.vax_pct,
+                vector_pressure=args.vector_pressure,
+                outbreak_proximity=args.outbreak_proximity
+            )
+            print("\n" + "-" * 65)
+            print("🐄 HERD TRANSMISSION RISK & BIOSECURITY ACTION PLANNER (FAO/WOAH)")
+            print("-" * 65)
+            print(f"Herd Risk Index       : {herd_risk_info['risk_score']} / 100 ({herd_risk_info['tier_code']})")
+            print(f"Projected Attack Rate : {herd_risk_info['unmitigated_attack_rate']}% unmitigated -> {herd_risk_info['mitigated_attack_rate']}% with plan")
+            print(f"Cattle Protected      : {herd_risk_info['cases_saved']} animals shielded from transmission")
+            print(f"Mandatory Cordon      : {herd_risk_info['containment_radius_km']} km containment & ring vaccination radius")
+            print(f"Projected Milk Loss   : {herd_risk_info['total_lost_liters']} Liters over 30 days")
+            print(f"Est. Economic Impact  : ₹{herd_risk_info['total_economic_impact_inr']:,} (₹{herd_risk_info['econ_saved_inr']:,} saved with plan)")
+            print("-" * 65)
+            print("🛡️ Immediate Action Priorities:")
+            plan_steps = herd_risk_planner.ACTION_STEPS["phase1"]["en"]
+            for s in plan_steps:
+                print(f"   [{s['priority']}] {s['text']}")
+        except Exception as e:
+            print(f"Notice: Herd risk calculation skipped ({e})")
+
     if args.pdf:
         from clinical_report import generate_clinical_pdf
         cam_img = None
@@ -293,7 +327,8 @@ def main():
             animal_id=args.animal_id,
             arch_name=f"{args.model.upper()} CNN ({acc}% Benchmark Acc)",
             severity_info=severity_info,
-            diff_results=diff_results
+            diff_results=diff_results,
+            herd_risk_info=herd_risk_info
         )
         with open(args.pdf, "wb") as f:
             f.write(pdf_bytes)

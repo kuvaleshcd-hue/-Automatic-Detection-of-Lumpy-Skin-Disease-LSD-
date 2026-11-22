@@ -123,9 +123,23 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
   - Interactive **Diagnostic Wizard**: Refine Bayesian suspicion scores with on-field physical signs.
   - Interactive **Plotly Differential Radar** & **Suspicion Percentage Bar Charts**.
   - Documented in the **Certified PDF Clinical Diagnostic Report**.
+- **🐄 Herd Transmission Risk & Biosecurity Action Planner (`herd_risk_planner.py`):**
+  - Evaluates local herd contagion threat ($R_0$ transmission model) based on index case severity, herd size, vaccination shield coverage, mechanical vector pressure, and outbreak proximity.
+  - **Epidemiological Risk Index (0–100 Scale):**
+    - `0–24: Low Risk` (1.0 km surveillance buffer; 14-day observation).
+    - `25–49: Moderate Risk` (3.0 km precautionary buffer; 21-day quarantine).
+    - `50–74: High Risk` (5.0 km containment cordon; 28-day ring quarantine).
+    - `75–100: Critical / Outbreak Alert` (10.0 km statutory ring vaccination & quarantine; 42 days).
+  - **30-Day Epidemiological Projection Curve:** Plotly sigmoidal trajectory contrasting *Unmitigated Outbreak* against *Mitigated Action Plan*, calculating total cattle protected, lost milk volume (Liters), and economic loss prevented (₹).
+  - **4-Phase Time-Bound Biosecurity Roadmap:**
+    - **Phase 1 (Hours 0–24):** Emergency physical isolation 25m downwind, deltamethrin 1% vector barrier, 1962 hotline notification, transit freeze.
+    - **Phase 2 (Days 1–7):** Ring-vaccination blitz within 3–5 km radius, NSAID antipyretic therapy, topical larvicidal dressings.
+    - **Phase 3 (Days 8–28):** Twice-daily temperature triage (>39.5°C viremia), strict milk pasteurization/withholding, 2% hypochlorite disinfection.
+    - **Phase 4 (Days 29–60):** Necrotic scab sloughing verification, terminal caustic soda barn wash, livestock insurance claim filing.
+  - Interactive checklist embedded directly in the UI and summarized in certified PDF clinical reports.
 - **📑 Downloadable PDF Clinical Diagnostic Reports (`clinical_report.py`):**
   - **1-Click Certified PDF Export** formatted according to veterinary clinical standards.
-  - Includes: Animal Ear Tag ID, Date & Time of examination, Classification result & Confidence %, Original cattle dermis photograph, Grad-CAM attention heatmap overlay, Clinical Severity Staging box (Grade, Score, Lesion Burden, Quarantine, Prognosis), Symptom breakdown, Biosecurity quarantine action plan, and Emergency National Helpline (`1962`).
+  - Includes: Animal Ear Tag ID, Date & Time of examination, Classification result & Confidence %, Original cattle dermis photograph, Grad-CAM attention heatmap overlay, Clinical Severity Staging box (Grade, Score, Lesion Burden, Quarantine, Prognosis), Differential Diagnosis rule-out call, Herd Transmission Risk strip, 4-Phase Biosecurity action plan, and Emergency National Helpline (`1962`).
 - **📱 1-Click Offline Edge Model Export:**
   - Direct in-browser download buttons for `lsd_mobilenetv2_quantized.tflite` (2.73 MB) and `lsd_mobilenetv2.onnx` (9.76 MB) for instant deployment onto field tablets and edge stations.
 
@@ -146,6 +160,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
     6. ⚡ *Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)*
     7. 🩺 *FAO / WOAH Clinical Severity & Quarantine Matrix (Stage 1 to 3)*
     8. 🔬 *FAO / WOAH Bovine Dermatological Differential Biomarker Radar*
+    9. 🐄 *FAO / WOAH 30-Day Herd Outbreak Projection Curve (Mitigated vs Unmitigated)*
 - **🩺 Interactive 5-Question Clinical Triage Calculator:**
   - Farmers and vets answer 5 standard clinical questions (High fever >104°F, Circumscribed cutaneous nodules, Swollen prescapular lymph nodes, Lacrimation & salivation, Sudden drop in milk yield).
   - Computes a weighted **Clinical Triage Risk Score** (`Low`, `Moderate`, `Severe Alert`) with actionable emergency advice.

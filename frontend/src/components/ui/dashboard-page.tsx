@@ -165,6 +165,12 @@ export function DashboardPage() {
           : lang === 'hi'
           ? "🔬 **FAO / WOAH विभेदक निदान (Differential Diagnosis):**\n• **स्यूडो-लंपी (BoHV-2):** केवल थन और अयन पर घोड़े की नाल जैसे सतही चकत्ते; कोई गहरी सड़न या तेज बुखार नहीं।\n• **डर्मेटोफाइलोसिस:** बारिश के बाद पेंट-ब्रश की तरह बाल चिपकना; पपड़ी हटाने पर खून निकलना।\n• **दाद / रिंगवर्म:** आंखों के चारों ओर चूने जैसी गोल सफेद पपड़ी, कोई बुखार नहीं।\n• **पैपिलोमा (मस्से):** फूलगोभी के आकार के सूखे सख्त मस्से।\n• **कीट एलर्जी:** अचानक निकलने वाले खुजलीदार चकत्ते जो 24-48 घंटों में गायब हो जाते हैं।"
           : "🔬 **FAO / WOAH Bovine Differential Diagnosis:**\n• **Pseudo-LSD (BoHV-2):** Superficial circular/horseshoe plaques restricted to teats/udder; non-necrotic, afebrile.\n• **Bovine Dermatophilosis:** Paintbrush-like matted crusts; plucking scabs reveals raw bleeding surface.\n• **Ringworm (Dermatophytosis):** Grayish-white asbestos-like circular crusts around eyes/neck, no fever.\n• **Papillomatosis (Warts):** Dry, cauliflower-like epidermal growths, no systemic toxemia.\n• **Insect Bite Allergy:** Transient itchy wheals pitting on pressure, resolves in 24–48 hours."
+      } else if (qLower.includes('herd') || qLower.includes('plan') || qLower.includes('biosecurity') || qLower.includes('attack') || qLower.includes('cordon') || qLower.includes('ಮಂದೆ') || qLower.includes('ಯೋಜನೆ') || qLower.includes('ಜೈವಿಕ') || qLower.includes('झुंड') || qLower.includes('योजना') || qLower.includes('सुरक्षा')) {
+        replyText = lang === 'kn'
+          ? "🐄 **ಮಂದೆ ಹರಡುವಿಕೆ ಅಪಾಯ ಮತ್ತು 4-ಹಂತಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ (FAO/WOAH):**\n• **ಹಂತ 1 (ಗಂಟೆ 0–24):** ಸೋಂಕಿತ ಹಸುವನ್ನು 25 ಮೀಟರ್ ಪ್ರತ್ಯೇಕಿಸಿ; ಕೀಟನಾಶಕ ಸಿಂಪಡಿಸಿ (ಡೆಲ್ಟಾಮೆಥ್ರಿನ್ 1%); 1962 ಗೆ ಕರೆ ಮಾಡಿ.\n• **ಹಂತ 2 (ದಿನ 1–7):** 3-5 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯ ಸಂಪರ್ಕಿತ ಹಸುಗಳಿಗೆ ಗೋಟ್‌ಪಾಕ್ಸ್ ರಿಂಗ್ ಲಸಿಕೆ; ಜ್ವರಕ್ಕೆ ಮೆಲೋಕ್ಸಿಕಾಮ್.\n• **ಹಂತ 3 (ದಿನ 8–28):** ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ತಾಪಮಾನ ಪರೀಕ್ಷೆ (>39.5°C); ಹಾಲನ್ನು ಕುದಿಸಿ ಉಪಯೋಗಿಸಿ; 2% ಹೈಪೋಕ್ಲೋರೈಟ್ ನೈರ್ಮಲ್ಯ.\n• **ಹಂತ 4 (ದಿನ 29–60):** ಹೊಸ ಸೋಂಕುಗಳಿಲ್ಲದೆ 28-42 ದಿನಗಳ ನಂತರವೇ ಕ್ವಾರಂಟೈನ್ ತೆರವು; 2% ಕಾಸ್ಟಿಕ್ ಸೋಡಾ ಕೊಟ್ಟಿಗೆ ಸ್ವಚ್ಛತೆ."
+          : lang === 'hi'
+          ? "🐄 **झुंड संचरण जोखिम एवं 4-चरणीय जैव-सुरक्षा कार्य योजना (FAO/WOAH):**\n• **चरण 1 (घंटे 0–24):** संक्रमित मवेशी को मुख्य झुंड से 25 मीटर दूर अलग शेड में रखें; डेल्टामेथ्रिन 1% कीटनाशक छिड़कें; 1962 पर कॉल करें।\n• **चरण 2 (दिन 1–7):** 3-5 किमी के दायरे में सभी संपर्क में आए मवेशियों को गोटपॉक्स रिंग वैक्सीन लगवाएं; मेलोक्सिकैम दें।\n• **चरण 3 (दिन 8–28):** रोजाना सुबह-शाम तापमान मापें (>39.5°C बुखार); दूध को अच्छी तरह उबालें; 2% हाइपोक्लोराइट से सफाई।\n• **चरण 4 (दिन 29–60):** कोई नया केस न आने के 28-42 दिनों बाद ही प्रतिबंध हटाएं; 2% कॉस्टिक सोडा से शेड का विसंक्रमण करें।"
+          : "🐄 **Herd Contagion Risk & 4-Phase Biosecurity Action Roadmap (FAO/WOAH):**\n• **Phase 1 (Hours 0–24):** Strict isolation 25m downwind; synthetic pyrethroid perimeter spray (Cypermethrin/Deltamethrin); call 1962.\n• **Phase 2 (Days 1–7):** Ring-vaccinate all cattle within 3–5 km radius using homologous Goatpox vaccine; Meloxicam for pyrexia.\n• **Phase 3 (Days 8–28):** Twice-daily temperature triage (>39.5°C signals viremia); milk pasteurization and antibiotic withholding.\n• **Phase 4 (Days 29–60):** Lift quarantine only after 28–42 days zero new eruptions; terminal 2% caustic soda barn wash; file insurance claims."
       } else {
         replyText = lang === 'kn'
           ? `ಧನ್ಯವಾದಗಳು! ನಾನು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ, ಲಕ್ಷಣಗಳು ಮತ್ತು AI ನಕ್ಷೆಗಳ (Charts) ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಬಲ್ಲೆ. ನೀವು ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಮಾದರಿ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು.`
@@ -314,6 +320,12 @@ export function DashboardPage() {
               className="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 hover:border-purple-400 text-purple-700 whitespace-nowrap shadow-sm hover:bg-purple-100 transition cursor-pointer font-medium"
             >
               🔬 {lang === 'kn' ? 'ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ' : lang === 'hi' ? 'विभेदक निदान' : 'Differential Diagnosis'}
+            </button>
+            <button
+              onClick={() => handleSendMessage(lang === 'kn' ? "ಮಂದೆ ಅಪಾಯ ಮತ್ತು ಕ್ರಿಯಾ ಯೋಜನೆ" : lang === 'hi' ? "झुंड जोखिम एवं कार्य योजना" : "Herd Risk & Biosecurity Action Plan")}
+              className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 hover:border-emerald-400 text-emerald-700 whitespace-nowrap shadow-sm hover:bg-emerald-100 transition cursor-pointer font-medium"
+            >
+              🐄 {lang === 'kn' ? 'ಮಂದೆ ಅಪಾಯ & ಯೋಜನೆ' : lang === 'hi' ? 'झुंड जोखिम & योजना' : 'Herd Risk & Plan'}
             </button>
             <button
               onClick={() => handleSendMessage(lang === 'kn' ? "ಲಕ್ಷಣಗಳೇನು?" : lang === 'hi' ? "लक्षण क्या हैं?" : "What are the symptoms?")}

@@ -25,7 +25,8 @@ def generate_clinical_pdf(
     arch_name: str = "MobileNetV2 Transfer Learning (94.16% Acc)",
     capture_source: str = "Digital Image Upload",
     severity_info: dict = None,
-    diff_results: dict = None
+    diff_results: dict = None,
+    herd_risk_info: dict = None
 ) -> bytes:
     """
     Generates an official A4 veterinary clinical report in PDF format and returns bytes.
@@ -334,22 +335,44 @@ def generate_clinical_pdf(
         elements.append(t_diff)
         elements.append(Spacer(1, 3))
 
-    # 5. Prescribed Protocol
-    elements.append(Paragraph("RECOMMENDED VETERINARY PROTOCOL & BIOSECURITY MEASURES", style_sec_header))
+    # 5. Prescribed Protocol & Herd Action Plan
+    elements.append(Paragraph("RECOMMENDED VETERINARY PROTOCOL & BIOSECURITY ACTION PLAN", style_sec_header))
     elements.append(Spacer(1, 2))
+
+    if herd_risk_info is not None:
+        hr_score = herd_risk_info.get("risk_score", 50)
+        hr_tier = herd_risk_info.get("tier_code", "MODERATE")
+        hr_rad = herd_risk_info.get("containment_radius_km", 3.0)
+        hr_att = herd_risk_info.get("unmitigated_attack_rate", 25.0)
+        hr_sav = herd_risk_info.get("cases_saved", 5)
+
+        t_hr = Table([[
+            Paragraph(f"<b>Herd Transmission Risk:</b> <b>{hr_score}/100 ({hr_tier})</b>", style_meta_val),
+            Paragraph(f"<b>Ring Cordon:</b> {hr_rad:.1f} km", style_meta_val),
+            Paragraph(f"<b>Projected Attack Rate:</b> {hr_att:.1f}%", style_meta_val),
+            Paragraph(f"<b>Protected by Plan:</b> <b>{hr_sav} Cattle</b>", style_meta_val)
+        ]], colWidths=[160, 110, 130, 120])
+        t_hr.setStyle(TableStyle([
+            ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#FEF3C7') if is_lsd else colors.HexColor('#F0FDF4')),
+            ('BOX', (0,0), (-1,-1), 0.75, colors.HexColor('#F59E0B') if is_lsd else colors.HexColor('#34D399')),
+            ('TOPPADDING', (0,0), (-1,-1), 1.5),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 1.5),
+            ('LEFTPADDING', (0,0), (-1,-1), 4),
+            ('RIGHTPADDING', (0,0), (-1,-1), 4),
+        ]))
+        elements.append(t_hr)
+        elements.append(Spacer(1, 2))
 
     if is_lsd:
         p_text = (
-            "<b>1. Strict Herd Quarantine:</b> Immediately isolate infected cow in a clean, dry, insect-screened shed.<br/>"
-            "<b>2. Mechanical Vector Control:</b> Spray perimeter with synthetic pyrethroids (Cypermethrin/Deltamethrin) to eradicate <i>Stomoxys</i> biting flies and mosquitoes.<br/>"
-            "<b>3. Antipyretic / NSAID Therapy:</b> Administer Meloxicam (0.5 mg/kg body weight) or Flunixin to manage fever (>40°C) and pain.<br/>"
-            "<b>4. Secondary Bacterial Infection Prophylaxis:</b> Administer long-acting Oxytetracycline (20 mg/kg) under veterinary guidance.<br/>"
-            "<b>5. Topical Lesion Dressing:</b> Apply Povidone-iodine (5%) solution or herbal spray to avoid secondary pyogenic fly infestation.<br/>"
-            "<b>6. Report & Vaccination:</b> Inform nearest Veterinary Hospital and vaccinate at-risk healthy herd with homologous goatpox vaccine."
+            "<b>Phase 1 (0–24h):</b> Isolate index cow in dry stall 25m downwind; apply Cypermethrin/Deltamethrin 1% vector barrier; call 1962.<br/>"
+            "<b>Phase 2 (1–7d):</b> Ring-vaccinate contact herd (3–5 km radius) with homologous Goatpox/LSD vaccine; administer Meloxicam for pyrexia.<br/>"
+            "<b>Phase 3 (8–28d):</b> Check temperature twice daily (>39.5°C = viremia); observe milk withdrawal; disinfect troughs with 2% Hypochlorite.<br/>"
+            "<b>Phase 4 (29–60d):</b> Lift quarantine only after 28–42 days zero new eruptions; terminal 2% caustic soda barn wash; submit insurance claim."
         )
     else:
         p_text = (
-            "<b>1. Annual Vaccination:</b> Administer live attenuated Goat Pox / homologous LSDV vaccine annually before fly breeding season.<br/>"
+            "<b>1. Annual Ring Vaccination:</b> Administer live attenuated Goat Pox / homologous LSDV vaccine annually before fly breeding season.<br/>"
             "<b>2. Daily Dermis Inspection:</b> Monitor head, neck, udder, and perineal region daily during milking or stall feeding.<br/>"
             "<b>3. Barn Sanitation:</b> Eliminate stagnant water pools and maintain dry bedding to disrupt mechanical vector breeding cycles."
         )

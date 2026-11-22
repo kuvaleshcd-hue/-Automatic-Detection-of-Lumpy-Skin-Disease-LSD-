@@ -307,7 +307,23 @@ I18N = {
         "diff_key_distinction": "🎯 Key Pathognomonic Distinguishing Factor:",
         "diff_confirmatory_lab": "🧪 Gold-Standard Confirmatory Laboratory Assays:",
         "diff_table_title": "📋 Full FAO / WOAH Bovine Dermatological Differential Matrix",
-        "btn_chart_diff": "🔬 Differential Radar"
+        "btn_chart_diff": "🔬 Differential Radar",
+        "herd_header": "🐄 Herd Transmission Risk & Biosecurity Action Planner (FAO / WOAH)",
+        "herd_desc": "Multi-factorial epidemiological assessment of herd contagion risk, 30-day transmission projection curves, and time-phased biosecurity intervention roadmap.",
+        "herd_settings_title": "⚙️ Configure Local Farm & Epidemiological Parameters",
+        "herd_input_size": "Total Cattle in Local Herd:",
+        "herd_input_vax": "Herd Vaccination Coverage (%):",
+        "herd_input_vector": "Mechanical Vector Exposure (Flies/Ticks):",
+        "herd_input_prox": "Proximity to Nearest Active Outbreak:",
+        "herd_input_cows": "Lactating Milking Cows:",
+        "herd_metric_score": "Herd Risk Score",
+        "herd_metric_attack": "Projected Attack Rate",
+        "herd_metric_saved": "Cattle Shielded by Plan",
+        "herd_metric_cordon": "Mandatory Ring Cordon",
+        "herd_metric_milk": "Projected Milk Loss",
+        "herd_metric_econ": "Estimated Economic Impact",
+        "herd_action_plan_title": "🛡️ 4-Phase Time-Bound Biosecurity Action Roadmap",
+        "btn_chart_herd": "🐄 Herd Outbreak Curve"
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -471,7 +487,23 @@ I18N = {
         "diff_key_distinction": "🎯 ನಿರ್ಣಾಯಕ ಭೇದಾತ್ಮಕ ರೋಗ ಲಕ್ಷಣ:",
         "diff_confirmatory_lab": "🧪 ಅಧಿಕೃತ ಪ್ರಯೋಗಾಲಯ ದೃಢೀಕರಣ ಪರೀಕ್ಷೆಗಳು:",
         "diff_table_title": "📋 FAO / WOAH ಪೂರ್ಣ ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ ಕೋಷ್ಟಕ",
-        "btn_chart_diff": "🔬 ಭೇದಾತ್ಮಕ ರೇಡಾರ್"
+        "btn_chart_diff": "🔬 ಭೇದಾತ್ಮಕ ರೇಡಾರ್",
+        "herd_header": "🐄 ಮಂದೆ ಹರಡುವಿಕೆಯ ಅಪಾಯ & ಜೈವಿಕ ಭದ್ರತಾ ಕ್ರಿಯಾ ಯೋಜನೆ (FAO / WOAH)",
+        "herd_desc": "ಮಂದೆಯಲ್ಲಿ ರೋಗ ಹರಡುವ ಸಾಧ್ಯತೆಯ ಬಹು-ಅಂಶಗಳ ಸಾಂಕ್ರಾಮಿಕ ರೋಗಶಾಸ್ತ್ರೀಯ ಮೌಲ್ಯಮಾಪನ, 30 ದಿನಗಳ ಮುನ್ಸೂಚನಾ ವಕ್ರರೇಖೆ ಮತ್ತು 4-ಹಂತಗಳ ಜೈವಿಕ ಭದ್ರತಾ ಕ್ರಿಯಾ ಯೋಜನೆ.",
+        "herd_settings_title": "⚙️ ಸ್ಥಳೀಯ ಕೊಟ್ಟಿಗೆ ಮತ್ತು ಮಂದೆಯ ವಿವರಗಳನ್ನು ಹೊಂದಿಸಿ",
+        "herd_input_size": "ಮಂದೆಯಲ್ಲಿರುವ ಒಟ್ಟು ಹಸುಗಳ ಸಂಖ್ಯೆ:",
+        "herd_input_vax": "ಮಂದೆಯ ಲಸಿಕಾಕರಣದ ಪ್ರಮಾಣ (%):",
+        "herd_input_vector": "ಕೀಟಗಳ (ನೊಣ/ಸೊಳ್ಳೆ/ಉಣ್ಣೆ) ಬಾಧೆಯ ಮಟ್ಟ:",
+        "herd_input_prox": "ಹತ್ತಿರದ ಸಕ್ರಿಯ ರೋಗ ಪ್ರಕೋಪದಿಂದ ಇರುವ ದೂರ:",
+        "herd_input_cows": "ಹಾಲು ನೀಡುವ ಕರೆಯುವ ಹಸುಗಳು:",
+        "herd_metric_score": "ಮಂದೆ ಅಪಾಯ ಸೂಚ್ಯಂಕ",
+        "herd_metric_attack": "ಅಂದಾಜು ಸೋಂಕು ಪ್ರಮಾಣ",
+        "herd_metric_saved": "ಯೋಜನೆಯಿಂದ ರಕ್ಷಿಸಲ್ಪಟ್ಟ ಹಸುಗಳು",
+        "herd_metric_cordon": "ಕ್ವಾರಂಟೈನ್ ನಿಯಂತ್ರಣ ತ್ರಿಜ್ಯ",
+        "herd_metric_milk": "ಅಂದಾಜು ಹಾಲು ಉತ್ಪಾದನೆ ನಷ್ಟ",
+        "herd_metric_econ": "ಒಟ್ಟು ಆರ್ಥಿಕ ನಷ್ಟದ ಅಂದಾಜು",
+        "herd_action_plan_title": "🛡️ 4-ಹಂತಗಳ ಸಮಯಬದ್ಧ ಜೈವಿಕ ಭದ್ರತಾ ಕ್ರಿಯಾ ಮಾರ್ಗಸೂಚಿ",
+        "btn_chart_herd": "🐄 ಮಂದೆ ಸೋಂಕು ವಕ್ರರೇಖೆ"
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -635,7 +667,23 @@ I18N = {
         "diff_key_distinction": "🎯 प्रमुख विभेदक क्लिनिकल पहचान लक्षण:",
         "diff_confirmatory_lab": "🧪 स्वर्ण-मानक प्रयोगशाला पुष्टिकरण परीक्षण:",
         "diff_table_title": "📋 संपूर्ण FAO / WOAH बोवाइन त्वचा रोग विभेदक तालिका",
-        "btn_chart_diff": "🔬 विभेदक रडार"
+        "btn_chart_diff": "🔬 विभेदक रडार",
+        "herd_header": "🐄 झुंड संचरण जोखिम एवं जैव-सुरक्षा कार्य योजना (FAO / WOAH)",
+        "herd_desc": "झुंड में रोग फैलने के जोखिम का बहु-कारकीय महामारी विज्ञान मूल्यांकन, 30-दिवसीय संक्रमण वक्र और चरणबद्ध जैव-सुरक्षा कार्य योजना।",
+        "herd_settings_title": "⚙️ स्थानीय डेयरी फार्म एवं झुंड पैरामीटर सेट करें",
+        "herd_input_size": "झुंड में कुल मवेशियों की संख्या:",
+        "herd_input_vax": "झुंड टीकाकरण कवरेज (%):",
+        "herd_input_vector": "मक्खी / मच्छर / चिचड़ी प्रकोप स्तर:",
+        "herd_input_prox": "निकटतम सक्रिय प्रकोप से दूरी:",
+        "herd_input_cows": "दुधारू गायों की संख्या:",
+        "herd_metric_score": "झुंड जोखिम सूचकांक",
+        "herd_metric_attack": "प्रक्षेपित संक्रमण दर",
+        "herd_metric_saved": "योजना द्वारा सुरक्षित मवेशी",
+        "herd_metric_cordon": "अनिवार्य नियंत्रण घेरा दायरा",
+        "herd_metric_milk": "दूध उत्पादन में संभावित कमी",
+        "herd_metric_econ": "अनुमानित आर्थिक प्रभाव",
+        "herd_action_plan_title": "🛡️ 4-चरणीय समयबद्ध जैव-सुरक्षा कार्य योजना",
+        "btn_chart_herd": "🐄 झुंड संक्रमण वक्र"
     }
 }
 
@@ -1165,6 +1213,113 @@ with tab_demo:
                 })
             st.dataframe(pd.DataFrame(table_rows), hide_index=True, width="stretch")
 
+        # 🐄 Herd Transmission Risk & Biosecurity Action Planner (FAO / WOAH)
+        import herd_risk_planner
+
+        st.markdown("---")
+        st.markdown(f"### {t['herd_header']}")
+        st.markdown(t["herd_desc"])
+
+        with st.expander(t["herd_settings_title"], expanded=False):
+            p_c1, p_c2 = st.columns(2)
+            with p_c1:
+                h_size = st.number_input(t["herd_input_size"], min_value=1, max_value=2000, value=25, step=5, key="hr_herd_size")
+                h_vax = st.slider(t["herd_input_vax"], min_value=0.0, max_value=100.0, value=20.0, step=5.0, key="hr_vax_pct")
+                h_milking = st.number_input(t["herd_input_cows"], min_value=0, max_value=int(h_size), value=min(15, int(h_size)), step=1, key="hr_milking_cows")
+            with p_c2:
+                h_vector = st.selectbox(
+                    t["herd_input_vector"],
+                    ["high", "moderate", "low"],
+                    index=0,
+                    format_func=lambda x: {"high": "High (Monsoon / Biting Fly Swarms)", "moderate": "Moderate (Seasonal Exposure)", "low": "Low (Dry / Enclosed Shed)"}[x],
+                    key="hr_vector_pressure"
+                )
+                h_prox = st.selectbox(
+                    t["herd_input_prox"],
+                    ["immediate", "near", "moderate", "distant"],
+                    index=1,
+                    format_func=lambda x: {"immediate": "Immediate Outbreak (< 3 km)", "near": "Nearby Outbreak (3 - 10 km)", "moderate": "Regional Alert (10 - 25 km)", "distant": "No Known Active Cases (> 25 km)"}[x],
+                    key="hr_outbreak_prox"
+                )
+
+        herd_results = herd_risk_planner.compute_herd_risk(
+            is_lsd=is_lsd,
+            severity_info=severity_info,
+            herd_size=h_size,
+            vaccinated_pct=h_vax,
+            vector_pressure=h_vector,
+            outbreak_proximity=h_prox,
+            milking_cows=h_milking
+        )
+
+        hr_c1, hr_c2 = st.columns([1.1, 1.4], gap="medium")
+        with hr_c1:
+            fig_gauge = herd_risk_planner.create_herd_risk_gauge(
+                risk_score=herd_results["risk_score"],
+                risk_color=herd_results["risk_color"],
+                lang=t["lang_code"]
+            )
+            st.plotly_chart(fig_gauge, width="stretch")
+
+            # 4 KPI Metrics
+            m_row1, m_row2 = st.columns(2)
+            with m_row1:
+                st.metric(
+                    label=t["herd_metric_attack"],
+                    value=f"{herd_results['unmitigated_attack_rate']}%",
+                    delta=f"-{herd_results['unmitigated_attack_rate'] - herd_results['mitigated_attack_rate']:.1f}% With Plan",
+                    delta_color="inverse"
+                )
+                st.metric(
+                    label=t["herd_metric_milk"],
+                    value=f"{herd_results['total_lost_liters']} L",
+                    help="30-day projected milk production decline"
+                )
+            with m_row2:
+                st.metric(
+                    label=t["herd_metric_saved"],
+                    value=f"{herd_results['cases_saved']} Heads",
+                    delta=f"{herd_results['projected_mit_cases']} Projected Cases",
+                    delta_color="normal"
+                )
+                st.metric(
+                    label=t["herd_metric_econ"],
+                    value=f"₹{herd_results['total_economic_impact_inr']:,}",
+                    help=f"Estimated economic impact (₹{herd_results['econ_saved_inr']:,} saved with Plan)"
+                )
+
+        with hr_c2:
+            fig_curve = herd_risk_planner.create_transmission_projection_chart(herd_results, lang=t["lang_code"])
+            st.plotly_chart(fig_curve, width="stretch")
+
+            tier_label = herd_risk_planner.HERD_STRINGS[t['lang_code']][herd_results['tier_key']]
+            st.markdown(f"""
+            <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 6px solid {herd_results['risk_color']}; padding: 10px 14px; border-radius: 8px; margin-top: 4px;">
+                <span style="font-size: 0.72rem; font-weight: 700; color: #64748B;">MANDATORY BIOSECURITY ACTION THRESHOLD</span>
+                <div style="font-size: 0.95rem; font-weight: 700; color: {herd_results['risk_color']}; margin: 2px 0;">
+                    {tier_label} (Score: {herd_results['risk_score']}/100)
+                </div>
+                <div style="font-size: 0.82rem; color: #475569;">
+                    <b>Transmission Rate:</b> R₀ ≈ {herd_results['r0_estimate']:.2f} | <b>Quarantine Radius:</b> {herd_results['containment_radius_km']} km cordon | <b>Quarantine:</b> {herd_results['quarantine_days']} Days
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        # 4-Phase Time-Bound Action Plan Expander & Checklist
+        with st.expander(t["herd_action_plan_title"], expanded=(is_lsd and herd_results["risk_score"] >= 25)):
+            tab_p1, tab_p2, tab_p3, tab_p4 = st.tabs([
+                herd_risk_planner.HERD_STRINGS[t['lang_code']]["phase1_title"],
+                herd_risk_planner.HERD_STRINGS[t['lang_code']]["phase2_title"],
+                herd_risk_planner.HERD_STRINGS[t['lang_code']]["phase3_title"],
+                herd_risk_planner.HERD_STRINGS[t['lang_code']]["phase4_title"]
+            ])
+
+            for p_key, p_tab in [("phase1", tab_p1), ("phase2", tab_p2), ("phase3", tab_p3), ("phase4", tab_p4)]:
+                with p_tab:
+                    steps = herd_risk_planner.ACTION_STEPS[p_key][t["lang_code"]]
+                    for s_idx, s in enumerate(steps, 1):
+                        st.checkbox(f"**[{s['priority']}]** {s['text']}", value=False, key=f"chk_plan_{p_key}_{s_idx}")
+
         # One-Click PDF Clinical Report Download Action
         st.markdown("---")
         st.markdown(f"### {t['pdf_report_title']}")
@@ -1195,7 +1350,8 @@ with tab_demo:
             arch_name=f"{selected_model_name} CNN ({current_model_info['Test Accuracy']}% Benchmark Acc)",
             capture_source=capture_source_desc,
             severity_info=severity_info,
-            diff_results=diff_results
+            diff_results=diff_results,
+            herd_risk_info=herd_results
         )
 
         now_ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -1363,6 +1519,10 @@ with tab_chat:
             import differential_diagnosis
             diff_sample = differential_diagnosis.compute_differential_diagnosis(0.95, is_lsd=True)
             return differential_diagnosis.create_differential_radar_chart(diff_sample, lang=t["lang_code"])
+        elif chart_type == "herd_curve":
+            import herd_risk_planner
+            hr_sample = herd_risk_planner.compute_herd_risk(is_lsd=True, herd_size=30)
+            return herd_risk_planner.create_transmission_projection_chart(hr_sample, lang=t["lang_code"])
         return None
 
     # Multilingual FAQ Knowledge Base
@@ -1519,7 +1679,8 @@ with tab_chat:
                 "5. GIS Cattle Disease Outbreak Hotspots Map",
                 "6. Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)",
                 "7. FAO / WOAH Clinical Severity Matrix (Stage 1 to 3)",
-                "8. FAO / WOAH Bovine Dermatological Differential Biomarker Radar"
+                "8. FAO / WOAH Bovine Dermatological Differential Biomarker Radar",
+                "9. FAO / WOAH 30-Day Herd Outbreak Projection Curve (Mitigated vs Unmitigated)"
             ]
         )
 
@@ -1547,6 +1708,9 @@ with tab_chat:
         elif "Differential Biomarker" in chart_choice:
             fig_diff_r = create_chart_figure("differential_radar")
             st.plotly_chart(fig_diff_r, width="stretch")
+        elif "Herd Outbreak" in chart_choice:
+            fig_herd = create_chart_figure("herd_curve")
+            st.plotly_chart(fig_herd, width="stretch")
 
     # ---------------- MODE 1: CONVERSATIONAL Q&A & IN-CHAT CHART BOT ----------------
     else:
@@ -1591,7 +1755,7 @@ with tab_chat:
                 st.rerun()
 
         # Row 2: Instant Chart Bot Triggers
-        quick_cols_2 = st.columns(7)
+        quick_cols_2 = st.columns(8)
         with quick_cols_2[0]:
             if st.button(t["btn_chart_acc"], key="btn_chart_acc"):
                 chart_text = {
@@ -1667,6 +1831,17 @@ with tab_chat:
                 }.get(cur_lang_code, "🔬 **Differential Diagnosis Radar:**")
                 st.session_state.messages.append({"role": "user", "content": t["btn_chart_diff"]})
                 st.session_state.messages.append({"role": "assistant", "content": diff_chat_text, "chart": "differential_radar"})
+                st.rerun()
+
+        with quick_cols_2[7]:
+            if st.button(t["btn_chart_herd"], key="btn_chat_herd"):
+                herd_chat_text = {
+                    "kn": "🐄 **ಮಂದೆ ಹರಡುವಿಕೆ ವಕ್ರರೇಖೆ:** ಕ್ರಮ ಕೈಗೊಳ್ಳದ ಸೋಂಕು ಹರಡುವಿಕೆ ವಿರುದ್ಧ AI ಲಸಿಕಾ ಯೋಜನೆ ಮೂಲಕ ರಕ್ಷಿಸಲ್ಪಟ್ಟ ಜಾನುವಾರುಗಳ ಮುನ್ಸೂಚನಾ ಗ್ರಾಫ್ ಇಲ್ಲಿದೆ:",
+                    "hi": "🐄 **झुंड प्रकोप वक्र:** अनियंत्रित संक्रमण बनाम AI टीकाकरण एवं नियंत्रण योजना से सुरक्षित मवेशियों का 30-दिवसीय ग्राफ यहाँ है:",
+                    "en": "🐄 **Herd Outbreak Projection Curve:** 30-day epidemiological projection comparing unmitigated contagion vs AI action plan containment:"
+                }.get(cur_lang_code, "🐄 **Herd Outbreak Projection Curve:**")
+                st.session_state.messages.append({"role": "user", "content": t["btn_chart_herd"]})
+                st.session_state.messages.append({"role": "assistant", "content": herd_chat_text, "chart": "herd_curve"})
                 st.rerun()
 
         # Render chat messages (including dynamic interactive charts)
@@ -1798,6 +1973,28 @@ with tab_chat:
 - **5. Insect Bite Hypersensitivity (Urticaria):** Transient itchy plaques pitting on pressure, resolves within 24–48 hours.
 👉 Here is the comparative Clinical Biomarker Radar:"""
                 }.get(cur_lang_code, "### 🔬 Bovine Dermatological Differential Diagnosis Matrix")
+            elif any(w in q_lower for w in ["herd", "action plan", "biosecurity", "attack rate", "cordon", "r0", "ಮಂದೆ", "ಯೋಜನೆ", "ಜೈವಿಕ ಭದ್ರತೆ", "ಹರಡುವಿಕೆ", "झुंड", "कार्य योजना", "जैव सुरक्षा"]):
+                chart_to_render = "herd_curve"
+                reply = {
+                    "kn": """### 🐄 ಮಂದೆ ಹರಡುವಿಕೆಯ ಅಪಾಯ ಮತ್ತು 4-ಹಂತಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ (FAO / WOAH)
+- **ಹಂತ 1 (ಗಂಟೆ 0–24):** ಸೋಂಕಿತ ಹಸುವನ್ನು ಮುಖ್ಯ ಮಂದೆಯಿಂದ ಕನಿಷ್ಠ 25 ಮೀಟರ್ ಪ್ರತ್ಯೇಕಿಸಿ; ಕೀಟನಾಶಕ ಸಿಂಪಡಿಸಿ (ಡೆಲ್ಟಾಮೆಥ್ರಿನ್ 1%); 1962 ಗೆ ಕರೆ ಮಾಡಿ.
+- **ಹಂತ 2 (ದಿನ 1–7):** 3-5 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯ ಎಲ್ಲಾ ಸಂಪರ್ಕಿತ ಹಸುಗಳಿಗೆ ರಿಂಗ್ ಲಸಿಕೆ (ಗೋಟ್‌ಪಾಕ್ಸ್ ಲಸಿಕೆ) ನೀಡಿ; ಜ್ವರಕ್ಕೆ ಮೆಲೋಕ್ಸಿಕಾಮ್ ನೀಡಿ.
+- **ಹಂತ 3 (ದಿನ 8–28):** ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ತಾಪಮಾನ ಪರೀಕ್ಷೆ (>39.5°C ವೈರೇಮಿಯಾ); ಹಾಲನ್ನು ಚೆನ್ನಾಗಿ ಕುದಿಸಿ; ತೊಟ್ಟಿಗಳನ್ನು 2% ಹೈಪೋಕ್ಲೋರೈಟ್‌ನಿಂದ ತೊಳೆಯಿರಿ.
+- **ಹಂತ 4 (ದಿನ 29–60):** ಹೊಸ ಸೋಂಕುಗಳಿಲ್ಲದೆ 28-42 ದಿನಗಳ ನಂತರವೇ ಕ್ವಾರಂಟೈನ್ ತೆರವು; 2% ಕಾಸ್ಟಿಕ್ ಸೋಡಾ ಕೊಟ್ಟಿಗೆ ಸ್ವಚ್ಛತೆ.
+👉 ಕೆಳಗಿನ 30-ದಿನಗಳ ಮುನ್ಸೂಚನಾ ವಕ್ರರೇಖೆಯನ್ನು ವೀಕ್ಷಿಸಿ:""",
+                    "hi": """### 🐄 झुंड संचरण जोखिम एवं 4-चरणीय जैव-सुरक्षा कार्य योजना (FAO / WOAH)
+- **चरण 1 (घंटे 0–24):** संक्रमित मवेशी को मुख्य झुंड से 25 मीटर दूर अलग शेड में रखें; डेल्टामेथ्रिन 1% कीटनाशक छिड़कें; 1962 पर कॉल करें।
+- **चरण 2 (दिन 1–7):** 3-5 किमी के दायरे में सभी संपर्क में आए मवेशियों को गोटपॉक्स रिंग वैक्सीन लगवाएं; तेज बुखार हेतु मेलोक्सिकैम दें।
+- **चरण 3 (दिन 8–28):** रोजाना सुबह-शाम तापमान जांचें (>39.5°C बुखार); दूध को अच्छी तरह उबालें; पानी की टंकियों को 2% हाइपोक्लोराइट से साफ करें।
+- **चरण 4 (दिन 29–60):** कोई नया केस न आने के 28-42 दिनों बाद ही प्रतिबंध हटाएं; 2% कॉस्टिक सोडा से शेड का विसंक्रमण करें।
+👉 नीचे 30-दिवसीय प्रकोप प्रक्षेपण वक्र देखें:""",
+                    "en": """### 🐄 Herd Contagion Risk & 4-Phase Biosecurity Action Roadmap (FAO / WOAH)
+- **Phase 1 (Hours 0–24):** Physical isolation of index cow 25m downwind; synthetic pyrethroid perimeter spray (Cypermethrin 1%); call 1962.
+- **Phase 2 (Days 1–7):** Ring-vaccinate all healthy cattle within 3–5 km radius using homologous Goatpox vaccine; Meloxicam for pyrexia.
+- **Phase 3 (Days 8–28):** Twice-daily temperature triage (>39.5°C signals viremia); strict milk pasteurization and antibiotic withholding.
+- **Phase 4 (Days 29–60):** Lift quarantine only after 28–42 days zero new eruptions; terminal 2% caustic soda barn wash; file insurance claims.
+👉 Here is the 30-Day Outbreak Projection Curve:"""
+                }.get(cur_lang_code, "### 🐄 Herd Contagion Risk & Action Roadmap")
             else:
                 if cur_lang_code == "kn":
                     reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nನಾನು ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು & ಚಿಕಿತ್ಸೆ**\n- **ತುರ್ತು ಸಹಾಯವಾಣಿ (1962)**\n- **ನಿಖರತೆ, ನಷ್ಟ, ವಾಹಕಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಗಳು (Charts)** ಬಗ್ಗೆ ಕೇಳಬಹುದು."
