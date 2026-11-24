@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, Send, Bot, Sparkles, BarChart2, PieChart } from 'lucide-react'
+import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, Send, Bot, Sparkles, BarChart2, PieChart, Activity, RefreshCw } from 'lucide-react'
 
 type Language = 'en' | 'kn' | 'hi'
 
@@ -9,7 +9,8 @@ interface ChatMessage {
   role: 'bot' | 'user'
   text: string
   time: string
-  chartType?: 'models' | 'vectors' | 'loss'
+  chartType?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd'
+  modelSource?: 'ollama' | 'offline_kb'
 }
 
 export function DashboardPage() {
@@ -24,6 +25,11 @@ export function DashboardPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
+  // Local LLM (Ollama) state
+  const [ollamaStatus, setOllamaStatus] = useState<'connected' | 'checking' | 'offline'>('checking')
+  const [ollamaModels, setOllamaModels] = useState<string[]>([])
+  const [selectedModel, setSelectedModel] = useState<string>('llama3.2:latest')
+
   useEffect(() => {
     const raw = localStorage.getItem('auth_user')
     if (raw) {
@@ -37,11 +43,48 @@ export function DashboardPage() {
     }
   }, [])
 
+  // Discover local Ollama models on mount
+  const checkOllama = async () => {
+    setOllamaStatus('checking')
+    try {
+      let res: Response | null = null
+      try {
+        res = await fetch('/ollama/api/tags')
+      } catch {
+        res = await fetch('http://127.0.0.1:11434/api/tags')
+      }
+
+      if (res && res.ok) {
+        const data = await res.json()
+        const models = (data.models || []).map((m: any) => m.name)
+        if (models.length > 0) {
+          setOllamaModels(models)
+          setOllamaStatus('connected')
+          if (models.includes('llama3.2:latest')) {
+            setSelectedModel('llama3.2:latest')
+          } else if (models.includes('llama3:latest')) {
+            setSelectedModel('llama3:latest')
+          } else {
+            setSelectedModel(models[0])
+          }
+          return
+        }
+      }
+      setOllamaStatus('offline')
+    } catch {
+      setOllamaStatus('offline')
+    }
+  }
+
+  useEffect(() => {
+    checkOllama()
+  }, [])
+
   useEffect(() => {
     const initialWelcome: Record<Language, string> = {
-      en: "👋 Hello! I am Dr. Bovine AI, your intelligent veterinary chatbot & chart generator. How can I assist you with cattle health or visual charts today?",
-      kn: "👋 ನಮಸ್ಕಾರ! ನಾನು ಡಾ. ಬೋವೈನ್ AI, ನಿಮ್ಮ ಪಶುವೈದ್ಯಕೀಯ ಚಾಟ್‌ಬಾಟ್ ಮತ್ತು ನಕ್ಷೆ (Chart) ಜನರೇಟರ್. ನೀವು ರೋಗದ ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ AI ಮಾದರಿಗಳ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು!",
-      hi: "👋 नमस्ते! मैं डॉ. बोवाइन AI हूँ, आपका पशु चिकित्सा चैटबॉट एवं चार्ट बॉट। आप मुझसे लक्षण, उपचार या AI मॉडल व रोग प्रसार के चार्ट मांग सकते हैं!"
+      en: "👋 Hello! I am Dr. Bovine AI, your intelligent veterinary chatbot & chart generator powered by local Ollama. Ask me any question or request visual charts (e.g. 'Show accuracy chart', 'What are LSD symptoms?').",
+      kn: "👋 ನಮಸ್ಕಾರ! ನಾನು ಡಾ. ಬೋವೈನ್ AI, ನಿಮ್ಮ ಪಶುವೈದ್ಯಕೀಯ ಚಾಟ್‌ಬಾಟ್ ಮತ್ತು ನಕ್ಷೆ ಜನರೇಟರ್ (Ollama LLM). ನೀವು ಯಾವುದೇ ಪ್ರಶ್ನೆ ಕೇಳಬಹುದು ಅಥವಾ ನಕ್ಷೆಗಳನ್ನು ವೀಕ್ಷಿಸಬಹುದು!",
+      hi: "👋 नमस्ते! मैं डॉ. बोवाइन AI हूँ, आपका पशु चिकित्सा चैटबॉट एवं चार्ट बॉट (Ollama LLM द्वारा संचालित)। आप मुझसे कोई भी सवाल पूछ सकते हैं या चार्ट मांग सकते हैं!"
     }
     setMessages([
       {
@@ -64,7 +107,7 @@ export function DashboardPage() {
     navigate('/')
   }
 
-  const handleSendMessage = (textToSend?: string, forceChart?: 'models' | 'vectors' | 'loss') => {
+  const handleSendMessage = async (textToSend?: string, forceChart?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd') => {
     const query = textToSend || inputMsg
     if (!query.trim() && !forceChart) return
 
@@ -80,97 +123,135 @@ export function DashboardPage() {
     if (!textToSend) setInputMsg('')
     setIsTyping(true)
 
-    // Simulate intelligent veterinary & chart bot response
-    setTimeout(() => {
-      const qLower = query.toLowerCase()
-      let replyText = ""
-      let detectedChart: 'models' | 'vectors' | 'loss' | undefined = forceChart
+    const qLower = query.toLowerCase()
+    let detectedChart: 'models' | 'vectors' | 'loss' | 'severity' | 'herd' | undefined = forceChart
 
-      if (forceChart === 'models' || forceChart === 'vectors' || forceChart === 'loss' || qLower.includes('chart') || qLower.includes('graph') || qLower.includes('plot') || qLower.includes('accuracy') || qLower.includes('ನಕ್ಷೆ') || qLower.includes('ಗ್ರಾಫ್') || qLower.includes('ಚಾಟ್') || qLower.includes('चार्ट') || qLower.includes('सटीकता')) {
-        if (forceChart === 'vectors' || qLower.includes('vector') || qLower.includes('spread') || qLower.includes('fly') || qLower.includes('mosquito') || qLower.includes('ಹರಡು') || qLower.includes('ಪ್ರಸಾರ')) {
-          detectedChart = 'vectors'
-          replyText = lang === 'kn'
-            ? "🥧 **ರೋಗ ಹರಡುವ ವಾಹಕಗಳ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು (Stomoxys) ಶೇ. 52 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಪ್ರಮುಖ ವಾಹಕಗಳಾಗಿವೆ:"
-            : lang === 'hi'
-            ? "🥧 **रोग प्रसार वाहक चार्ट:** खून चूसने वाली मक्खियां (Stomoxys) 52% से अधिक प्रसार के लिए जिम्मेदार हैं:"
-            : "🥧 **LSD Transmission Vectors Breakdown:** Stable flies (*Stomoxys*) contribute over 52% of mechanical transmission:"
-        } else if (forceChart === 'loss' || qLower.includes('loss') || qLower.includes('ನಷ್ಟ') || qLower.includes('लॉस')) {
-          detectedChart = 'loss'
-          replyText = lang === 'kn'
-            ? "📉 **ಮಾದರಿ ಪರೀಕ್ಷಾ ನಷ್ಟ (Loss) ಗ್ರಾಫ್:** MobileNetV2 ಅತ್ಯಂತ ಕಡಿಮೆ ನಷ್ಟ (0.1671) ದಾಖಲಿಸಿದೆ:"
-            : lang === 'hi'
-            ? "📉 **मॉडल परीक्षण हानि (Loss) चार्ट:** MobileNetV2 का लॉस सबसे कम (0.1671) है:"
-            : "📉 **Model Test Loss Comparison:** MobileNetV2 achieves the lowest cross-entropy test loss (0.1671):"
-        } else {
-          detectedChart = 'models'
-          replyText = lang === 'kn'
-            ? "📊 **CNN ಮಾದರಿಗಳ ನಿಖರತೆಯ ನಕ್ಷೆ:** MobileNetV2 94.16% ನೊಂದಿಗೆ ಅಗ್ರಸ್ಥಾನದಲ್ಲಿದೆ:"
-            : lang === 'hi'
-            ? "📊 **CNN मॉडल सटीकता चार्ट:** MobileNetV2 94.16% सटीकता के साथ शीर्ष पर है:"
-            : "📊 **CNN Architectures Benchmark Chart:** MobileNetV2 achieves top diagnostic accuracy at 94.16%:"
+    if (!detectedChart) {
+      if (qLower.includes('vector') || qLower.includes('spread') || qLower.includes('fly') || qLower.includes('mosquito') || qLower.includes('tick') || qLower.includes('stomoxys') || qLower.includes('ವಾಹಕ') || qLower.includes('ಪ್ರಸಾರ') || qLower.includes('वाहक')) {
+        detectedChart = 'vectors'
+      } else if (qLower.includes('sever') || qLower.includes('grade') || qLower.includes('stage') || qLower.includes('fao') || qLower.includes('burden') || qLower.includes('ಗಂಭೀರತೆ') || qLower.includes('ತೀವ್ರತೆ') || qLower.includes('गंभीरता') || qLower.includes('ग्रेड')) {
+        detectedChart = 'severity'
+      } else if (qLower.includes('herd') || qLower.includes('plan') || qLower.includes('attack') || qLower.includes('cordon') || qLower.includes('biosecurity') || qLower.includes('ಮಂದೆ') || qLower.includes('ಯೋಜನೆ') || qLower.includes('झुंड') || qLower.includes('योजना')) {
+        detectedChart = 'herd'
+      } else if (qLower.includes('loss') || qLower.includes('ನಷ್ಟ') || qLower.includes('लॉस')) {
+        detectedChart = 'loss'
+      } else if (qLower.includes('chart') || qLower.includes('graph') || qLower.includes('plot') || qLower.includes('accuracy') || qLower.includes('benchmark') || qLower.includes('cnn') || qLower.includes('model') || qLower.includes('ನಕ್ಷೆ') || qLower.includes('ಗ್ರಾಫ್') || qLower.includes('ಚಾಟ್') || qLower.includes('चार्ट') || qLower.includes('सटीकता')) {
+        detectedChart = 'models'
+      }
+    }
+
+    let replyText = ""
+    let source: 'ollama' | 'offline_kb' = 'offline_kb'
+
+    // 1. Try local Ollama LLM if connected and not manually set to offline
+    if (ollamaStatus === 'connected' && selectedModel !== 'offline') {
+      try {
+        const systemPrompt = `You are Dr. Bovine AI, an expert veterinary clinical assistant and epidemiological chart specialist for cattle and bovine Lumpy Skin Disease (LSD, Capripoxvirus, Neethling strain).
+Always provide clinically accurate, structured, helpful guidance for field veterinarians and dairy farmers.
+Key clinical facts:
+- LSD is caused by Capripoxvirus and transmitted mechanically by stable flies (Stomoxys calcitrans 52%), mosquitoes (Aedes/Culex 28%), and ticks (14%).
+- Symptoms: acute high fever (>40°C), firm cutaneous nodules (2-5 cm), sitfast necrosis, enlarged prescapular lymph nodes, milk drop.
+- AI Model: MobileNetV2 with 94.16% test accuracy, compressed via INT8 quantization to 2.73 MB (5.5 ms CPU latency) for 100% offline field triage.
+- Severity stages: Grade 0 (Negative), Grade 1 Mild (<12% dermis, 21-day quarantine), Grade 2 Moderate (12-28% dermis, 28-day quarantine), Grade 3 Severe (>28% dermis, 42-day quarantine).
+- 24/7 National Emergency Livestock Ambulance: 1962 (Toll-Free).
+When the user asks for charts, acknowledge that the visual chart is rendered below your response.
+Respond in ${lang === 'kn' ? 'Kannada (ಕನ್ನಡ)' : lang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Keep your response concise, structured, and helpful.`
+
+        const conversation = [
+          { role: 'system', content: systemPrompt },
+          ...messages.slice(-4).map(m => ({
+            role: m.role === 'user' ? 'user' : 'assistant',
+            content: m.text
+          })),
+          { role: 'user', content: query }
+        ]
+
+        let response: Response | null = null
+        try {
+          response = await fetch('/ollama/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: selectedModel,
+              messages: conversation,
+              stream: false
+            })
+          })
+        } catch {
+          response = await fetch('http://127.0.0.1:11434/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: selectedModel,
+              messages: conversation,
+              stream: false
+            })
+          })
         }
+
+        if (response && response.ok) {
+          const data = await response.json()
+          replyText = data.message?.content || data.response || ""
+          if (replyText) {
+            source = 'ollama'
+          }
+        }
+      } catch (err) {
+        console.warn('Ollama chat failed, using local offline KB fallback', err)
+      }
+    }
+
+    // 2. Fallback to deterministic offline veterinary knowledge base if Ollama returned empty
+    if (!replyText) {
+      source = 'offline_kb'
+      if (detectedChart === 'vectors') {
+        replyText = lang === 'kn'
+          ? "🥧 **ರೋಗ ಹರಡುವ ವಾಹಕಗಳ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು (Stomoxys) ಶೇ. 52 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಪ್ರಮುಖ ವಾಹಕಗಳಾಗಿವೆ:"
+          : lang === 'hi'
+          ? "🥧 **रोग प्रसार वाहक चार्ट:** खून चूसने वाली मक्खियां (Stomoxys) 52% से अधिक प्रसार के लिए जिम्मेदार हैं:"
+          : "🥧 **LSD Transmission Vectors Breakdown:** Stable flies (*Stomoxys*) contribute over 52% of mechanical transmission:"
+      } else if (detectedChart === 'loss') {
+        replyText = lang === 'kn'
+          ? "📉 **ಮಾದರಿ ಪರೀಕ್ಷಾ ನಷ್ಟ (Loss) ಗ್ರಾಫ್:** MobileNetV2 ಅತ್ಯಂತ ಕಡಿಮೆ ನಷ್ಟ (0.1671) ದಾಖಲಿಸಿದೆ:"
+          : lang === 'hi'
+          ? "📉 **मॉडल परीक्षण हानि (Loss) चार्ट:** MobileNetV2 का लॉस सबसे कम (0.1671) है:"
+          : "📉 **Model Test Loss Comparison:** MobileNetV2 achieves the lowest cross-entropy test loss (0.1671):"
+      } else if (detectedChart === 'severity') {
+        replyText = lang === 'kn'
+          ? "🩺 **FAO / WOAH ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಶ್ರೇಣೀಕರಣ:**\n• **ಗ್ರೇಡ್ 0:** 0% ಗಾಯಗಳು, ಸಾಮಾನ್ಯ.\n• **ಗ್ರೇಡ್ 1:** <12% ಚರ್ಮ ಗಾಯ, 21 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್.\n• **ಗ್ರೇಡ್ 2:** 12-28% ಚರ್ಮ ಗಾಯ, 28 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್.\n• **ಗ್ರೇಡ್ 3:** >28% ತೀವ್ರ ಗಾಯ, 42 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್ + 1962 ಆಂಬ್ಯುಲೆನ್ಸ್."
+          : lang === 'hi'
+          ? "🩺 **FAO / WOAH क्लिनिकल गंभीरता ग्रेडिंग प्रणाली:**\n• **ग्रेड 0:** 0% घाव, 100% सामान्य।\n• **ग्रेड 1:** <12% त्वचा प्रभावित, 21 दिन क्वारंटाइन।\n• **ग्रेड 2:** 12-28% त्वचा प्रभावित, 28 दिन क्वारंटाइन।\n• **ग्रेड 3:** >28% गंभीर घाव, 42 दिन क्वारंटाइन + 1962 सहायता।"
+          : "🩺 **FAO / WOAH Clinical Severity Grading Matrix:**\n• **Grade 0 (Normal):** 0% lesion burden, healthy.\n• **Grade 1 (Mild):** <12% dermis coverage, 21-day quarantine.\n• **Grade 2 (Moderate):** 12-28% coverage, 28-day quarantine, prophylactic antibiotics.\n• **Grade 3 (Severe):** >28% coverage, 42-day quarantine, emergency 1962 dispatch."
+      } else if (detectedChart === 'herd') {
+        replyText = lang === 'kn'
+          ? "🐄 **ಮಂದೆ ಹರಡುವಿಕೆ ಅಪಾಯ ಮತ್ತು 4-ಹಂತಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ:**\n• ಅನ್-ಮಿಟಿಗೇಟೆಡ್ ಸೋಂಕು: ಶೇ. 74% ಮಂದೆ ಬಾಧಿತ.\n• 4-ಹಂತಗಳ ನಿಯಂತ್ರಣ ಯೋಜನೆ: ಶೇ. 18% ಕ್ಕೆ ನಿಯಂತ್ರಣ (82% ರಕ್ಷಣೆ)!"
+          : lang === 'hi'
+          ? "🐄 **झुंड संचरण जोखिम एवं 4-चरणीय जैव-सुरक्षा योजना:**\n• अनियंत्रित प्रसार: 74% मवेशी प्रभावित।\n• 4-चरणीय कार्य योजना: केवल 18% तक सीमित (82% झुंड सुरक्षित)!"
+          : "🐄 **Herd Contagion Risk & 4-Phase Biosecurity Roadmap:**\n• Unmitigated Outbreak: 74% attack rate across the herd.\n• 4-Phase Mitigated Action: Confined to 18% (82% of herd protected)!"
+      } else if (detectedChart === 'models') {
+        replyText = lang === 'kn'
+          ? "📊 **CNN ಮಾದರಿಗಳ ನಿಖರತೆಯ ನಕ್ಷೆ:** MobileNetV2 94.16% ನೊಂದಿಗೆ ಅಗ್ರಸ್ಥಾನದಲ್ಲಿದೆ:"
+          : lang === 'hi'
+          ? "📊 **CNN मॉडल सटीकता चार्ट:** MobileNetV2 94.16% सटीकता के साथ शीर्ष पर है:"
+          : "📊 **CNN Architectures Benchmark Chart:** MobileNetV2 achieves top diagnostic accuracy at 94.16%:"
       } else if (qLower.includes('symptom') || qLower.includes('nodule') || qLower.includes('fever') || qLower.includes('ಲಕ್ಷಣ') || qLower.includes('ಗಂಟು') || qLower.includes('लक्षण')) {
         replyText = lang === 'kn'
           ? "🌡️ **ಮುಖ್ಯ ಲಕ್ಷಣಗಳು:** ತಲೆ, ಕುತ್ತಿಗೆ ಹಾಗೂ ಕಾಲುಗಳ ಮೇಲೆ 2–5 ಸೆಂ.ಮೀ ದುಂಡಗಿನ ಗಂಟುಗಳು, 104°F-106.7°F ತೀವ್ರ ಜ್ವರ, ಜೊಲ್ಲು ಸುರಿಸುವುದು ಮತ್ತು ಹಾಲಿನ ಇಳುವರಿ ಹಠಾತ್ ಕುಸಿತ."
           : lang === 'hi'
           ? "🌡️ **मुख्य लक्षण:** त्वचा पर 2-5 सेमी की गोल गांठें, 104°F-106.7°F तेज बुखार, मुंह से लार बहना और दूध उत्पादन में भारी गिरावट।"
           : "🌡️ **Key Symptoms:** 2–5 cm circumscribed cutaneous nodules on head, neck, udder, and limbs; high fever (>104°F / 40°C); swollen lymph nodes; excessive salivation; and sudden drop in milk yield."
-      } else if (qLower.includes('treat') || qLower.includes('cure') || qLower.includes('medicine') || qLower.includes('ಚಿಕಿತ್ಸೆ') || qLower.includes('इलाज')) {
+      } else if (qLower.includes('treat') || qLower.includes('cure') || qLower.includes('medicine') || qLower.includes('ಚಿಕಿತ್ಸೆ') || qLower.includes('ಇಲಾಜು') || qLower.includes('इलाज')) {
         replyText = lang === 'kn'
           ? "💊 **ಚಿಕಿತ್ಸೆ:** ನೇರ ಆಂಟಿವೈರಲ್ ಔಷಧವಿಲ್ಲ. ಸೋಂಕಿತ ಹಸುವನ್ನು ತಕ್ಷಣ ಪ್ರತ್ಯೇಕಿಸಿ, ಜ್ವರಕ್ಕೆ ಮೆಲೋಕ್ಸಿಕಾಮ್ ನೀಡಿ, ಗಾಯಗಳಿಗೆ ಪೊವಿಡೋನ್ ಅಯೋಡಿನ್ ಸಿಂಪಡಿಸಿ."
           : lang === 'hi'
           ? "💊 **उपचार:** कोई सीधा एंटीवायरल नहीं है। मवेशी को तुरंत अलग करें, बुखार के लिए दर्द निवारक (NSAIDs) दें और घावों पर पोवीडोन आयोडीन लगाएं।"
           : "💊 **Treatment Protocol:** No direct antiviral exists. Strict quarantine is required. Administer NSAIDs (Meloxicam) for fever, apply topical Povidone-iodine to open lesions, and broad-spectrum antibiotics to stop secondary bacterial infection."
-      } else if (qLower.includes('spread') || qLower.includes('fly') || qLower.includes('mosquito') || qLower.includes('ಹರಡು') || qLower.includes('फैल')) {
+      } else if (qLower.includes('hospital') || qLower.includes('clinic') || qLower.includes('1962') || qLower.includes('ಆಸ್ಪತ್ರೆ') || qLower.includes('ಅಸ್ಪತಾಲ್') || qLower.includes('अस्पताल')) {
         replyText = lang === 'kn'
-          ? "🦟 **ಹರಡುವಿಕೆ:** ಕಚ್ಚುವ ನೊಣಗಳು (Stomoxys), ಸೊಳ್ಳೆಗಳು ಮತ್ತು ಉಣ್ಣೆಗಳ (Ticks) ಮೂಲಕ ಯಾಂತ್ರಿಕವಾಗಿ ಹರಡುತ್ತದೆ. ಕೊಟ್ಟಿಗೆಯಲ್ಲಿ ಸೊಳ್ಳೆ/ನೊಣಗಳನ್ನು ನಿಯಂತ್ರಿಸಿ."
+          ? "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** 📞 **1962** (ಮನೆಬಾಗಿಲಿಗೆ ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನೆ:** **8277100200**"
           : lang === 'hi'
-          ? "🦟 **प्रसार:** खून चूसने वाली मक्खियां, मच्छर और चिचड़ी (Ticks) मुख्य वाहक हैं। बाड़े में नीम तेल या कीटनाशक छिड़कें।"
-          : "🦟 **Transmission:** Primarily vector-borne via hematophagous insects (biting flies *Stomoxys*, mosquitoes *Aedes*, and ticks). Disinfect pens with pyrethroid repellents."
-      } else if (qLower.includes('gis') || qLower.includes('outbreak') || qLower.includes('hotspot') || qLower.includes('ಪ್ರಕೋಪ') || qLower.includes('ಹಾಟ್‌ಸ್ಪಾಟ್') || qLower.includes('प्रकोप') || qLower.includes('हॉटस्पॉट')) {
-        replyText = lang === 'kn'
-          ? "🗺️ **GIS ರೋಗ ಪ್ರಕೋಪ ನಕ್ಷೆ & ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು:**\n- ಹಾವೇರಿ, ಧಾರವಾಡ ಮತ್ತು ಬೆಳಗಾವಿ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ಪ್ರಮುಖ ಕಣ್ಗಾವಲು ವಲಯಗಳು ಸಕ್ರಿಯವಾಗಿವೆ.\n- ಶೇ. 84.8% ರಿಂಗ್ ವ್ಯಾಕ್ಸಿನೇಷನ್ ಕವರೇಜ್ ಸಾಧಿಸಲಾಗಿದೆ.\n👉 ವಿವರವಾದ ಜಿಐಎಸ್ ಬಬಲ್ ನಕ್ಷೆ ಮತ್ತು ಥರ್ಮಲ್ ಡೆನ್ಸಿಟಿ ಹೀಟ್‌ಮ್ಯಾಪ್‌ಗಾಗಿ **'🗺️ GIS Outbreak Map'** ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ!"
-          : lang === 'hi'
-          ? "🗺️ **GIS प्रकोप निगरानी मानचित्र एवं हॉटस्पॉट:**\n- हावेरी, धारवाड़ एवं बेलगावी जिलों में उच्च निगरानी क्षेत्र सक्रिय हैं।\n- 84.8% रिंग टीकाकरण कवरेज हासिल किया गया है।\n👉 विस्तृत जीआईएस बबल मैप और थर्मल हीटमैप देखने के लिए **'🗺️ GIS Outbreak Map'** टैब देखें!"
-          : "🗺️ **GIS Outbreak Surveillance & Epidemiological Map:**\n- Active surveillance clusters identified across Haveri, Dharwad, Belagavi, and national dairy corridors.\n- 84.8% Ring Vaccination Coverage achieved with containment zones active.\n👉 Switch to the **'🗺️ GIS Outbreak Map'** tab to inspect interactive bubble risk clusters, thermal viral density, and download the containment CSV bulletin!"
-      } else if (qLower.includes('hospital') || qLower.includes('clinic') || qLower.includes('doctor') || qLower.includes('1962') || qLower.includes('ಆಸ್ಪತ್ರೆ') || qLower.includes('ಕ್ಲಿನಿಕ್') || qLower.includes('ವೈದ್ಯ') || qLower.includes('अस्पताल') || qLower.includes('क्लिनिक')) {
-        replyText = lang === 'kn'
-          ? "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** 📞 **1962** (ಮನೆಬಾಗಿಲಿಗೆ ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನೆ:** **8277100200**\n- ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರು ಹೆಬ್ಬಾಳ ಸೂಪರ್ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಗಳು ಲಭ್ಯವಿವೆ.\n👉 ಪೂರ್ಣ ಜಿಪಿಎಸ್ ನಕ್ಷೆ ಮತ್ತು ನೇರ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ನೋಡಿ!"
-          : lang === 'hi'
-          ? "🏥 **नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन:**\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस (24x7):** 📞 **1962** (द्वार पर सेवा)\n- **कर्नाटक पशुपालन हेल्पलाइन:** **8277100200**\n- हावेरी, धारवाड़, मैसूर, बेलगावी और बेंगलुरु हेब्बाल अस्पताल 24x7 उपलब्ध हैं।\n👉 जीपीएस मैप और सीधे नेविगेशन के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!"
-          : "🏥 **Nearest Veterinary Hospitals & Emergency Dispatch:**\n- **National Livestock Emergency Helpline (24x7):** 📞 **1962** (Toll-Free Doorstep Ambulance)\n- **Karnataka State Helpline:** **8277100200**\n- 24x7 District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi, and KVAFSU Hebbal Bengaluru.\n👉 Open the **'🏥 Nearest Veterinary Hospital'** tab above for the interactive GPS map and 1-click turn-by-turn navigation!"
-      } else if (qLower.includes('helpline') || qLower.includes('phone') || qLower.includes('ಸಹಾಯವಾಣಿ') || qLower.includes('हेल्पलाइन')) {
-        replyText = "📞 **Veterinary Emergency Helpline:**\n- National Helpline: **1962** (24x7 Toll-Free)\n- Karnataka Animal Husbandry: **8277100200**"
-      } else if (qLower.includes('offline') || qLower.includes('tflite') || qLower.includes('onnx') || qLower.includes('compress') || qLower.includes('ಆಫ್‌ಲೈನ್') || qLower.includes('ಇಂಟರ್ನೆಟ್') || qLower.includes('ऑफ़लाइन') || qLower.includes('बिना इंटरनेट')) {
-        replyText = lang === 'kn'
-          ? "📶 **100% ಆಫ್‌ಲೈನ್ ಮೋಡ್ & ಮಾಡೆಲ್ ಕಂಪ್ರೆಷನ್:**\n- ಮೊಬೈಲ್‌ಗಾಗಿ MobileNetV2 ಅನ್ನು **TensorFlow Lite (INT8 Quantized)** ಮತ್ತು **ONNX** ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ.\n- ಮಾಡೆಲ್ ಗಾತ್ರವನ್ನು 22 MB ಯಿಂದ ಕೇವಲ **2.73 MB** ಗೆ ಇಳಿಸಲಾಗಿದೆ (ಶೇ. 87.6% ಕಡಿತ!).\n- ಬಜೆಟ್ ಆಂಡ್ರಾಯ್ಡ್ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಕೇವಲ **5.5 ms** ನಲ್ಲಿ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಚಲಿಸುತ್ತದೆ."
-          : lang === 'hi'
-          ? "📶 **100% ऑफ़लाइन मोड एवं मॉडल कम्प्रेशन:**\n- MobileNetV2 को **TensorFlow Lite (INT8 Quantized)** और **ONNX** में संकुचित किया गया है।\n- मॉडल का आकार 22 MB से घटकर मात्र **2.73 MB** (87.6% कमी) हो गया है।\n- बजट एंड्रॉइड फोन पर केवल **5.5 ms** में बिना इंटरनेट के तुरंत परिणाम देता है।"
-          : "📶 **100% Offline Mode & Model Compression:**\n- MobileNetV2 is converted into **TensorFlow Lite (INT8 Dynamic Quantization)** and **ONNX** for rural field deployments.\n- Model size compressed from 22.0 MB to **2.73 MB** (87.6% reduction!).\n- Runs in **5.5 ms** on budget mobile CPUs without requiring cellular data or cloud APIs."
-      } else if (qLower.includes('camera') || qLower.includes('webcam') || qLower.includes('capture') || qLower.includes('photo') || qLower.includes('ಕ್ಯಾಮೆರಾ') || qLower.includes('ಫೋಟೋ') || qLower.includes('कैमरा')) {
-        replyText = lang === 'kn'
-          ? "📸 **ಲೈವ್ ಕ್ಯಾಮೆರಾ ಕ್ಯಾಪ್ಚರ್ ಸೌಲಭ್ಯ:** '🔬 ಸಂವಾದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ' ಟ್ಯಾಬ್‌ನಲ್ಲಿ '📸 ಲೈವ್ ಕ್ಯಾಮೆರಾ ಕ್ಯಾಪ್ಚರ್' ಆಯ್ಕೆಮಾಡಿ. ಹಸುವಿನ ಚರ್ಮದ ಗಾಯದ ನೇರ ಫೋಟೋ ತೆಗೆದು ತಕ್ಷಣವೇ AI ರೋಗನಿರ್ಣಯ ಮತ್ತು PDF ಪ್ರಮಾಣಪತ್ರ ಪಡೆಯಬಹುದು!"
-          : lang === 'hi'
-          ? "📸 **लाइव कैमरा कैप्चर सुविधा:** '🔬 इंटरैक्टिव निदान' टैब में '📸 लाइव कैमरा कैप्चर' चुनें। अपने मोबाइल या लैपटॉप कैमरे से मवेशी की त्वचा की लाइव फोटो लें और तुरंत AI विश्लेषण एवं PDF रिपोर्ट पाएं!"
-          : "📸 **Live Camera Field Inspection:** Select '📸 Live Camera Capture (Field Ready)' under the Interactive Diagnosis tab to snap cattle dermis lesions directly with your phone/webcam for instant Grad-CAM heatmaps and PDF reports!"
-      } else if (qLower.includes('sever') || qLower.includes('grade') || qLower.includes('stage') || qLower.includes('fao') || qLower.includes('burden') || qLower.includes('ತೀವ್ರತೆ') || qLower.includes('ಗಂಭೀರತೆ') || qLower.includes('ಹಂತ') || qLower.includes('गंभीरता') || qLower.includes('स्टेज') || qLower.includes('ग्रेड')) {
-        replyText = lang === 'kn'
-          ? "🩺 **FAO / WOAH ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಶ್ರೇಣೀಕರಣ:**\n• **ಗ್ರೇಡ್ 0 (ಸಾಮಾನ್ಯ):** ಯಾವುದೇ ಗಾಯಗಳಿಲ್ಲ, 100% ಚೇತರಿಕೆ.\n• **ಗ್ರೇಡ್ 1 (ಸೌಮ್ಯ - ಹಂತ 1):** <12% ಚರ್ಮ ಗಾಯ, 21 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಶೇ. 85-95 ಚೇತರಿಕೆಯ ಸಾಧ್ಯತೆ.\n• **ಗ್ರೇಡ್ 2 (ಮಧ್ಯಮ - ಹಂತ 2):** 12-28% ಚರ್ಮ ಗಾಯ, 28 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಆಕ್ಸಿಟೆಟ್ರಾಸೈಕ್ಲಿನ್ ಆಂಟಿಬಯೋಟಿಕ್ ಚಿಕಿತ್ಸೆ.\n• **ಗ್ರೇಡ್ 3 (ತೀವ್ರ - ಹಂತ 3):** >28% ತೀವ್ರ ಹುಣ್ಣುಗಳು, 42 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, 1962 ತುರ್ತು ಆಂಬ್ಯುಲೆನ್ಸ್ ಹಾಗೂ IV ಚಿಕಿತ್ಸೆ ಅಗತ್ಯ."
-          : lang === 'hi'
-          ? "🩺 **FAO / WOAH क्लिनिकल गंभीरता ग्रेडिंग प्रणाली:**\n• **ग्रेड 0 (सामान्य):** कोई घाव नहीं, 100% सामान्य स्थिति।\n• **ग्रेड 1 (हल्का - स्टेज 1):** <12% त्वचा प्रभावित, 21 दिन क्वारंटाइन, 85-95% स्वस्थ होने की दर।\n• **ग्रेड 2 (मध्यम - स्टेज 2):** 12-28% त्वचा प्रभावित, 28 दिन क्वारंटाइन, ब्रॉड-स्पेक्ट्रम एंटीबायोटिक्स जरूरी।\n• **ग्रेड 3 (गंभीर - स्टेज 3):** >28% गंभीर नेक्रोटिक घाव, 42 दिन क्वारंटाइन, तत्काल 1962 आपातकालीन सहायता आवश्यक।"
-          : "🩺 **FAO / WOAH Clinical Severity Grading System:**\n• **Grade 0 (Normal / Negative):** 0% lesion burden, 100% vitality.\n• **Grade 1 (Mild - Stage 1):** Early localized nodules (<12% dermis coverage), 21-day quarantine, favorable prognosis (85-95% recovery).\n• **Grade 2 (Moderate - Stage 2):** Multifocal nodules (12-28% coverage), 28-day quarantine, prophylactic antibiotic therapy.\n• **Grade 3 (Severe - Stage 3):** Generalized ulcerative lesions (>28% coverage), 42-day quarantine cordon, emergency 1962 dispatch."
-      } else if (qLower.includes('different') || qLower.includes('pseudo') || qLower.includes('mimic') || qLower.includes('ringworm') || qLower.includes('dermatophil') || qLower.includes('wart') || qLower.includes('ಹೋಲುವ') || qLower.includes('ಭೇದಾತ್ಮಕ') || qLower.includes('ವ್ಯತ್ಯಾಸ') || qLower.includes('ವಿಭೇದಕ') || qLower.includes('विभेदक') || qLower.includes('समान') || qLower.includes('अंतर')) {
-        replyText = lang === 'kn'
-          ? "🔬 **FAO / WOAH ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ (Differential Diagnosis):**\n• **ಸ್ಯೂಡೋ-LSD (BoHV-2):** ಕೇವಲ ಕೆಚ್ಚಲಿನ ಮೇಲೆ ಮಾತ್ರ ಕುದುರೆ ಲಾಳಾಕಾರದ ಮೇಲ್ಮೈ ಗಾಯಗಳು, ಜ್ವರವಿರುವುದಿಲ್ಲ.\n• **ಡರ್ಮಟೊಫಿಲೋಸಿಸ್:** ಮಳೆಯ ನಂತರ ಬಣ್ಣದ ಕುಂಚದಂತೆ ಕೂದಲು ಅಂಟಿಕೊಳ್ಳುವುದು, ಎಳೆದರೆ ರಕ್ತ ಬರುತ್ತದೆ.\n• **ರಿಂಗ್‌ವರ್ಮ್ (ಗಜಕರ್ಣ):** ಕಣ್ಣುಗಳ ಸುತ್ತ ಬೂದು-ಬಿಳಿ ಸುಣ್ಣದಂತಹ ಕಲೆ, ಜ್ವರವಿಲ್ಲ.\n• **ಪಾಪಿಲೋಮ (ನರಲಿಗಳು):** ಹೂಕೋಸಿನ ಆಕಾರದ ಒಣ ಗಟ್ಟಿಯಾದ ಮೋಲ್.\n• **ಕೀಟ ಅಲರ್ಜಿ:** ತುರಿಕೆಯ ಗುಳ್ಳೆಗಳು 24 ಗಂಟೆಗಳಲ್ಲಿ ಮಾಯವಾಗುತ್ತವೆ."
-          : lang === 'hi'
-          ? "🔬 **FAO / WOAH विभेदक निदान (Differential Diagnosis):**\n• **स्यूडो-लंपी (BoHV-2):** केवल थन और अयन पर घोड़े की नाल जैसे सतही चकत्ते; कोई गहरी सड़न या तेज बुखार नहीं।\n• **डर्मेटोफाइलोसिस:** बारिश के बाद पेंट-ब्रश की तरह बाल चिपकना; पपड़ी हटाने पर खून निकलना।\n• **दाद / रिंगवर्म:** आंखों के चारों ओर चूने जैसी गोल सफेद पपड़ी, कोई बुखार नहीं।\n• **पैपिलोमा (मस्से):** फूलगोभी के आकार के सूखे सख्त मस्से।\n• **कीट एलर्जी:** अचानक निकलने वाले खुजलीदार चकत्ते जो 24-48 घंटों में गायब हो जाते हैं।"
-          : "🔬 **FAO / WOAH Bovine Differential Diagnosis:**\n• **Pseudo-LSD (BoHV-2):** Superficial circular/horseshoe plaques restricted to teats/udder; non-necrotic, afebrile.\n• **Bovine Dermatophilosis:** Paintbrush-like matted crusts; plucking scabs reveals raw bleeding surface.\n• **Ringworm (Dermatophytosis):** Grayish-white asbestos-like circular crusts around eyes/neck, no fever.\n• **Papillomatosis (Warts):** Dry, cauliflower-like epidermal growths, no systemic toxemia.\n• **Insect Bite Allergy:** Transient itchy wheals pitting on pressure, resolves in 24–48 hours."
-      } else if (qLower.includes('herd') || qLower.includes('plan') || qLower.includes('biosecurity') || qLower.includes('attack') || qLower.includes('cordon') || qLower.includes('ಮಂದೆ') || qLower.includes('ಯೋಜನೆ') || qLower.includes('ಜೈವಿಕ') || qLower.includes('झुंड') || qLower.includes('योजना') || qLower.includes('सुरक्षा')) {
-        replyText = lang === 'kn'
-          ? "🐄 **ಮಂದೆ ಹರಡುವಿಕೆ ಅಪಾಯ ಮತ್ತು 4-ಹಂತಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ (FAO/WOAH):**\n• **ಹಂತ 1 (ಗಂಟೆ 0–24):** ಸೋಂಕಿತ ಹಸುವನ್ನು 25 ಮೀಟರ್ ಪ್ರತ್ಯೇಕಿಸಿ; ಕೀಟನಾಶಕ ಸಿಂಪಡಿಸಿ (ಡೆಲ್ಟಾಮೆಥ್ರಿನ್ 1%); 1962 ಗೆ ಕರೆ ಮಾಡಿ.\n• **ಹಂತ 2 (ದಿನ 1–7):** 3-5 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯ ಸಂಪರ್ಕಿತ ಹಸುಗಳಿಗೆ ಗೋಟ್‌ಪಾಕ್ಸ್ ರಿಂಗ್ ಲಸಿಕೆ; ಜ್ವರಕ್ಕೆ ಮೆಲೋಕ್ಸಿಕಾಮ್.\n• **ಹಂತ 3 (ದಿನ 8–28):** ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ತಾಪಮಾನ ಪರೀಕ್ಷೆ (>39.5°C); ಹಾಲನ್ನು ಕುದಿಸಿ ಉಪಯೋಗಿಸಿ; 2% ಹೈಪೋಕ್ಲೋರೈಟ್ ನೈರ್ಮಲ್ಯ.\n• **ಹಂತ 4 (ದಿನ 29–60):** ಹೊಸ ಸೋಂಕುಗಳಿಲ್ಲದೆ 28-42 ದಿನಗಳ ನಂತರವೇ ಕ್ವಾರಂಟೈನ್ ತೆರವು; 2% ಕಾಸ್ಟಿಕ್ ಸೋಡಾ ಕೊಟ್ಟಿಗೆ ಸ್ವಚ್ಛತೆ."
-          : lang === 'hi'
-          ? "🐄 **झुंड संचरण जोखिम एवं 4-चरणीय जैव-सुरक्षा कार्य योजना (FAO/WOAH):**\n• **चरण 1 (घंटे 0–24):** संक्रमित मवेशी को मुख्य झुंड से 25 मीटर दूर अलग शेड में रखें; डेल्टामेथ्रिन 1% कीटनाशक छिड़कें; 1962 पर कॉल करें।\n• **चरण 2 (दिन 1–7):** 3-5 किमी के दायरे में सभी संपर्क में आए मवेशियों को गोटपॉक्स रिंग वैक्सीन लगवाएं; मेलोक्सिकैम दें।\n• **चरण 3 (दिन 8–28):** रोजाना सुबह-शाम तापमान मापें (>39.5°C बुखार); दूध को अच्छी तरह उबालें; 2% हाइपोक्लोराइट से सफाई।\n• **चरण 4 (दिन 29–60):** कोई नया केस न आने के 28-42 दिनों बाद ही प्रतिबंध हटाएं; 2% कॉस्टिक सोडा से शेड का विसंक्रमण करें।"
-          : "🐄 **Herd Contagion Risk & 4-Phase Biosecurity Action Roadmap (FAO/WOAH):**\n• **Phase 1 (Hours 0–24):** Strict isolation 25m downwind; synthetic pyrethroid perimeter spray (Cypermethrin/Deltamethrin); call 1962.\n• **Phase 2 (Days 1–7):** Ring-vaccinate all cattle within 3–5 km radius using homologous Goatpox vaccine; Meloxicam for pyrexia.\n• **Phase 3 (Days 8–28):** Twice-daily temperature triage (>39.5°C signals viremia); milk pasteurization and antibiotic withholding.\n• **Phase 4 (Days 29–60):** Lift quarantine only after 28–42 days zero new eruptions; terminal 2% caustic soda barn wash; file insurance claims."
+          ? "🏥 **नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन:**\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस (24x7):** 📞 **1962**\n- **कर्नाटक पशुपालन हेल्पलाइन:** **8277100200**"
+          : "🏥 **Nearest Veterinary Hospitals & Emergency Dispatch:**\n- **National Livestock Emergency Helpline (24x7):** 📞 **1962** (Toll-Free Doorstep Ambulance)\n- **Karnataka State Helpline:** **8277100200**"
       } else {
         replyText = lang === 'kn'
           ? `ಧನ್ಯವಾದಗಳು! ನಾನು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ, ಲಕ್ಷಣಗಳು ಮತ್ತು AI ನಕ್ಷೆಗಳ (Charts) ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಬಲ್ಲೆ. ನೀವು ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಮಾದರಿ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು.`
@@ -178,19 +259,20 @@ export function DashboardPage() {
           ? `धन्यवाद! मैं लंपी त्वचा रोग की पहचान, लक्षण और AI चार्ट की जानकारी दे सकता हूँ। आप लक्षण, उपचार या मॉडल चार्ट के बारे में पूछ सकते हैं।`
           : `I am Dr. Bovine AI & Chart Bot! You can ask about cattle symptoms, treatment, emergency helpline 1962, or request interactive model & vector charts.`
       }
+    }
 
-      setIsTyping(false)
-      setMessages(prev => [
-        ...prev,
-        {
-          id: `bot-${Date.now()}`,
-          role: 'bot',
-          text: replyText,
-          chartType: detectedChart,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ])
-    }, 600)
+    setIsTyping(false)
+    setMessages(prev => [
+      ...prev,
+      {
+        id: `bot-${Date.now()}`,
+        role: 'bot',
+        text: replyText,
+        chartType: detectedChart,
+        modelSource: source,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      }
+    ])
   }
 
   return (
@@ -236,7 +318,7 @@ export function DashboardPage() {
         />
       </div>
 
-      {/* Floating Chatbot Bubble Trigger */}
+      {/* Floating Chatbot Bubble Trigger in Bottom-Right Corner */}
       <div className="fixed bottom-6 right-6 z-50">
         <button
           onClick={() => setChatOpen(!chatOpen)}
@@ -248,31 +330,66 @@ export function DashboardPage() {
           ) : (
             <>
               <MessageSquare className="w-6 h-6" />
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-white animate-pulse"></span>
+              <span
+                className={`absolute -top-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${
+                  ollamaStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                }`}
+                title={ollamaStatus === 'connected' ? 'Ollama LLM Active' : 'Offline Knowledge Base'}
+              ></span>
             </>
           )}
         </button>
       </div>
 
-      {/* Floating Chatbot Slide-out Window */}
+      {/* Floating Small Box in the Right Corner */}
       {chatOpen && (
-        <div className="fixed bottom-24 right-6 w-96 max-w-[calc(100vw-3rem)] h-[530px] max-h-[calc(100vh-8rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col z-50 overflow-hidden font-sans animate-in fade-in slide-in-from-bottom-6 duration-200">
-          {/* Chatbot Header */}
-          <div className="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-4 flex items-center justify-between shrink-0 shadow-md">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
-                <Bot className="w-5 h-5 text-white" />
+        <div className="fixed bottom-24 right-6 w-96 max-w-[calc(100vw-3rem)] h-[540px] max-h-[calc(100vh-7.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col z-50 overflow-hidden font-sans animate-in fade-in slide-in-from-bottom-6 duration-200">
+          {/* Header with Title, Model Selector & Language */}
+          <div className="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-3.5 flex items-center justify-between shrink-0 shadow-md">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0">
+                <Bot className="w-4 h-4 text-white" />
               </div>
               <div>
-                <h4 className="font-bold text-sm flex items-center gap-1.5">
-                  Dr. Bovine AI & Chart Bot
-                  <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                </h4>
-                <p className="text-[11px] text-blue-200">Veterinary Clinical & Chart Assistant</p>
+                <div className="flex items-center gap-1.5">
+                  <h4 className="font-bold text-xs">Dr. Bovine AI & Chart Bot</h4>
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      ollamaStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                    }`}
+                    title={ollamaStatus === 'connected' ? `Ollama Active (${selectedModel})` : 'Offline KB'}
+                  ></span>
+                </div>
+                <div className="flex items-center gap-1 text-[10px] text-blue-200">
+                  <span>{ollamaStatus === 'connected' ? '🦙 Ollama:' : '📶 Offline:'}</span>
+                  {ollamaStatus === 'connected' && ollamaModels.length > 0 ? (
+                    <select
+                      value={selectedModel}
+                      onChange={(e) => setSelectedModel(e.target.value)}
+                      className="bg-black/30 text-white border border-white/20 rounded px-1 py-0 text-[10px] outline-none cursor-pointer max-w-[110px] truncate"
+                    >
+                      {ollamaModels.map((m) => (
+                        <option key={m} value={m} className="text-black">
+                          {m}
+                        </option>
+                      ))}
+                      <option value="offline" className="text-black">Offline KB</option>
+                    </select>
+                  ) : (
+                    <span className="text-[10px] font-medium text-amber-200">Knowledge Base</span>
+                  )}
+                  <button
+                    onClick={checkOllama}
+                    title="Refresh Ollama connection"
+                    className="p-0.5 hover:text-white transition"
+                  >
+                    <RefreshCw className="w-2.5 h-2.5" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <select
                 value={lang}
                 onChange={(e) => {
@@ -310,19 +427,13 @@ export function DashboardPage() {
               🥧 {lang === 'kn' ? 'ವಾಹಕ ನಕ್ಷೆ' : lang === 'hi' ? 'वाहक चार्ट' : 'Vectors Chart'}
             </button>
             <button
-              onClick={() => handleSendMessage(lang === 'kn' ? "ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಶ್ರೇಣೀಕರಣ ವಿವರ" : lang === 'hi' ? "क्लिनिकल गंभीरता ग्रेडिंग विवरण" : "Clinical Severity Grading")}
+              onClick={() => handleSendMessage(lang === 'kn' ? "ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಶ್ರೇಣೀಕರಣ ವಿವರ" : lang === 'hi' ? "क्लिनिकल गंभीरता ग्रेडिंग विवरण" : "Clinical Severity Grading Matrix", 'severity')}
               className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 hover:border-amber-400 text-amber-700 whitespace-nowrap shadow-sm hover:bg-amber-100 transition cursor-pointer font-medium"
             >
               🩺 {lang === 'kn' ? 'ಗಂಭೀರತೆ ಶ್ರೇಣಿ' : lang === 'hi' ? 'गंभीरता ग्रेड' : 'Severity Grading'}
             </button>
             <button
-              onClick={() => handleSendMessage(lang === 'kn' ? "ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ ವಿವರಗಳು" : lang === 'hi' ? "विभेदक निदान विवरण" : "Differential Diagnosis Rule-Out")}
-              className="px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 hover:border-purple-400 text-purple-700 whitespace-nowrap shadow-sm hover:bg-purple-100 transition cursor-pointer font-medium"
-            >
-              🔬 {lang === 'kn' ? 'ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ' : lang === 'hi' ? 'विभेदक निदान' : 'Differential Diagnosis'}
-            </button>
-            <button
-              onClick={() => handleSendMessage(lang === 'kn' ? "ಮಂದೆ ಅಪಾಯ ಮತ್ತು ಕ್ರಿಯಾ ಯೋಜನೆ" : lang === 'hi' ? "झुंड जोखिम एवं कार्य योजना" : "Herd Risk & Biosecurity Action Plan")}
+              onClick={() => handleSendMessage(lang === 'kn' ? "ಮಂದೆ ಅಪಾಯ ಮತ್ತು ಕ್ರಿಯಾ ಯೋಜನೆ" : lang === 'hi' ? "झुंड जोखिम एवं कार्य योजना" : "Herd Risk & Biosecurity Plan", 'herd')}
               className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 hover:border-emerald-400 text-emerald-700 whitespace-nowrap shadow-sm hover:bg-emerald-100 transition cursor-pointer font-medium"
             >
               🐄 {lang === 'kn' ? 'ಮಂದೆ ಅಪಾಯ & ಯೋಜನೆ' : lang === 'hi' ? 'झुंड जोखिम & योजना' : 'Herd Risk & Plan'}
@@ -344,12 +455,6 @@ export function DashboardPage() {
               className="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-blue-400 text-slate-700 whitespace-nowrap shadow-sm hover:bg-blue-50 transition cursor-pointer"
             >
               📞 1962
-            </button>
-            <button
-              onClick={() => handleSendMessage(lang === 'kn' ? "ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆ ಎಲ್ಲಿದೆ?" : lang === 'hi' ? "नजदीकी पशु अस्पताल कहाँ है?" : "Find nearest veterinary hospital")}
-              className="px-2.5 py-1 rounded-full bg-red-50 border border-red-200 hover:border-red-400 text-red-700 whitespace-nowrap shadow-sm hover:bg-red-100 transition cursor-pointer font-medium"
-            >
-              🏥 {lang === 'kn' ? 'ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ' : lang === 'hi' ? 'नजदीकी अस्पताल' : 'Nearest Vet'}
             </button>
           </div>
 
@@ -374,7 +479,7 @@ export function DashboardPage() {
                 >
                   <p className="whitespace-pre-wrap">{m.text}</p>
 
-                  {/* Render Visual In-Chat Chart when chartType is present */}
+                  {/* Render Visual In-Chat Charts */}
                   {m.chartType === 'models' && (
                     <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-1.5">
                       <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500 mb-1">
@@ -438,9 +543,57 @@ export function DashboardPage() {
                     </div>
                   )}
 
-                  <span className={`block text-[9px] mt-1 text-right ${m.role === 'user' ? 'text-blue-200' : 'text-slate-400'}`}>
-                    {m.time}
-                  </span>
+                  {m.chartType === 'severity' && (
+                    <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-1.5">
+                      <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500 mb-1">
+                        <span>Clinical Severity Stage</span>
+                        <span>Quarantine Days</span>
+                      </div>
+                      {[
+                        { name: 'Grade 0: Normal', days: '0 Days', burden: '0%', color: 'bg-emerald-500' },
+                        { name: 'Grade 1: Mild', days: '21 Days', burden: '<12%', color: 'bg-blue-500' },
+                        { name: 'Grade 2: Moderate', days: '28 Days', burden: '12-28%', color: 'bg-amber-500' },
+                        { name: 'Grade 3: Severe', days: '42 Days', burden: '>28%', color: 'bg-rose-500' },
+                      ].map((item) => (
+                        <div key={item.name} className="flex items-center justify-between p-1 rounded bg-slate-50 text-[10px]">
+                          <span className="font-medium text-slate-700 flex items-center gap-1.5">
+                            <span className={`w-2 h-2 rounded-full ${item.color}`}></span>
+                            {item.name}
+                          </span>
+                          <span className="font-bold text-slate-800">{item.days}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {m.chartType === 'herd' && (
+                    <div className="mt-2.5 pt-2 border-t border-slate-100 space-y-2">
+                      <div className="text-[10px] font-semibold text-slate-500">30-Day Outbreak Projection</div>
+                      <div className="p-1.5 rounded bg-rose-50 border border-rose-100 text-[10px]">
+                        <div className="flex justify-between font-semibold text-rose-700">
+                          <span>🚨 Unmitigated Attack:</span>
+                          <span>74% herd</span>
+                        </div>
+                        <div className="w-full h-1 bg-rose-200 rounded-full mt-1">
+                          <div className="h-full bg-rose-600 rounded-full" style={{ width: '74%' }}></div>
+                        </div>
+                      </div>
+                      <div className="p-1.5 rounded bg-emerald-50 border border-emerald-100 text-[10px]">
+                        <div className="flex justify-between font-semibold text-emerald-700">
+                          <span>🛡️ 4-Phase Mitigated:</span>
+                          <span>18% (82% saved)</span>
+                        </div>
+                        <div className="w-full h-1 bg-emerald-200 rounded-full mt-1">
+                          <div className="h-full bg-emerald-600 rounded-full" style={{ width: '18%' }}></div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between text-[9px] mt-1.5 text-slate-400">
+                    <span>{m.modelSource === 'ollama' ? '🦙 Ollama' : '📶 Offline'}</span>
+                    <span>{m.time}</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -449,7 +602,7 @@ export function DashboardPage() {
                 <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce"></div>
                 <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:0.2s]"></div>
                 <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-bounce [animation-delay:0.4s]"></div>
-                <span>Dr. Bovine AI & Chart Bot is thinking...</span>
+                <span>Dr. Bovine AI ({selectedModel}) is thinking...</span>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -468,7 +621,7 @@ export function DashboardPage() {
                 type="text"
                 value={inputMsg}
                 onChange={(e) => setInputMsg(e.target.value)}
-                placeholder={lang === 'kn' ? "ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ನಕ್ಷೆ ಕೇಳಿ..." : lang === 'hi' ? "प्रश्न या चार्ट पूछें..." : "Ask Dr. Bovine or type 'Show chart'..."}
+                placeholder={lang === 'kn' ? "ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ನಕ್ಷೆ ಕೇಳಿ..." : lang === 'hi' ? "प्रश्न या चार्ट पूछें..." : "Ask Dr. Bovine any question or type 'Show chart'..."}
                 className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500 bg-slate-50 focus:bg-white transition"
               />
               <button

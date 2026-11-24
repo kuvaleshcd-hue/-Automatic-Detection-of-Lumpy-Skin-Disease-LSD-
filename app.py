@@ -1866,3 +1866,9 @@ with tab_papers:
 
 st.markdown("---")
 st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detection Of Lumpy Skin Disease Using Deep Learning Techniques | Multilingual AI Platform (English • ಕನ್ನಡ • हिन्दी)</center>", unsafe_allow_html=True)
+
+# ----------------- FLOATING DR. BOVINE AI CHATBOT (OLLAMA) IN BOTTOM-RIGHT CORNER -----------------
+if not st.query_params.get("embed"):
+    from chatbot import render_floating_corner_chatbot
+    render_floating_corner_chatbot(key_prefix="floating_corner_app", lang=t["lang_code"])
+
