@@ -11,6 +11,7 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 import plotly.express as px
 import plotly.graph_objects as go
+from chatbot import render_lsd_chatbot
 
 # Set page configuration
 st.set_page_config(
@@ -1409,9 +1410,9 @@ with tab_chat:
     col_mode, col_clear = st.columns([3, 1])
     with col_mode:
         bot_modes = {
-            "en": ["🤖 Chatbot & In-Chat Chart Bot", "🩺 Interactive Symptom Checker", "📊 Interactive Chart Studio"],
-            "kn": ["🤖 ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್", "🩺 ಸಂವಾದಾತ್ಮಕ ರೋಗಲಕ್ಷಣ ತಪಾಸಣೆ", "📊 ಸಂವಾದಾತ್ಮಕ ಚಾರ್ಟ್ ಸ್ಟುಡಿಯೋ"],
-            "hi": ["🤖 चैटबॉट एवं इन-चैट चार्ट बॉट", "🩺 इंटरैक्टिव लक्षण परीक्षक", "📊 इंटरैक्टिव चार्ट स्टूडियो"]
+            "en": ["🤖 Chatbot & In-Chat Chart Bot", "🩺 Interactive Symptom Checker", "📊 Interactive Chart Studio", "💬 LSD Information Assistant (Module 2)"],
+            "kn": ["🤖 ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್", "🩺 ಸಂವಾದಾತ್ಮಕ ರೋಗಲಕ್ಷಣ ತಪಾಸಣೆ", "📊 ಸಂವಾದಾತ್ಮಕ ಚಾರ್ಟ್ ಸ್ಟುಡಿಯೋ", "💬 ಎಲ್ಎಸ್‌ಡಿ ಮಾಹಿತಿ ಸಹಾಯಕ (Module 2)"],
+            "hi": ["🤖 चैटबॉट एवं इन-चैट चार्ट बॉट", "🩺 इंटरैक्टिव लक्षण परीक्षक", "📊 इंटरैक्टिव चार्ट स्टूडियो", "💬 लंपी सूचना सहायक (Module 2)"]
         }
         active_modes = bot_modes.get(t["lang_code"], bot_modes["en"])
         selected_mode = st.radio("🤖 Mode:", active_modes, horizontal=True)
@@ -1711,6 +1712,10 @@ with tab_chat:
         elif "Herd Outbreak" in chart_choice:
             fig_herd = create_chart_figure("herd_curve")
             st.plotly_chart(fig_herd, width="stretch")
+
+    # ---------------- MODE 4: OFFLINE LSD INFORMATION ASSISTANT (MODULE 2) ----------------
+    elif len(active_modes) > 3 and selected_mode == active_modes[3]:
+        render_lsd_chatbot(key_prefix="tab_chat_module2")
 
     # ---------------- MODE 1: CONVERSATIONAL Q&A & IN-CHAT CHART BOT ----------------
     else:
@@ -2479,6 +2484,10 @@ with tab_papers:
                     for i, img_p in enumerate(images[:4]):
                         with cols[i]:
                             st.image(img_p)
+
+# ----------------- MODULE 2: OFFLINE LSD INFORMATION ASSISTANT -----------------
+st.divider()
+render_lsd_chatbot()
 
 st.markdown("---")
 st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detection Of Lumpy Skin Disease Using Deep Learning Techniques | Multilingual AI Platform (English • ಕನ್ನಡ • हिन्दी)</center>", unsafe_allow_html=True)

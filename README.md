@@ -164,6 +164,22 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 - **🩺 Interactive 5-Question Clinical Triage Calculator:**
   - Farmers and vets answer 5 standard clinical questions (High fever >104°F, Circumscribed cutaneous nodules, Swollen prescapular lymph nodes, Lacrimation & salivation, Sudden drop in milk yield).
   - Computes a weighted **Clinical Triage Risk Score** (`Low`, `Moderate`, `Severe Alert`) with actionable emergency advice.
+- **💬 Standalone Offline LSD Information Assistant (`chatbot.py`):**
+  - **Module 2: 100% Offline Retrieval Assistant:** Powered by a deterministic offline veterinary knowledge base requiring zero OpenAI/cloud API keys.
+  - Answers core questions on:
+    - **What is LSD:** Etiology, Capripoxvirus taxonomy, systemic impacts.
+    - **Clinical Symptoms:** Pyrexia (>40°C), firm cutaneous nodules (2-5cm), lymphadenopathy, milk drop.
+    - **Transmission & Vectors:** Stable flies (*Stomoxys*), mosquitoes (*Aedes*), ticks, shared needles.
+    - **Prevention & Biosecurity:** Quarantine cordons, pyrethroid vector sprays, shed hygiene.
+    - **Vaccination Protocols:** Homologous *Lumpi-ProVacInd* / Neethling strain vs. heterologous Goat Pox vaccine.
+    - **AI Detection System:** Explains MobileNetV2 architecture, 94.16% test accuracy, Grad-CAM heatmaps, and INT8 edge quantization.
+    - **Supportive Care & Helplines:** NSAIDs, wound dressing, national 24x7 emergency helpline **1962**.
+  - **Step 6: Future Roadmap & Improvements:**
+    1. *Local Quantized Small Language Models (SLMs):* Run Llama-3.2-1B-Instruct or Gemma-2-2B offline via ONNX Runtime GenAI for natural language dialogue.
+    2. *Offline Vector RAG:* Local ChromaDB / FAISS indexed with FAO, WOAH, and ICAR field manuals.
+    3. *Multilingual Speech Recognition:* Whisper + Piper offline voice pipeline for regional farmers.
+    4. *Unified Image-to-Chat Triage:* Ingest cattle lesion images directly inside the conversational feed for real-time Grad-CAM discussion.
+    5. *Offline Telemetry Sync:* Local SQLite queue syncing with district veterinary polyclinics upon reconnecting.
 
 ---
 
@@ -348,6 +364,7 @@ chmod +x run.sh
 
 ```
 ├── app.py                      # Full-featured Streamlit Diagnostic, Edge & GIS Web Application
+├── chatbot.py                  # Module 2: 100% Offline Retrieval-Based LSD Information Assistant
 ├── offline_inference.py        # High-Speed Offline Inference Engine (TFLite & ONNX Runtime)
 ├── edge_converter.py           # Model Compression & Edge Quantization Pipeline (INT8 TFLite & ONNX)
 ├── clinical_report.py          # ReportLab PDF Clinical Diagnostic Certificate Generator
