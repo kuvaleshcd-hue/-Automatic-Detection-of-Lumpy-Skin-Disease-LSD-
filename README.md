@@ -150,8 +150,11 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 - **Trilingual Conversational Assistant:**
   - Native communication in **English**, **ಕನ್ನಡ (Kannada)**, and **हिन्दी (Hindi)**.
   - Answers complex questions on symptoms, viral incubation periods, Neethling strain goat pox vaccinations, secondary bacterial prevention, quarantine measures, and **offline mobile edge deployment**.
-- **Interactive Chart Bot & Chart Studio:**
-  - Dynamically renders interactive Plotly figures inside the chat window and in the dedicated Chart Studio:
+- **⚡ Split-Screen Layout (AI Chatbot on Left + Compact Chart Box on Right):**
+  - **Left Section (60%):** Houses the conversational veterinary assistant, quick knowledge pills (`Symptoms`, `Transmission`, `Treatment`, `AI Models`, `1962 Helpline`), bounded scrollable message container (460px height), and chat input.
+  - **Right Section (40%):** Features a dedicated **Interactive Chart Box** that displays live Plotly figures synchronized with the chat conversation, including a 9-chart dropdown selector, instant switch pills, and edge benchmark telemetry.
+- **Interactive Chart Box & Chart Studio:**
+  - Dynamically renders interactive Plotly figures in the right-side Chart Box or full-width Studio:
     1. 📊 *CNN Architectures Benchmark Comparison*
     2. 📉 *Training & Test Cross-Entropy Loss Convergence*
     3. 🥧 *LSD Mechanical Transmission Vectors Breakdown (Stomoxys calcitrans, Aedes, Ticks)*

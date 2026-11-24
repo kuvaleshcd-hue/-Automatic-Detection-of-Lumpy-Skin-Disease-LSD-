@@ -1410,9 +1410,9 @@ with tab_chat:
     col_mode, col_clear = st.columns([3, 1])
     with col_mode:
         bot_modes = {
-            "en": ["🤖 Chatbot & In-Chat Chart Bot", "🩺 Interactive Symptom Checker", "📊 Interactive Chart Studio", "💬 LSD Information Assistant (Module 2)"],
-            "kn": ["🤖 ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್", "🩺 ಸಂವಾದಾತ್ಮಕ ರೋಗಲಕ್ಷಣ ತಪಾಸಣೆ", "📊 ಸಂವಾದಾತ್ಮಕ ಚಾರ್ಟ್ ಸ್ಟುಡಿಯೋ", "💬 ಎಲ್ಎಸ್‌ಡಿ ಮಾಹಿತಿ ಸಹಾಯಕ (Module 2)"],
-            "hi": ["🤖 चैटबॉट एवं इन-चैट चार्ट बॉट", "🩺 इंटरैक्टिव लक्षण परीक्षक", "📊 इंटरैक्टिव चार्ट स्टूडियो", "💬 लंपी सूचना सहायक (Module 2)"]
+            "en": ["🤖 Split View: AI Chatbot (Left) + Chart Box (Right)", "🩺 Interactive Symptom Checker", "📊 Full-Width Chart Studio", "💬 LSD Information Assistant (Module 2)"],
+            "kn": ["🤖 ವಿಭಜಿತ ನೋಟ: AI ಚಾಟ್‌ಬಾಟ್ (ಎಡ) + ಚಾರ್ಟ್ ಬಾಕ್ಸ್ (ಬಲ)", "🩺 ಸಂವಾದಾತ್ಮಕ ರೋಗಲಕ್ಷಣ ತಪಾಸಣೆ", "📊 ಪೂರ್ಣ ಚಾರ್ಟ್ ಸ್ಟುಡಿಯೋ", "💬 ಎಲ್ಎಸ್‌ಡಿ ಮಾಹಿತಿ ಸಹಾಯಕ (Module 2)"],
+            "hi": ["🤖 स्प्लिट व्यू: AI चैटबॉट (बाएं) + चार्ट बॉक्स (दाएं)", "🩺 इंटरैक्टिव लक्षण परीक्षक", "📊 फुल-विड्थ चार्ट स्टूडियो", "💬 लंपी सूचना सहायक (Module 2)"]
         }
         active_modes = bot_modes.get(t["lang_code"], bot_modes["en"])
         selected_mode = st.radio("🤖 Mode:", active_modes, horizontal=True)
@@ -1717,311 +1717,292 @@ with tab_chat:
     elif len(active_modes) > 3 and selected_mode == active_modes[3]:
         render_lsd_chatbot(key_prefix="tab_chat_module2")
 
-    # ---------------- MODE 1: CONVERSATIONAL Q&A & IN-CHAT CHART BOT ----------------
+    # ---------------- MODE 1: SPLIT VIEW: AI CHATBOT (LEFT) + RIGHT-SIDE CHART BOX ----------------
     else:
+        if "active_chart_box" not in st.session_state:
+            st.session_state["active_chart_box"] = "accuracy"
+
         # Chat session initialization
         if "messages" not in st.session_state:
             st.session_state.messages = [
                 {"role": "assistant", "content": t["chat_welcome"]}
             ]
 
-        # Row 1: Knowledge Topics & Hospital Quick Action
-        st.markdown(f"**{t['quick_topics']}**")
-        quick_cols_1 = st.columns(5)
-        with quick_cols_1[0]:
-            if st.button(t["btn_symp"], key="btn_symp"):
-                st.session_state.messages.append({"role": "user", "content": t["btn_symp"]})
-                st.session_state.messages.append({"role": "assistant", "content": faq["symptoms"]})
-                st.rerun()
-        with quick_cols_1[1]:
-            if st.button(t["btn_trans"], key="btn_trans"):
-                st.session_state.messages.append({"role": "user", "content": t["btn_trans"]})
-                st.session_state.messages.append({"role": "assistant", "content": faq["transmission"]})
-                st.rerun()
-        with quick_cols_1[2]:
-            if st.button(t["btn_treat"], key="btn_treat"):
-                st.session_state.messages.append({"role": "user", "content": t["btn_treat"]})
-                st.session_state.messages.append({"role": "assistant", "content": faq["treatment"]})
-                st.rerun()
-        with quick_cols_1[3]:
-            if st.button(t["btn_models"], key="btn_models"):
-                st.session_state.messages.append({"role": "user", "content": t["btn_models"]})
-                st.session_state.messages.append({"role": "assistant", "content": faq["models"]})
-                st.rerun()
-        with quick_cols_1[4]:
-            if st.button(t["btn_hospitals"], key="btn_hosp_quick"):
-                hosp_quick_reply = {
-                    "kn": "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್:** `1962` (ಮನೆಬಾಗಿಲಿಗೆ 24x7 ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನಾ ಸಹಾಯವಾಣಿ:** `8277100200`\n- ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರಿನ ಜಿಲ್ಲಾ ಪಾಲಿಕ್ಲಿನಿಕ್‌ಗಳು 24x7 ಸಿದ್ಧವಾಗಿವೆ.\n👉 ಪೂರ್ಣ ನಕ್ಷೆ ಮತ್ತು ಜಿಪಿಎಸ್ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ನೋಡಿ!",
-                    "hi": "🏥 **नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन:**\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस:** `1962` (24x7 द्वार पर सेवा)\n- **कर्नाटक पशुपालन हेल्पलाइन:** `8277100200`\n- हावेरी, धारवाड़, मैसूर, बेलगावी और बेंगलुरु के जिला पॉलीक्लिनिक 24x7 उपलब्ध हैं।\n👉 जीपीएस मैप और सीधे नेविगेशन के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!",
-                    "en": "🏥 **Nearest Veterinary Hospitals & 1962 Helpline:**\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free Doorstep Ambulance)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi & KVAFSU Hebbal are open 24x7.\n👉 Visit the **'🏥 Nearest Veterinary Hospital'** tab for full interactive GPS navigation!"
-                }.get(cur_lang_code, "🏥 Nearest Veterinary Hospitals: Call 1962 (Toll-Free).")
-                st.session_state.messages.append({"role": "user", "content": t["btn_hospitals"]})
-                st.session_state.messages.append({"role": "assistant", "content": hosp_quick_reply})
-                st.rerun()
+        # 2-Column Split Layout: Left for Chatbot, Right for Small Chart Box
+        col_chat_main, col_chart_box = st.columns([1.25, 1], gap="medium")
 
-        # Row 2: Instant Chart Bot Triggers
-        quick_cols_2 = st.columns(8)
-        with quick_cols_2[0]:
-            if st.button(t["btn_chart_acc"], key="btn_chart_acc"):
-                chart_text = {
-                    "kn": "📊 **CNN ಮಾದರಿಗಳ ನಿಖರತೆಯ ನಕ್ಷೆ:** MobileNetV2 94.16% ನೊಂದಿಗೆ ಮೊದಲ ಸ್ಥಾನದಲ್ಲಿದೆ. ಕೆಳಗಿನ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಯನ್ನು ಪರಿಶೀಲಿಸಿ:",
-                    "hi": "📊 **CNN मॉडल सटीकता चार्ट:** MobileNetV2 94.16% सटीकता के साथ शीर्ष स्थान पर है। नीचे इंटरैक्टिव चार्ट देखें:",
-                    "en": "📊 **CNN Architecture Accuracy Chart:** Here is the comparative test accuracy. MobileNetV2 leads at 94.16% benchmark accuracy:"
-                }.get(cur_lang_code, "📊 **CNN Architecture Accuracy Chart:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_chart_acc"]})
-                st.session_state.messages.append({"role": "assistant", "content": chart_text, "chart": "accuracy"})
-                st.rerun()
+        with col_chat_main:
+            # Row 1: Knowledge Topics & Hospital Quick Action
+            st.markdown(f"**{t['quick_topics']}**")
+            quick_cols_1 = st.columns(5)
+            with quick_cols_1[0]:
+                if st.button(t["btn_symp"], key="btn_symp"):
+                    st.session_state.messages.append({"role": "user", "content": t["btn_symp"]})
+                    st.session_state.messages.append({"role": "assistant", "content": faq["symptoms"]})
+                    st.rerun()
+            with quick_cols_1[1]:
+                if st.button(t["btn_trans"], key="btn_trans"):
+                    st.session_state.messages.append({"role": "user", "content": t["btn_trans"]})
+                    st.session_state.messages.append({"role": "assistant", "content": faq["transmission"]})
+                    st.rerun()
+            with quick_cols_1[2]:
+                if st.button(t["btn_treat"], key="btn_treat"):
+                    st.session_state.messages.append({"role": "user", "content": t["btn_treat"]})
+                    st.session_state.messages.append({"role": "assistant", "content": faq["treatment"]})
+                    st.rerun()
+            with quick_cols_1[3]:
+                if st.button(t["btn_models"], key="btn_models"):
+                    st.session_state.messages.append({"role": "user", "content": t["btn_models"]})
+                    st.session_state.messages.append({"role": "assistant", "content": faq["models"]})
+                    st.rerun()
+            with quick_cols_1[4]:
+                if st.button(t["btn_hospitals"], key="btn_hosp_quick"):
+                    hosp_quick_reply = {
+                        "kn": "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್:** `1962` (ಮನೆಬಾಗಿಲಿಗೆ 24x7 ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನಾ ಸಹಾಯವಾಣಿ:** `8277100200`\n- ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರಿನ ಜಿಲ್ಲಾ ಪಾಲಿಕ್ಲಿನಿಕ್‌ಗಳು 24x7 ಸಿದ್ಧವಾಗಿವೆ.\n👉 ಪೂರ್ಣ ನಕ್ಷೆ ಮತ್ತು ಜಿಪಿಎಸ್ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ನೋಡಿ!",
+                        "hi": "🏥 **नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन:**\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस:** `1962` (24x7 द्वार पर सेवा)\n- **ಕರ್ನಾಟಕ पशुपालन हेल्पलाइन:** `8277100200`\n- हावेरी, धारवाड़, मैसूर, बेलगावी और बेंगलुरु के जिला पॉलीक्लिनिक 24x7 उपलब्ध हैं।\n👉 जीपीएस मैप और सीधे नेविगेशन के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!",
+                        "en": "🏥 **Nearest Veterinary Hospitals & 1962 Helpline:**\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free Doorstep Ambulance)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi & KVAFSU Hebbal are open 24x7.\n👉 Visit the **'🏥 Nearest Veterinary Hospital'** tab for full interactive GPS navigation!"
+                    }.get(cur_lang_code, "🏥 Nearest Veterinary Hospitals: Call 1962 (Toll-Free).")
+                    st.session_state.messages.append({"role": "user", "content": t["btn_hospitals"]})
+                    st.session_state.messages.append({"role": "assistant", "content": hosp_quick_reply})
+                    st.rerun()
 
-        with quick_cols_2[1]:
-            if st.button(t["btn_chart_vectors"], key="btn_chart_vectors"):
-                vec_text = {
-                    "kn": "🥧 **ರೋಗ ಹರಡುವ ವಾಹಕಗಳ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು (Stomoxys) ಶೇ. 52 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಹರಡುವಿಕೆಗೆ ಕಾರಣವಾಗಿವೆ.",
-                    "hi": "🥧 **रोग प्रसार वाहक चार्ट:** खून चूसने वाली मक्खियां (Stomoxys) 52% से अधिक प्रसार के लिए जिम्मेदार हैं।",
-                    "en": "🥧 **LSD Mechanical Transmission Vectors:** Biting stable flies (*Stomoxys calcitrans*) account for 52% of vector transmission:"
-                }.get(cur_lang_code, "🥧 **LSD Transmission Vectors Chart:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_chart_vectors"]})
-                st.session_state.messages.append({"role": "assistant", "content": vec_text, "chart": "vectors"})
-                st.rerun()
+            # Row 2: Instant Chart Bot Triggers (syncs with right-side Chart Box)
+            quick_cols_2 = st.columns(4)
+            with quick_cols_2[0]:
+                if st.button(t["btn_chart_acc"], key="btn_chart_acc", use_container_width=True):
+                    chart_text = {
+                        "kn": "📊 **CNN ಮಾದರಿಗಳ ನಿಖರತೆಯ ನಕ್ಷೆ:** MobileNetV2 94.16% ನೊಂದಿಗೆ ಮೊದಲ ಸ್ಥಾನದಲ್ಲಿದೆ. ಬಲಭಾಗದ ಚಾರ್ಟ್ ಬಾಕ್ಸ್ ಪರಿಶೀಲಿಸಿ 👉",
+                        "hi": "📊 **CNN मॉडल सटीकता चार्ट:** MobileNetV2 94.16% सटीकता के साथ शीर्ष स्थान पर है। दाईं ओर चार्ट बॉक्स देखें 👉",
+                        "en": "📊 **CNN Architecture Accuracy Chart:** MobileNetV2 leads at 94.16% benchmark accuracy. *(Loaded in right-side Chart Box 👉)*"
+                    }.get(cur_lang_code, "📊 **CNN Architecture Accuracy Chart:** Loaded in right-side Chart Box 👉")
+                    st.session_state["active_chart_box"] = "accuracy"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_chart_acc"]})
+                    st.session_state.messages.append({"role": "assistant", "content": chart_text, "chart": "accuracy"})
+                    st.rerun()
 
-        with quick_cols_2[2]:
-            if st.button(t["btn_chart_loss"], key="btn_chart_loss"):
-                loss_text = {
-                    "kn": "📉 **ಮಾದರಿ ಪರೀಕ್ಷಾ ನಷ್ಟ (Loss) ಗ್ರಾಫ್:** MobileNetV2 ಅತ್ಯಂತ ಕಡಿಮೆ ನಷ್ಟ (0.1671) ದಾಖಲಿಸಿದೆ.",
-                    "hi": "📉 **मॉडल परीक्षण हानि (Loss) कर्व:** MobileNetV2 का लॉस सबसे कम (0.1671) है।",
-                    "en": "📉 **Model Test Loss Comparison:** MobileNetV2 demonstrates superior convergence with the lowest test loss (0.1671):"
-                }.get(cur_lang_code, "📉 **Model Test Loss Comparison:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_chart_loss"]})
-                st.session_state.messages.append({"role": "assistant", "content": loss_text, "chart": "loss"})
-                st.rerun()
+            with quick_cols_2[1]:
+                if st.button(t["btn_chart_vectors"], key="btn_chart_vectors", use_container_width=True):
+                    vec_text = {
+                        "kn": "🥧 **ರೋಗ ಹರಡುವ ವಾಹಕಗಳ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು (Stomoxys) ಶೇ. 52 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಹರಡುವಿಕೆಗೆ ಕಾರಣವಾಗಿವೆ. ಬಲಭಾಗದ ಚಾರ್ಟ್ ಬಾಕ್ಸ್ ಪರಿಶೀಲಿಸಿ 👉",
+                        "hi": "🥧 **रोग प्रसार वाहक चार्ट:** खून चूसने वाली मक्खियां (Stomoxys) 52% से अधिक प्रसार के लिए जिम्मेदार हैं। दाईं ओर चार्ट बॉक्स देखें 👉",
+                        "en": "🥧 **LSD Mechanical Transmission Vectors:** Biting stable flies (*Stomoxys calcitrans*) account for 52% of vector transmission. *(Loaded in right-side Chart Box 👉)*"
+                    }.get(cur_lang_code, "🥧 **LSD Transmission Vectors Chart:** Loaded in right-side Chart Box 👉")
+                    st.session_state["active_chart_box"] = "vectors"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_chart_vectors"]})
+                    st.session_state.messages.append({"role": "assistant", "content": vec_text, "chart": "vectors"})
+                    st.rerun()
 
-        with quick_cols_2[3]:
-            if st.button(t["btn_chart_eff"], key="btn_chart_eff"):
-                eff_text = {
-                    "kn": "⚡ **ದಕ್ಷತೆ ನಕ್ಷೆ (Efficiency Frontier):** ಕೇವಲ 2.2M ಪ್ಯಾರಾಮೀಟರ್‌ಗಳೊಂದಿಗೆ MobileNetV2 ಹಗುರವಾದ ಅಂಚಿನ ಸಾಧನಗಳಿಗೆ ಅತ್ಯುತ್ತಮವಾಗಿದೆ.",
-                    "hi": "⚡ **दक्षता चार्ट (Efficiency Frontier):** केवल 2.2M पैरामीटर के साथ MobileNetV2 एज डिवाइस के लिए सबसे कुशल है।",
-                    "en": "⚡ **Efficiency Frontier (Complexity vs Accuracy):** With only ~2.2M parameters, MobileNetV2 strikes the optimal balance for edge inference:"
-                }.get(cur_lang_code, "⚡ **Efficiency Frontier:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_chart_eff"]})
-                st.session_state.messages.append({"role": "assistant", "content": eff_text, "chart": "efficiency"})
-                st.rerun()
+            with quick_cols_2[2]:
+                if st.button(t["btn_chart_loss"], key="btn_chart_loss", use_container_width=True):
+                    loss_text = {
+                        "kn": "📉 **ಮಾದರಿ ಪರೀಕ್ಷಾ ನಷ್ಟ (Loss) ಗ್ರಾಫ್:** MobileNetV2 ಅತ್ಯಂತ ಕಡಿಮೆ ನಷ್ಟ (0.1671) ದಾಖಲಿಸಿದೆ. ಬಲಭಾಗದ ಚಾರ್ಟ್ ಬಾಕ್ಸ್ ಪರಿಶೀಲಿಸಿ 👉",
+                        "hi": "📉 **मॉडल परीक्षण हानि (Loss) कर्व:** MobileNetV2 का लॉस सबसे कम (0.1671) है। दाईं ओर चार्ट बॉक्स देखें 👉",
+                        "en": "📉 **Model Test Loss Comparison:** MobileNetV2 demonstrates superior convergence with the lowest test loss (0.1671). *(Loaded in right-side Chart Box 👉)*"
+                    }.get(cur_lang_code, "📉 **Model Test Loss Comparison:** Loaded in right-side Chart Box 👉")
+                    st.session_state["active_chart_box"] = "loss"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_chart_loss"]})
+                    st.session_state.messages.append({"role": "assistant", "content": loss_text, "chart": "loss"})
+                    st.rerun()
 
-        with quick_cols_2[4]:
-            if st.button(t["btn_gis_map"], key="btn_chat_gis"):
-                gis_chat_text = {
-                    "kn": "🗺️ **GIS ರೋಗ ಹರಡುವಿಕೆ ನಕ್ಷೆ:** ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತದ ಸಕ್ರಿಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಮತ್ತು ಲಸಿಕಾಕರಣದ ಲೈವ್ ಜಿಐಎಸ್ ನಕ್ಷೆ ಇಲ್ಲಿದೆ:",
-                    "hi": "🗺️ **GIS प्रकोप मानचित्र:** कर्नाटक और भारत भर के सक्रिय लंपी क्लस्टर्स और टीकाकरण कवरेज का लाइव मैप यहाँ है:",
-                    "en": "🗺️ **GIS Outbreak Surveillance Map:** Here is the live geospatial visualization of active LSD outbreak clusters and ring vaccination:"
-                }.get(cur_lang_code, "🗺️ **GIS Outbreak Surveillance Map:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_gis_map"]})
-                st.session_state.messages.append({"role": "assistant", "content": gis_chat_text, "chart": "gis_outbreak"})
-                st.rerun()
+            with quick_cols_2[3]:
+                if st.button(t["btn_gis_map"], key="btn_chat_gis", use_container_width=True):
+                    gis_chat_text = {
+                        "kn": "🗺️ **GIS ರೋಗ ಹರಡುವಿಕೆ ನಕ್ಷೆ:** ಸಕ್ರಿಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಮತ್ತು ಲಸಿಕಾಕರಣದ ಲೈವ್ ಜಿಐಎಸ್ ನಕ್ಷೆ ಬಲಭಾಗದ ಚಾರ್ಟ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿದೆ 👉",
+                        "hi": "🗺️ **GIS प्रकोप मानचित्र:** सक्रिय लंपी क्लस्टर्स और टीकाकरण कवरेज का लाइव मैप दाईं ओर चार्ट बॉक्स में है 👉",
+                        "en": "🗺️ **GIS Outbreak Surveillance Map:** Geospatial clusters and ring vaccination telemetry loaded in right-side Chart Box 👉"
+                    }.get(cur_lang_code, "🗺️ **GIS Outbreak Surveillance Map:** Loaded in right-side Chart Box 👉")
+                    st.session_state["active_chart_box"] = "gis_outbreak"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_gis_map"]})
+                    st.session_state.messages.append({"role": "assistant", "content": gis_chat_text, "chart": "gis_outbreak"})
+                    st.rerun()
 
-        with quick_cols_2[5]:
-            if st.button(t["btn_chart_severity"], key="btn_chat_sev"):
-                sev_chat_text = {
-                    "kn": "🩺 **FAO / WOAH ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆಯ ನಕ್ಷೆ:** ಗ್ರೇಡ್ 1 ರಿಂದ ಗ್ರೇಡ್ 3 ರವರೆಗಿನ ಗಾಯಗಳ ವ್ಯಾಪ್ತಿ ಮತ್ತು ಕ್ವಾರಂಟೈನ್ ಅವಧಿಯ ವಿವರ ಇಲ್ಲಿದೆ:",
-                    "hi": "🩺 **FAO / WOAH क्लिनिकल गंभीरता मैट्रिक्स:** ग्रेड 1 से 3 तक के घाव फैलाव और क्वारंटाइन दिनों का विवरण यहाँ है:",
-                    "en": "🩺 **FAO / WOAH Clinical Severity Matrix:** Clinical staging from Grade 0 to Grade 3 with lesion burden and mandatory quarantine cordon:"
-                }.get(cur_lang_code, "🩺 **FAO / WOAH Clinical Severity Matrix:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_chart_severity"]})
-                st.session_state.messages.append({"role": "assistant", "content": sev_chat_text, "chart": "severity_matrix"})
-                st.rerun()
+            # Second row of quick chart triggers
+            quick_cols_2b = st.columns(4)
+            with quick_cols_2b[0]:
+                if st.button(t["btn_chart_eff"], key="btn_chart_eff", use_container_width=True):
+                    st.session_state["active_chart_box"] = "efficiency"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_chart_eff"]})
+                    st.session_state.messages.append({"role": "assistant", "content": "⚡ **Efficiency Frontier:** MobileNetV2 achieves 94.16% accuracy with only ~2.2M parameters. *(Loaded in right-side Chart Box 👉)*", "chart": "efficiency"})
+                    st.rerun()
+            with quick_cols_2b[1]:
+                if st.button(t["btn_chart_severity"], key="btn_chat_sev", use_container_width=True):
+                    st.session_state["active_chart_box"] = "severity_matrix"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_chart_severity"]})
+                    st.session_state.messages.append({"role": "assistant", "content": "🩺 **FAO / WOAH Clinical Severity Matrix:** Clinical staging from Grade 0 to Grade 3 loaded in right-side Chart Box 👉", "chart": "severity_matrix"})
+                    st.rerun()
+            with quick_cols_2b[2]:
+                if st.button(t["btn_chart_diff"], key="btn_chat_diff", use_container_width=True):
+                    st.session_state["active_chart_box"] = "differential_radar"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_chart_diff"]})
+                    st.session_state.messages.append({"role": "assistant", "content": "🔬 **Differential Diagnosis Radar:** Comparative biomarker spider chart loaded in right-side Chart Box 👉", "chart": "differential_radar"})
+                    st.rerun()
+            with quick_cols_2b[3]:
+                if st.button(t["btn_chart_herd"], key="btn_chat_herd", use_container_width=True):
+                    st.session_state["active_chart_box"] = "herd_curve"
+                    st.session_state.messages.append({"role": "user", "content": t["btn_chart_herd"]})
+                    st.session_state.messages.append({"role": "assistant", "content": "🐄 **Herd Outbreak Projection Curve:** 30-day epidemiological projection loaded in right-side Chart Box 👉", "chart": "herd_curve"})
+                    st.rerun()
 
-        with quick_cols_2[6]:
-            if st.button(t["btn_chart_diff"], key="btn_chat_diff"):
-                diff_chat_text = {
-                    "kn": "🔬 **ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ ರೇಡಾರ್:** LSD ಮತ್ತು ಇತರ ಚರ್ಮ ರೋಗಗಳ (ಸ್ಯೂಡೋ-LSD, ಗಜಕರ್ಣ, ನರಲಿಗಳು) ಕ್ಲಿನಿಕಲ್ ಹೋಲಿಕೆ ಇಲ್ಲಿದೆ:",
-                    "hi": "🔬 **विभेदक निदान रडार:** लंपी रोग एवं अन्य त्वचा रोगों (स्यूडो-लंपी, दाद, मस्से) का क्लिनिकल बायोमार्कर रडार यहाँ है:",
-                    "en": "🔬 **Differential Diagnosis Radar:** Clinical biomarker spider chart comparing LSD vs closest look-alikes:"
-                }.get(cur_lang_code, "🔬 **Differential Diagnosis Radar:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_chart_diff"]})
-                st.session_state.messages.append({"role": "assistant", "content": diff_chat_text, "chart": "differential_radar"})
-                st.rerun()
+            # Render scrollable chat message feed
+            chat_stream_box = st.container(height=460)
+            with chat_stream_box:
+                for msg in st.session_state.messages:
+                    avatar = "🐄" if msg["role"] == "assistant" else "🧑‍🌾"
+                    with st.chat_message(msg["role"], avatar=avatar):
+                        st.markdown(msg["content"])
+                        if msg.get("chart"):
+                            st.caption("📊 *Live chart displayed in the right-side Chart Box 👉*")
 
-        with quick_cols_2[7]:
-            if st.button(t["btn_chart_herd"], key="btn_chat_herd"):
-                herd_chat_text = {
-                    "kn": "🐄 **ಮಂದೆ ಹರಡುವಿಕೆ ವಕ್ರರೇಖೆ:** ಕ್ರಮ ಕೈಗೊಳ್ಳದ ಸೋಂಕು ಹರಡುವಿಕೆ ವಿರುದ್ಧ AI ಲಸಿಕಾ ಯೋಜನೆ ಮೂಲಕ ರಕ್ಷಿಸಲ್ಪಟ್ಟ ಜಾನುವಾರುಗಳ ಮುನ್ಸೂಚನಾ ಗ್ರಾಫ್ ಇಲ್ಲಿದೆ:",
-                    "hi": "🐄 **झुंड प्रकोप वक्र:** अनियंत्रित संक्रमण बनाम AI टीकाकरण एवं नियंत्रण योजना से सुरक्षित मवेशियों का 30-दिवसीय ग्राफ यहाँ है:",
-                    "en": "🐄 **Herd Outbreak Projection Curve:** 30-day epidemiological projection comparing unmitigated contagion vs AI action plan containment:"
-                }.get(cur_lang_code, "🐄 **Herd Outbreak Projection Curve:**")
-                st.session_state.messages.append({"role": "user", "content": t["btn_chart_herd"]})
-                st.session_state.messages.append({"role": "assistant", "content": herd_chat_text, "chart": "herd_curve"})
-                st.rerun()
+            # Chat input box
+            user_query = st.chat_input(t["chat_input"], key="split_view_chat_input")
+            if user_query:
+                st.session_state.messages.append({"role": "user", "content": user_query})
 
-        # Render chat messages (including dynamic interactive charts)
-        for msg in st.session_state.messages:
-            with st.chat_message(msg["role"]):
-                st.markdown(msg["content"])
-                if msg.get("chart"):
-                    c_fig = create_chart_figure(msg["chart"])
-                    if c_fig:
-                        st.plotly_chart(c_fig, width="stretch")
+                # Keyword mapping for multilingual queries & chart generation
+                q_lower = user_query.lower()
+                chart_to_render = None
 
-        # Chat input box
-        user_query = st.chat_input(t["chat_input"])
-        if user_query:
-            st.session_state.messages.append({"role": "user", "content": user_query})
-            with st.chat_message("user"):
-                st.markdown(user_query)
+                # 1. Chart Bot Intent Detection
+                if any(w in q_lower for w in ["chart", "graph", "plot", "ನಕ್ಷೆ", "ಗ್ರಾಫ್", "ಚಾರ್ಟ್", "चार्ट", "ग्राफ", "gis", "outbreak", "map"]):
+                    if any(w in q_lower for w in ["gis", "outbreak", "hotspot", "epidemic", "cluster", "ಪ್ರಕೋಪ", "ಪ್ರಕರಣ", "ಹಾಟ್‌ಸ್ಪಾಟ್", "प्रकोप"]):
+                        chart_to_render = "gis_outbreak"
+                        reply = "🗺️ **GIS Outbreak Surveillance Map:** Geospatial cluster map loaded in the Chart Box on the right 👉"
+                    elif any(w in q_lower for w in ["vector", "spread", "fly", "mosquito", "ಹರಡು", "ವಾಹಕ", "प्रसार"]):
+                        chart_to_render = "vectors"
+                        reply = "📊 **Transmission Vectors Chart:** Mechanical insect vector distribution loaded in the Chart Box on the right 👉"
+                    elif any(w in q_lower for w in ["loss", "ನಷ್ಟ", "लॉस"]):
+                        chart_to_render = "loss"
+                        reply = "📉 **Model Loss Chart:** MobileNetV2 lowest test loss (0.1671) loaded in the Chart Box on the right 👉"
+                    elif any(w in q_lower for w in ["efficien", "param", "complex", "ದಕ್ಷತೆ", "ಪ್ಯಾರಾಮೀಟರ್", "दक्षता"]):
+                        chart_to_render = "efficiency"
+                        reply = "⚡ **Efficiency Frontier:** Model parameter complexity vs accuracy loaded in the Chart Box on the right 👉"
+                    else:
+                        chart_to_render = "accuracy"
+                        reply = "📊 **CNN Architectures Accuracy Chart:** Benchmark test accuracy loaded in the Chart Box on the right 👉"
 
-            # Keyword mapping for multilingual queries & chart generation
-            q_lower = user_query.lower()
-            chart_to_render = None
-
-            # 1. Chart Bot Intent Detection
-            if any(w in q_lower for w in ["chart", "graph", "plot", "ನಕ್ಷೆ", "ಗ್ರಾಫ್", "ಚಾರ್ಟ್", "चार्ट", "ग्राफ", "gis", "outbreak", "map"]):
-                if any(w in q_lower for w in ["gis", "outbreak", "hotspot", "epidemic", "cluster", "ಪ್ರಕೋಪ", "ಪ್ರಕರಣ", "हॉटस्पॉट", "प्रकोप"]):
-                    chart_to_render = "gis_outbreak"
-                    reply = {
-                        "kn": "🗺️ **GIS ರೋಗ ಹರಡುವಿಕೆ ನಕ್ಷೆ:** ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತದ ಸಕ್ರಿಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು ಮತ್ತು ಲಸಿಕಾಕರಣದ ಲೈವ್ ಜಿಐಎಸ್ ನಕ್ಷೆ ಇಲ್ಲಿದೆ:",
-                        "hi": "🗺️ **GIS रोग प्रकोप मानचित्र:** कर्नाटक और भारत के सक्रिय लंपी क्लस्टर्स और टीकाकरण का लाइव मैप यहाँ है:",
-                        "en": "🗺️ **GIS Outbreak Surveillance Map:** Here is the live geospatial visualization of active LSD outbreak clusters and ring vaccination:"
-                    }.get(cur_lang_code, "🗺️ **GIS Outbreak Surveillance Map:**")
-                elif any(w in q_lower for w in ["vector", "spread", "fly", "mosquito", "ಹರಡು", "ವಾಹಕ", "प्रसार"]):
-                    chart_to_render = "vectors"
-                    reply = {
-                        "kn": "📊 **ವಾಹಕಗಳ ವಿತರಣೆ ನಕ್ಷೆ:** ಕಚ್ಚುವ ನೊಣಗಳು ಮತ್ತು ಸೊಳ್ಳೆಗಳ ಪ್ರಭಾವದ ವಿಶ್ಲೇಷಣೆ ಇಲ್ಲಿದೆ:",
-                        "hi": "📊 **रोग प्रसार वाहक चार्ट:** मक्खियों और मच्छरों के प्रसार योगदान का विश्लेषण यहाँ है:",
-                        "en": "📊 **Transmission Vectors Chart:** Here is the breakdown of insect vector contributions to LSD transmission:"
-                    }.get(cur_lang_code, "📊 **Transmission Vectors Chart:**")
-                elif any(w in q_lower for w in ["loss", "ನಷ್ಟ", "लॉस"]):
-                    chart_to_render = "loss"
-                    reply = {
-                        "kn": "📉 **ಮಾದರಿ ನಷ್ಟದ (Loss) ಗ್ರಾಫ್:** MobileNetV2 0.1671 ನೊಂದಿಗೆ ಅತ್ಯಂತ ಕಡಿಮೆ ನಷ್ಟ ಹೊಂದಿದೆ:",
-                        "hi": "📉 **मॉडल परीक्षण हानि (Loss) चार्ट:** MobileNetV2 सबसे कम लॉस (0.1671) प्रदर्शित करता है:",
-                        "en": "📉 **Model Loss Chart:** Here is the comparative test loss curve across fine-tuned CNN models:"
-                    }.get(cur_lang_code, "📉 **Model Loss Chart:**")
-                elif any(w in q_lower for w in ["efficien", "param", "complex", "ದಕ್ಷತೆ", "ಪ್ಯಾರಾಮೀಟರ್", "दक्षता"]):
-                    chart_to_render = "efficiency"
-                    reply = {
-                        "kn": "⚡ **ದಕ್ಷತೆ ನಕ್ಷೆ (Parameters vs Accuracy):** MobileNetV2 ಕೇವಲ 2.2M ಪ್ಯಾರಾಮೀಟರ್‌ಗಳೊಂದಿಗೆ ಅತ್ಯುತ್ತಮ ಫಲಿತಾಂಶ ನೀಡುತ್ತದೆ:",
-                        "hi": "⚡ **दक्षता चार्ट (पैरामीटर्स बनाम सटीकता):** MobileNetV2 केवल 2.2M पैरामीटर्स के साथ सर्वाधिक कुशल है:",
-                        "en": "⚡ **Efficiency Frontier:** Scatter plot comparing model parameter footprint against test accuracy:"
-                    }.get(cur_lang_code, "⚡ **Efficiency Frontier:**")
-                else:
+                # 2. Domain & Clinical Intent Detection
+                elif any(w in q_lower for w in ["symptom", "sign", "lump", "nodule", "fever", "ಲಕ್ಷಣ", "ಗಂಟು", "ಜ್ವರ", "लक्षण", "गांठ", "बुखार"]):
+                    reply = faq["symptoms"]
+                elif any(w in q_lower for w in ["spread", "transmit", "mosquito", "fly", "tick", "ಹರಡು", "ಸೊಳ್ಳೆ", "ನೊಣ", "ಉಣ್ಣೆ", "फैल", "मक्खी", "मच्छर"]):
+                    reply = faq["transmission"]
+                elif any(w in q_lower for w in ["treat", "cure", "medicine", "care", "ಚಿಕಿತ್ಸೆ", "ಔಷಧ", "ಆರೈಕೆ", "इलाज", "दवा", "उपचार"]):
+                    reply = faq["treatment"]
+                elif any(w in q_lower for w in ["model", "mobilenet", "accuracy", "ಮಾದರಿ", "ನಿಖರತೆ", "मॉडल", "सटीकता"]):
+                    reply = faq["models"]
                     chart_to_render = "accuracy"
-                    reply = {
-                        "kn": "📊 **CNN ಮಾದರಿಗಳ ನಿಖರತೆಯ ನಕ್ಷೆ:** MobileNetV2 94.16% ನಿಖರತೆಯೊಂದಿಗೆ ಅಗ್ರಸ್ಥಾನದಲ್ಲಿದೆ:",
-                        "hi": "📊 **CNN मॉडल सटीकता चार्ट:** MobileNetV2 94.16% सटीकता के साथ शीर्ष पर है:",
-                        "en": "📊 **CNN Architectures Accuracy Chart:** Here is the comparative test accuracy breakdown:"
-                    }.get(cur_lang_code, "📊 **CNN Architectures Accuracy Chart:**")
-
-            # 2. Domain & Clinical Intent Detection
-            elif any(w in q_lower for w in ["symptom", "sign", "lump", "nodule", "fever", "ಲಕ್ಷಣ", "ಗಂಟು", "ಜ್ವರ", "लक्षण", "गांठ", "बुखार"]):
-                reply = faq["symptoms"]
-            elif any(w in q_lower for w in ["spread", "transmit", "mosquito", "fly", "tick", "ಹರಡು", "ಸೊಳ್ಳೆ", "ನೊಣ", "ಉಣ್ಣೆ", "फैल", "मक्खी", "मच्छर"]):
-                reply = faq["transmission"]
-            elif any(w in q_lower for w in ["treat", "cure", "medicine", "care", "ಚಿಕಿತ್ಸೆ", "ಔಷಧ", "ಆರೈಕೆ", "इलाज", "दवा", "उपचार"]):
-                reply = faq["treatment"]
-            elif any(w in q_lower for w in ["model", "mobilenet", "accuracy", "ಮಾದರಿ", "ನಿಖರತೆ", "मॉडल", "सटीकता"]):
-                reply = faq["models"]
-                chart_to_render = "accuracy"
-            elif any(w in q_lower for w in ["hospital", "clinic", "dispensary", "doctor", "emergency", "1962", "ಆಸ್ಪತ್ರೆ", "ಕ್ಲಿನಿಕ್", "ವೈದ್ಯ", "अस्पताल", "क्लिनिक", "डॉक्टर"]):
-                if cur_lang_code == "kn":
-                    reply = "### 🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** `1962` (ಮನೆಬಾಗಿಲಿಗೆ ತಕ್ಷಣದ ಚಿಕಿತ್ಸೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನಾ ನಿಯಂತ್ರಣ ಕೊಠಡಿ:** `8277100200`\n- **ಪ್ರಮುಖ 24x7 ಆಸ್ಪತ್ರೆಗಳು:** ಹಾವೇರಿ, ಧಾರವಾಡ, ಮೈಸೂರು, ಬೆಳಗಾವಿ ಮತ್ತು ಬೆಂಗಳೂರು ಹೆಬ್ಬಾಳ ಸೂಪರ್ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಗಳು ಲಭ್ಯವಿವೆ.\n👉 ಪೂರ್ಣ ಜಿಪಿಎಸ್ ನಕ್ಷೆ ಮತ್ತು ನೇರ ನ್ಯಾವಿಗೇಶನ್‌ಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ!"
-                elif cur_lang_code == "hi":
-                    reply = "### 🏥 नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस (24x7):** `1962` (द्वार पर आपातकालीन उपचार)\n- **कर्नाटक पशुपालन हेल्पलाइन:** `8277100200`\n- **प्रमुख 24x7 केंद्र:** हावेरी, धारवाड़, मैसूर, बेलगावी और बेंगलुरु हेब्बाल अस्पताल उपलब्ध हैं।\n👉 पूरे राज्य के जीपीएस मैप और सीधे नेविगेशन के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!"
+                elif any(w in q_lower for w in ["hospital", "clinic", "dispensary", "doctor", "emergency", "1962", "ಆಸ್ಪತ್ರೆ", "ಕ್ಲಿನಿಕ್", "ವೈದ್ಯ", "अस्पताल", "क्लिनिक", "डॉक्टर"]):
+                    if cur_lang_code == "kn":
+                        reply = "### 🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** `1962` (ಮನೆಬಾಗಿಲಿಗೆ ತಕ್ಷಣದ ಚಿಕಿತ್ಸೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನಾ ನಿಯಂತ್ರಣ ಕೊಠಡಿ:** `8277100200`\n👉 ಪೂರ್ಣ ಜಿಪಿಎಸ್ ನಕ್ಷೆಗಾಗಿ **'🏥 ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು'** ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ!"
+                    elif cur_lang_code == "hi":
+                        reply = "### 🏥 नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस (24x7):** `1962` (द्वार पर आपातकालीन उपचार)\n- **ಕರ್ನಾಟಕ हेल्पलाइन:** `8277100200`\n👉 पूरे राज्य के जीपीएस मैप के लिए **'🏥 नजदीकी पशु चिकित्सालय'** टैब देखें!"
+                    else:
+                        reply = "### 🏥 Nearest Veterinary Hospitals & Emergency Dispatch\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free Doorstep Ambulance)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n👉 Open the **'🏥 Nearest Veterinary Hospital'** tab above for the interactive GPS map!"
+                elif any(w in q_lower for w in ["vaccin", "ಲಸಿಕೆ", "टीका", "shot"]):
+                    reply = "### 💉 Vaccination Protocol\n- **Primary Vaccine:** Live attenuated Goat Pox / Homologous LSDV (Neethling strain).\n- **Dose:** 3ml subcutaneous injection annually before vector breeding season.\n- **Target Animals:** Healthy cattle > 4 months old."
+                elif any(w in q_lower for w in ["offline", "tflite", "onnx", "compress", "edge", "mobile", "quantiz", "internet"]):
+                    reply = faq["offline"]
+                    chart_to_render = "edge_compression"
+                elif any(w in q_lower for w in ["sever", "grade", "stage", "fao", "burden"]):
+                    chart_to_render = "severity_matrix"
+                    reply = "### 🩺 Clinical Severity Grading Matrix (FAO/WOAH)\nClinical staging from Grade 0 to Grade 3 loaded in the Chart Box on the right 👉"
+                elif any(w in q_lower for w in ["different", "differential", "pseudo", "mimic", "ringworm"]):
+                    chart_to_render = "differential_radar"
+                    reply = "### 🔬 Bovine Dermatological Differential Diagnosis Matrix\nClinical biomarker spider chart loaded in the Chart Box on the right 👉"
+                elif any(w in q_lower for w in ["herd", "action plan", "biosecurity", "attack rate"]):
+                    chart_to_render = "herd_curve"
+                    reply = "### 🐄 Herd Contagion Risk & Action Roadmap\n30-day projection curve loaded in the Chart Box on the right 👉"
                 else:
-                    reply = "### 🏥 Nearest Veterinary Hospitals & Emergency Dispatch\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free Doorstep Ambulance)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- **Key 24x7 Centers:** District Polyclinics in Haveri, Dharwad, Mysuru, Belagavi, and KVAFSU Hebbal Bengaluru.\n👉 Open the **'🏥 Nearest Veterinary Hospital'** tab above for the interactive GPS map and 1-click turn-by-turn navigation!"
-            elif any(w in q_lower for w in ["helpline", "phone", "contact", "doctor", "ಸಹಾಯವಾಣಿ", "ಸಂಪರ್ಕ", "हेल्पलाइन"]):
-                reply = "### 📞 Emergency Veterinary Helplines\n- **National Livestock Emergency Helpline (24x7):** `1962` (Toll-Free)\n- **Karnataka Animal Husbandry Helpline:** `8277100200`\n- **OIE / DAHD Central Control Desk:** `011-23384190`"
-            elif any(w in q_lower for w in ["vaccin", "ಲಸಿಕೆ", "टीका", "shot"]):
-                reply = "### 💉 Vaccination Protocol\n- **Primary Vaccine:** Live attenuated Goat Pox / Homologous LSDV (Neethling strain).\n- **Dose:** 3ml subcutaneous injection annually before vector breeding season.\n- **Target Animals:** Healthy cattle > 4 months old."
-            elif any(w in q_lower for w in ["offline", "tflite", "onnx", "compress", "edge", "mobile", "quantiz", "internet", "ಆಫ್‌ಲೈನ್", "ಇಂಟರ್ನೆಟ್", "ಕಂಪ್ರೆಸ್", "ऑफ़लाइन", "बिना इंटरनेट", "कम्प्रेशन"]):
-                reply = faq["offline"]
-                chart_to_render = "edge_compression"
-            elif any(w in q_lower for w in ["sever", "grade", "stage", "fao", "burden", "ತೀವ್ರತೆ", "ಗಂಭೀರತೆ", "ಹಂತ", "गंभीरता", "स्टेज", "ग्रेड"]):
-                chart_to_render = "severity_matrix"
-                reply = {
-                    "kn": """### 🩺 ಕ್ಲಿನಿಕಲ್ ಗಂಭೀರತೆ ಮತ್ತು ಹಂತಗಳ ವರ್ಗೀಕರಣ (FAO / WOAH)
-- **ಗ್ರೇಡ್ 0 (ಸಾಮಾನ್ಯ / ನೆಗೆಟಿವ್):** ಚರ್ಮದ ಮೇಲೆ ಯಾವುದೇ ಗಾಯಗಳಿಲ್ಲ. ಚೇತರಿಕೆ 100%.
-- **ಗ್ರೇಡ್ 1 (ಸೌಮ್ಯ - ಹಂತ 1):** ಆರಂಭಿಕ ಸೀಮಿತ ಗಂಟುಗಳು (<12% ಚರ್ಮ ವ್ಯಾಪ್ತಿ), 21 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಶೇ. 85-95 ಚೇತರಿಕೆಯ ಮುನ್ಸೂಚನೆ.
-- **ಗ್ರೇಡ್ 2 (ಮಧ್ಯಮ - ಹಂತ 2):** ಬಹು-ವಲಯ ಹರಡುವಿಕೆ (12-28% ವ್ಯಾಪ್ತಿ), 28 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ಆಕ್ಸಿಟೆಟ್ರಾಸೈಕ್ಲಿನ್ ಆಂಟಿಬಯೋಟಿಕ್ ಚಿಕಿತ್ಸೆ ಅಗತ್ಯ.
-- **ಗ್ರೇಡ್ 3 (ತೀವ್ರ - ಹಂತ 3):** ತೀವ್ರ ಹುಣ್ಣುಗಳು (>28% ವ್ಯಾಪ್ತಿ), 42 ದಿನಗಳ ಕ್ವಾರಂಟೈನ್, ತುರ್ತು 1962 ಆಂಬ್ಯುಲೆನ್ಸ್ ಹಾಗೂ IV ದ್ರಾವಣ ಅಗತ್ಯ.
-👉 ಕೆಳಗಿನ ಸಂವಾದಾತ್ಮಕ ಗಂಭೀರತೆಯ ನಕ್ಷೆಯನ್ನು ವೀಕ್ಷಿಸಿ:""",
-                    "hi": """### 🩺 क्लिनिकल गंभीरता एवं स्टेज वर्गीकरण (FAO / WOAH)
-- **ग्रेड 0 (सामान्य / स्वस्थ):** त्वचा पर कोई घाव या गांठ नहीं। 100% स्वस्थ।
-- **ग्रेड 1 (हल्का - स्टेज 1):** प्रारंभिक स्थानीय गांठें (<12% त्वचा प्रभावित), 21 दिन क्वारंटाइन, 85-95% स्वस्थ होने की संभावना।
-- **ग्रेड 2 (मध्यम - स्टेज 2):** बहु-क्षेत्रीय फैलाव (12-28% फैलाव), 28 दिन क्वारंटाइन, ब्रॉड-स्पेक्ट्रम एंटीबायोटिक्स जरूरी।
-- **ग्रेड 3 (गंभीर - स्टेज 3):** गहरे नेक्रोटिक छाले (>28% फैलाव), 42 दिन क्वारंटाइन, तत्काल 1962 आपातकालीन सहायता आवश्यक।
-👉 नीचे इंटरैक्टिव गंभीरता मैट्रिक्स देखें:""",
-                    "en": """### 🩺 Clinical Severity Grading & Staging (FAO / WOAH Guidelines)
-- **Grade 0 (Normal / Negative):** Healthy dermis, 0% lesion burden, 100% normal vitality.
-- **Grade 1 (Mild - Stage 1):** Early circumscribed nodules (<12% dermis coverage), 21-day quarantine, favorable prognosis (85–95% recovery).
-- **Grade 2 (Moderate - Stage 2):** Multifocal eruptive nodules (12–28% dermis coverage), 28-day quarantine, antibiotic therapy required.
-- **Grade 3 (Severe - Stage 3):** Generalized acute ulcerative sloughing (>28% coverage), 42-day quarantine cordon, emergency 1962 dispatch.
-👉 Here is the interactive Clinical Severity Matrix:"""
-                }.get(cur_lang_code, "### 🩺 Clinical Severity Grading Matrix")
-            elif any(w in q_lower for w in ["different", "differential", "pseudo", "mimic", "ringworm", "dermatophilosis", "wart", "papilloma", "urticaria", "ಹೋಲುವ", "ಭೇದಾತ್ಮಕ", "ಗಜಕರ್ಣ", "ವ್ಯತ್ಯಾಸ", "ವಿಭೇದಕ", "विभेदक", "दाद", "समान", "अंतर", "मस्से"]):
-                chart_to_render = "differential_radar"
-                reply = {
-                    "kn": """### 🔬 ಭೇದಾತ್ಮಕ ರೋಗನಿರ್ಣಯ & ಇತರ ಚರ್ಮ ರೋಗಗಳ ಹೋಲಿಕೆ (FAO / WOAH)
-- **1. ಸ್ಯೂಡೋ-LSD (BoHV-2 ಹರ್ಪಿಸ್):** ಮೇಲ್ಮೈ ಮಟ್ಟದ ಕುದುರೆ ಲಾಳಾಕಾರದ ಚಪ್ಪಟೆ ಗಾಯಗಳು ಕೇವಲ ಕೆಚ್ಚಲು/ಮೊಲೆತೊಟ್ಟುಗಳ ಮೇಲೆ ಮಾತ್ರ ಕಾಣಿಸುತ್ತವೆ; ಆಳವಾದ ಹುಣ್ಣುಗಳು ಆಗುವುದಿಲ್ಲ, ಜ್ವರ ಇರುವುದಿಲ್ಲ.
-- **2. ಬೋವೈನ್ ಡರ್ಮಟೊಫಿಲೋಸಿಸ್:** ಮಳೆಯ ನಂತರ ಬಣ್ಣದ ಕುಂಚದಂತೆ ಕೂದಲು ಅಂಟಿಕೊಳ್ಳುವುದು; ಕಜ್ಜಿ ಎಳೆದರೆ ಕೆಂಪು ರಕ್ತಸ್ರಾವದ ಚರ್ಮ ಕಾಣಿಸುತ್ತದೆ.
-- **3. ರಿಂಗ್‌ವರ್ಮ್ (ಗಜಕರ್ಣ):** ಕಣ್ಣಿನ ಸುತ್ತ ಬೂದು-ಬಿಳಿ ಸುಣ್ಣದಂತಹ ದುಂಡನೆಯ ಗುರುತು, ಜ್ವರ ಇರುವುದಿಲ್ಲ.
-- **4. ಪಾಪಿಲೋಮ (ನರಲಿಗಳು):** ಹೂಕೋಸಿನಂತಿರುವ ಒಣ ನರಲಿಗಳು, ಸೋಂಕಿನ ಜ್ವರವಿಲ್ಲ.
-- **5. ಕೀಟ ಅಲರ್ಜಿ (ಉರ್ಟಿಕೇರಿಯಾ):** ಒತ್ತಿದರೆ ಗುಂಡಿ ಬೀಳುವ ತುರಿಕೆಯ ಗುಳ್ಳೆಗಳು 24-48 ಗಂಟೆಗಳಲ್ಲಿ ಮಾಯವಾಗುತ್ತವೆ.
-👉 ಕೆಳಗಿನ ಕ್ಲಿನಿಕಲ್ ರೇಡಾರ್ ನಕ್ಷೆಯನ್ನು ವೀಕ್ಷಿಸಿ:""",
-                    "hi": """### 🔬 विभेदक निदान एवं संभावित त्वचा रोगों का तुलनात्मक विश्लेषण (FAO / WOAH)
-- **1. स्यूडो-लंपी (BoHV-2 हर्पीस):** केवल थन और अयन पर घोड़े की नाल जैसे सतही चकत्ते; कोई गहरी सड़न नहीं, हल्का या बिना बुखार।
-- **2. डर्मेटोफाइलोसिस:** बारिश के बाद पेंट-ब्रश की तरह बाल चिपकना; पपड़ी खींचने पर खून निकलना।
-- **3. दाद / रिंगवर्म:** आंखों के चारों ओर चूने जैसी गोल सफेद पपड़ी, कोई बुखार नहीं।
-- **4. पैपिलोमा (मस्से):** फूलगोभी के आकार के सूखे सख्त मस्से, बिना किसी बुखार के।
-- **5. कीट एलर्जी (अर्टिकेरिया):** अचानक निकलने वाले खुजलीदार चकत्ते जो एंटी-एलर्जी दवा से 24-48 घंटों में गायब हो जाते हैं।
-👉 नीचे क्लिनिकल बायोमार्कर रडार देखें:""",
-                    "en": """### 🔬 Bovine Dermatological Differential Diagnosis (FAO / WOAH Guidelines)
-- **1. Pseudo-LSD (BoHV-2 Herpes Mammillitis):** Superficial circular/horseshoe plaques strictly confined to teats/udder; non-necrotic, afebrile, rapid healing (10–14 days).
-- **2. Bovine Dermatophilosis (Senkobo Disease):** Paintbrush-like matted hair crusts post-monsoon; plucking scabs leaves raw bleeding surface without deep core.
-- **3. Ringworm (Trichophyton verrucosum):** Asbestos-like grayish circular crusts around eyes/neck, complete alopecia, 100% afebrile.
-- **4. Papillomatosis (Cutaneous Warts):** Dry, cauliflower-like exophytic horny growths, no systemic toxemia.
-- **5. Insect Bite Hypersensitivity (Urticaria):** Transient itchy plaques pitting on pressure, resolves within 24–48 hours.
-👉 Here is the comparative Clinical Biomarker Radar:"""
-                }.get(cur_lang_code, "### 🔬 Bovine Dermatological Differential Diagnosis Matrix")
-            elif any(w in q_lower for w in ["herd", "action plan", "biosecurity", "attack rate", "cordon", "r0", "ಮಂದೆ", "ಯೋಜನೆ", "ಜೈವಿಕ ಭದ್ರತೆ", "ಹರಡುವಿಕೆ", "झुंड", "कार्य योजना", "जैव सुरक्षा"]):
-                chart_to_render = "herd_curve"
-                reply = {
-                    "kn": """### 🐄 ಮಂದೆ ಹರಡುವಿಕೆಯ ಅಪಾಯ ಮತ್ತು 4-ಹಂತಗಳ ಕ್ರಿಯಾ ಯೋಜನೆ (FAO / WOAH)
-- **ಹಂತ 1 (ಗಂಟೆ 0–24):** ಸೋಂಕಿತ ಹಸುವನ್ನು ಮುಖ್ಯ ಮಂದೆಯಿಂದ ಕನಿಷ್ಠ 25 ಮೀಟರ್ ಪ್ರತ್ಯೇಕಿಸಿ; ಕೀಟನಾಶಕ ಸಿಂಪಡಿಸಿ (ಡೆಲ್ಟಾಮೆಥ್ರಿನ್ 1%); 1962 ಗೆ ಕರೆ ಮಾಡಿ.
-- **ಹಂತ 2 (ದಿನ 1–7):** 3-5 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯ ಎಲ್ಲಾ ಸಂಪರ್ಕಿತ ಹಸುಗಳಿಗೆ ರಿಂಗ್ ಲಸಿಕೆ (ಗೋಟ್‌ಪಾಕ್ಸ್ ಲಸಿಕೆ) ನೀಡಿ; ಜ್ವರಕ್ಕೆ ಮೆಲೋಕ್ಸಿಕಾಮ್ ನೀಡಿ.
-- **ಹಂತ 3 (ದಿನ 8–28):** ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ತಾಪಮಾನ ಪರೀಕ್ಷೆ (>39.5°C ವೈರೇಮಿಯಾ); ಹಾಲನ್ನು ಚೆನ್ನಾಗಿ ಕುದಿಸಿ; ತೊಟ್ಟಿಗಳನ್ನು 2% ಹೈಪೋಕ್ಲೋರೈಟ್‌ನಿಂದ ತೊಳೆಯಿರಿ.
-- **ಹಂತ 4 (ದಿನ 29–60):** ಹೊಸ ಸೋಂಕುಗಳಿಲ್ಲದೆ 28-42 ದಿನಗಳ ನಂತರವೇ ಕ್ವಾರಂಟೈನ್ ತೆರವು; 2% ಕಾಸ್ಟಿಕ್ ಸೋಡಾ ಕೊಟ್ಟಿಗೆ ಸ್ವಚ್ಛತೆ.
-👉 ಕೆಳಗಿನ 30-ದಿನಗಳ ಮುನ್ಸೂಚನಾ ವಕ್ರರೇಖೆಯನ್ನು ವೀಕ್ಷಿಸಿ:""",
-                    "hi": """### 🐄 झुंड संचरण जोखिम एवं 4-चरणीय जैव-सुरक्षा कार्य योजना (FAO / WOAH)
-- **चरण 1 (घंटे 0–24):** संक्रमित मवेशी को मुख्य झुंड से 25 मीटर दूर अलग शेड में रखें; डेल्टामेथ्रिन 1% कीटनाशक छिड़कें; 1962 पर कॉल करें।
-- **चरण 2 (दिन 1–7):** 3-5 किमी के दायरे में सभी संपर्क में आए मवेशियों को गोटपॉक्स रिंग वैक्सीन लगवाएं; तेज बुखार हेतु मेलोक्सिकैम दें।
-- **चरण 3 (दिन 8–28):** रोजाना सुबह-शाम तापमान जांचें (>39.5°C बुखार); दूध को अच्छी तरह उबालें; पानी की टंकियों को 2% हाइपोक्लोराइट से साफ करें।
-- **चरण 4 (दिन 29–60):** कोई नया केस न आने के 28-42 दिनों बाद ही प्रतिबंध हटाएं; 2% कॉस्टिक सोडा से शेड का विसंक्रमण करें।
-👉 नीचे 30-दिवसीय प्रकोप प्रक्षेपण वक्र देखें:""",
-                    "en": """### 🐄 Herd Contagion Risk & 4-Phase Biosecurity Action Roadmap (FAO / WOAH)
-- **Phase 1 (Hours 0–24):** Physical isolation of index cow 25m downwind; synthetic pyrethroid perimeter spray (Cypermethrin 1%); call 1962.
-- **Phase 2 (Days 1–7):** Ring-vaccinate all healthy cattle within 3–5 km radius using homologous Goatpox vaccine; Meloxicam for pyrexia.
-- **Phase 3 (Days 8–28):** Twice-daily temperature triage (>39.5°C signals viremia); strict milk pasteurization and antibiotic withholding.
-- **Phase 4 (Days 29–60):** Lift quarantine only after 28–42 days zero new eruptions; terminal 2% caustic soda barn wash; file insurance claims.
-👉 Here is the 30-Day Outbreak Projection Curve:"""
-                }.get(cur_lang_code, "### 🐄 Herd Contagion Risk & Action Roadmap")
-            else:
-                faq_match = find_faq_answer(user_query)
-                if not faq_match.startswith("I am your offline **LSD Information Assistant**.\n\nI could not locate"):
-                    reply = faq_match
-                elif cur_lang_code == "kn":
-                    reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nನಾನು ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು & ಚಿಕಿತ್ಸೆ**\n- **ತುರ್ತು ಸಹಾಯವಾಣಿ (1962)**\n- **ನಿಖರತೆ, ನಷ್ಟ, ವಾಹಕಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಗಳು (Charts)** ಬಗ್ಗೆ ಕೇಳಬಹುದು."
-                elif cur_lang_code == "hi":
-                    reply = f"धन्यवाद! आपने **'{user_query}'** के बारे में पूछा।\n\nमैं डॉ. बोवाइन AI चैटबॉट एवं चार्ट बॉट हूँ। आप मुझसे:\n- **रोग के लक्षण एवं उपचार**\n- **आपातकालीन हेल्पलाइन (1962)**\n- **सटीकता, लॉस और प्रसार के इंटरैक्टिव चार्ट** के बारे में पूछ सकते हैं।"
-                else:
-                    reply = f"Thank you for asking about **'{user_query}'**!\n\nI am Dr. Bovine AI Chatbot & Chart Bot. You can ask about:\n- **Clinical Signs, Symptoms & Treatment**\n- **Veterinary Protocols & Helplines (1962)**\n- **Interactive Charts (Type 'accuracy chart', 'vector chart', or 'loss graph')**"
+                    faq_match = find_faq_answer(user_query)
+                    if not faq_match.startswith("I am your offline **LSD Information Assistant**.\n\nI could not locate"):
+                        reply = faq_match
+                    elif cur_lang_code == "kn":
+                        reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nನಾನು ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್. ನೀವು ರೋಗದ ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ, ಸಹಾಯವಾಣಿ (1962), ಅಥವಾ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು."
+                    elif cur_lang_code == "hi":
+                        reply = f"धन्यवाद! आपने **'{user_query}'** के बारे में पूछा।\n\nमैं डॉ. बोवाइन AI चैटबॉट एवं चार्ट बॉट हूँ। आप मुझसे रोग के लक्षण, उपचार, हेल्पलाइन (1962) या चार्ट्स के बारे में पूछ सकते हैं।"
+                    else:
+                        reply = f"Thank you for asking about **'{user_query}'**!\n\nI am Dr. Bovine AI Chatbot & Chart Bot. You can ask about:\n- **Clinical Signs, Symptoms & Treatment**\n- **Veterinary Protocols & Helplines (1962)**\n- **Interactive Charts (Type 'accuracy chart', 'vector chart', or 'loss graph')**"
 
-            resp_payload = {"role": "assistant", "content": reply}
-            if chart_to_render:
-                resp_payload["chart"] = chart_to_render
-
-            st.session_state.messages.append(resp_payload)
-            with st.chat_message("assistant"):
-                st.markdown(reply)
                 if chart_to_render:
-                    c_fig = create_chart_figure(chart_to_render)
-                    if c_fig:
-                        st.plotly_chart(c_fig, width="stretch")
+                    st.session_state["active_chart_box"] = chart_to_render
+
+                resp_payload = {"role": "assistant", "content": reply}
+                if chart_to_render:
+                    resp_payload["chart"] = chart_to_render
+
+                st.session_state.messages.append(resp_payload)
+                st.rerun()
+
+        # ---------------- RIGHT SIDE: SMALL INTERACTIVE CHART BOX ----------------
+        with col_chart_box:
+            st.markdown("""
+            <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="margin: 0; color: #1E293B; font-size: 1.05rem;">📊 Interactive Chart Box</h4>
+                    <span style="background: #E0E7FF; color: #4338CA; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 8px;">LIVE TELEMETRY</span>
+                </div>
+                <p style="margin: 3px 0 0 0; color: #64748B; font-size: 0.78rem;">Neural benchmarks, vector transmissions, and epidemiological curves.</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            chart_options_map = {
+                "🎯 CNN Architectures Accuracy": "accuracy",
+                "📉 Model Inference Loss Curve": "loss",
+                "🦟 Transmission Vectors (Stomoxys, etc.)": "vectors",
+                "⚡ Efficiency Frontier (Params vs Acc)": "efficiency",
+                "🗺️ GIS Outbreak Hotspots Map": "gis_outbreak",
+                "📱 Edge Compression (TFLite/ONNX)": "edge_compression",
+                "🩺 FAO/WOAH Clinical Severity Matrix": "severity_matrix",
+                "🔬 Differential Biomarker Radar": "differential_radar",
+                "🐄 30-Day Herd Contagion Projection": "herd_curve"
+            }
+
+            chart_vals = list(chart_options_map.values())
+            chart_keys = list(chart_options_map.keys())
+            current_chart_key = st.session_state.get("active_chart_box", "accuracy")
+            current_idx = chart_vals.index(current_chart_key) if current_chart_key in chart_vals else 0
+
+            selected_label = st.selectbox(
+                "📊 Select Chart to Display:",
+                chart_keys,
+                index=current_idx,
+                key="sb_chart_box_select"
+            )
+            chosen_chart = chart_options_map[selected_label]
+            if chosen_chart != st.session_state["active_chart_box"]:
+                st.session_state["active_chart_box"] = chosen_chart
+                st.rerun()
+
+            # Render Active Chart
+            fig_obj = create_chart_figure(st.session_state["active_chart_box"])
+            if fig_obj:
+                fig_obj.update_layout(height=380, margin=dict(l=15, r=15, t=35, b=20))
+                st.plotly_chart(fig_obj, width="stretch")
+
+            # Quick Switch Pills
+            c_p1, c_p2, c_p3, c_p4 = st.columns(4)
+            with c_p1:
+                if st.button("🎯 Accuracy", key="pill_acc", use_container_width=True):
+                    st.session_state["active_chart_box"] = "accuracy"
+                    st.rerun()
+            with c_p2:
+                if st.button("🦟 Vectors", key="pill_vec", use_container_width=True):
+                    st.session_state["active_chart_box"] = "vectors"
+                    st.rerun()
+            with c_p3:
+                if st.button("🗺️ GIS Map", key="pill_gis", use_container_width=True):
+                    st.session_state["active_chart_box"] = "gis_outbreak"
+                    st.rerun()
+            with c_p4:
+                if st.button("🐄 Herd Risk", key="pill_herd", use_container_width=True):
+                    st.session_state["active_chart_box"] = "herd_curve"
+                    st.rerun()
+
+            # Telemetry Card
+            st.markdown("""
+            <div style="background: #F1F5F9; border-radius: 8px; padding: 10px 14px; margin-top: 8px; font-size: 0.78rem; color: #334155; border: 1px solid #E2E8F0;">
+                <b>⚡ Benchmark Telemetry:</b> MobileNetV2 <b>94.16% Acc</b> • Loss <b>0.1671</b> • INT8 Edge <b>2.73 MB</b> • Latency <b>5.5 ms</b>
+            </div>
+            """, unsafe_allow_html=True)
 
 # ----------------- TAB 3: GIS OUTBREAK SURVEILLANCE & EPIDEMIC TRACKING -----------------
 with tab_gis:
