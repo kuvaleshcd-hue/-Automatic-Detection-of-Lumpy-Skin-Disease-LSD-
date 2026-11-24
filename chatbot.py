@@ -657,7 +657,7 @@ def render_floating_corner_chatbot(key_prefix: str = "floating_ollama_bot", lang
             st.rerun()
 
         # Message Stream
-        message_container = st.container(height=300)
+        message_container = st.container(height=280)
         with message_container:
             for m in st.session_state[hist_key]:
                 avatar = "🐄" if m["role"] == "assistant" else "🧑‍🌾"
@@ -665,6 +665,13 @@ def render_floating_corner_chatbot(key_prefix: str = "floating_ollama_bot", lang
                     st.markdown(m["content"])
                     if m.get("chart"):
                         render_in_chat_chart(m["chart"], lang=cur_lang)
+
+        # Voice Input (Speech-to-Text / Audio) Expander
+        with st.expander("🎙️ Voice Question / ಧ್ವನಿ ಇನ್‌ಪುಟ್ (Speech-to-Text)", expanded=False):
+            st.caption("🎙️ ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ (Speak in Kannada or English):" if is_kn else "🎙️ Speak in English or Kannada:")
+            voice_audio = st.audio_input("Speak question", key=f"{key_prefix}_audio_input", label_visibility="collapsed")
+            if voice_audio:
+                st.success("🎙️ ಧ್ವನಿ ದಾಖಲಾಗಿದೆ! ಪಠ್ಯ ಇನ್‌ಪುಟ್ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಪ್ರಶ್ನೆ ಟೈಪ್ ಮಾಡಬಹುದು." if is_kn else "🎙️ Voice captured! You can also type queries in the chat input below.")
 
         # User Question Input
         input_placeholder = (

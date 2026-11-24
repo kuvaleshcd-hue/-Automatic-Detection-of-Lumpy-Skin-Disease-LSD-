@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, Send, Bot, Sparkles, BarChart2, PieChart, Activity, RefreshCw } from 'lucide-react'
+import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, Send, Bot, Sparkles, BarChart2, PieChart, Activity, RefreshCw, Mic, MicOff, Plus } from 'lucide-react'
 
 type Language = 'en' | 'kn' | 'hi'
 
@@ -24,6 +24,10 @@ export function DashboardPage() {
   const [isTyping, setIsTyping] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  // Speech-to-Text (Voice Recognition) state
+  const [isListening, setIsListening] = useState(false)
+  const recognitionRef = useRef<any>(null)
 
   // Local LLM (Ollama) state
   const [ollamaStatus, setOllamaStatus] = useState<'connected' | 'checking' | 'offline'>('checking')
@@ -114,6 +118,69 @@ export function DashboardPage() {
     const knKeywords = ['kannada', 'hasu', 'hasuvige', 'chikitshe', 'lakshana', 'gantu', 'jvara', 'lasike', 'haradu', 'hege', 'enu', 'yenu', 'yaake']
     const tokens = text.toLowerCase().split(/\s+/)
     return tokens.some(t => knKeywords.includes(t))
+  }
+
+  // Toggle Speech-to-Text (Microphone Recognition)
+  const toggleListening = () => {
+    if (isListening) {
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop()
+        } catch (e) {
+          console.warn(e)
+        }
+      }
+      setIsListening(false)
+      return
+    }
+
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+    if (!SpeechRecognition) {
+      alert(
+        lang === 'kn'
+          ? "ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ (Speech Recognition) ಬೆಂಬಲವಿಲ್ಲ. ದಯವಿಟ್ಟು Google Chrome ಬಳಸಿ."
+          : "Speech recognition is not supported in this browser. Please use Google Chrome or Edge."
+      )
+      return
+    }
+
+    try {
+      const recognition = new SpeechRecognition()
+      recognitionRef.current = recognition
+      // Automatically adapt recognition language: Kannada (kn-IN), Hindi (hi-IN), English (en-IN)
+      recognition.lang = lang === 'kn' ? 'kn-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN'
+      recognition.continuous = false
+      recognition.interimResults = true
+      recognition.maxAlternatives = 1
+
+      recognition.onstart = () => {
+        setIsListening(true)
+      }
+
+      recognition.onresult = (event: any) => {
+        let interimTranscript = ''
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          interimTranscript += event.results[i][0].transcript
+        }
+        if (interimTranscript) {
+          setInputMsg(interimTranscript)
+        }
+      }
+
+      recognition.onerror = (event: any) => {
+        console.warn('Speech recognition error:', event.error)
+        setIsListening(false)
+      }
+
+      recognition.onend = () => {
+        setIsListening(false)
+      }
+
+      recognition.start()
+    } catch (err) {
+      console.error('Failed to start speech recognition', err)
+      setIsListening(false)
+    }
   }
 
   const handleSendMessage = async (textToSend?: string, forceChart?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd') => {
@@ -641,26 +708,80 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Bar */}
+          {/* ChatGPT-Style Input Bar with Speech-to-Text */}
           <div className="p-3 bg-white border-t border-slate-200 shrink-0">
+            {isListening && (
+              <div className="mb-2 flex items-center justify-between px-2.5 py-1 bg-red-50 border border-red-200 rounded-lg text-[11px] text-red-600 animate-pulse">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                  <span className="font-semibold">
+                    {lang === 'kn' ? "🎙️ ಧ್ವನಿ ಆಲಿಸುತ್ತಿದೆ... ಮಾತನಾಡಿ (ಕನ್ನಡ)" : "🎙️ Listening... Speak your question now"}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleListening}
+                  className="text-[10px] text-red-700 underline font-medium cursor-pointer"
+                >
+                  {lang === 'kn' ? "ನಿಲ್ಲಿಸಿ" : "Stop"}
+                </button>
+              </div>
+            )}
+
             <form
               onSubmit={(e) => {
                 e.preventDefault()
+                if (isListening && recognitionRef.current) {
+                  recognitionRef.current.stop()
+                }
                 handleSendMessage()
               }}
-              className="flex items-center gap-2"
+              className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 focus-within:border-blue-500 focus-within:bg-white rounded-2xl px-2.5 py-1.5 transition shadow-xs"
             >
+              <button
+                type="button"
+                onClick={() => handleSendMessage(undefined, 'models')}
+                title={lang === 'kn' ? "ತ್ವರಿತ ನಕ್ಷೆ" : "Quick Chart Menu"}
+                className="text-slate-400 hover:text-blue-600 transition p-1 rounded-lg hover:bg-slate-200/50 cursor-pointer shrink-0"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+
               <input
                 type="text"
                 value={inputMsg}
                 onChange={(e) => setInputMsg(e.target.value)}
-                placeholder={lang === 'kn' ? "ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ನಕ್ಷೆ ಕೇಳಿ..." : lang === 'hi' ? "प्रश्न या चार्ट पूछें..." : "Ask Dr. Bovine any question or type 'Show chart'..."}
-                className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-blue-500 bg-slate-50 focus:bg-white transition"
+                placeholder={
+                  isListening
+                    ? (lang === 'kn' ? "ಮಾತನಾಡಿ... ಧ್ವನಿ ಪಠ್ಯವಾಗುತ್ತಿದೆ..." : "Listening... speak now...")
+                    : (lang === 'kn' ? "ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ ಅಥವಾ ಮಾತನಾಡಿ..." : lang === 'hi' ? "बोलें या प्रश्न टाइप करें..." : "Ask Dr. Bovine or speak with mic...")
+                }
+                className="flex-1 bg-transparent border-0 text-xs outline-none text-slate-800 placeholder-slate-400 py-1"
               />
+
+              {/* Mic Speech-to-Text Button */}
+              <button
+                type="button"
+                onClick={toggleListening}
+                title={isListening ? "Stop listening" : (lang === 'kn' ? "ಧ್ವನಿ ಮೂಲಕ ಪ್ರಶ್ನೆ ಕೇಳಿ (Speech to Text)" : "Ask with voice (Speech to Text)")}
+                className={`p-1.5 rounded-xl transition cursor-pointer flex items-center justify-center shrink-0 ${
+                  isListening
+                    ? "bg-red-500 text-white animate-pulse shadow-md ring-2 ring-red-300"
+                    : "text-slate-500 hover:text-blue-600 hover:bg-slate-200/60"
+                }`}
+              >
+                {isListening ? (
+                  <MicOff className="w-4 h-4" />
+                ) : (
+                  <Mic className="w-4 h-4" />
+                )}
+              </button>
+
+              {/* Send Button */}
               <button
                 type="submit"
                 disabled={!inputMsg.trim()}
-                className="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shrink-0 disabled:opacity-40 transition cursor-pointer"
+                className="w-7 h-7 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shrink-0 disabled:opacity-30 disabled:hover:bg-blue-600 transition cursor-pointer shadow-xs"
               >
                 <Send className="w-3.5 h-3.5" />
               </button>
