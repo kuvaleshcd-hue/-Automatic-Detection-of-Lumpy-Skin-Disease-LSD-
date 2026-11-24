@@ -11,6 +11,7 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 import plotly.express as px
 import plotly.graph_objects as go
+from chatbot import render_floating_corner_chatbot
 
 # Set page configuration
 st.set_page_config(
@@ -1869,6 +1870,5 @@ st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detec
 
 # ----------------- FLOATING DR. BOVINE AI CHATBOT (OLLAMA) IN BOTTOM-RIGHT CORNER -----------------
 if not st.query_params.get("embed"):
-    from chatbot import render_floating_corner_chatbot
     render_floating_corner_chatbot(key_prefix="floating_corner_app", lang=t["lang_code"])
 
