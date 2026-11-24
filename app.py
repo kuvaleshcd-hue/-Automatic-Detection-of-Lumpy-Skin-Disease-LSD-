@@ -11,7 +11,7 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 import plotly.express as px
 import plotly.graph_objects as go
-from chatbot import render_lsd_chatbot
+from chatbot import render_lsd_chatbot, find_faq_answer
 
 # Set page configuration
 st.set_page_config(
@@ -2001,7 +2001,10 @@ with tab_chat:
 👉 Here is the 30-Day Outbreak Projection Curve:"""
                 }.get(cur_lang_code, "### 🐄 Herd Contagion Risk & Action Roadmap")
             else:
-                if cur_lang_code == "kn":
+                faq_match = find_faq_answer(user_query)
+                if not faq_match.startswith("I am your offline **LSD Information Assistant**.\n\nI could not locate"):
+                    reply = faq_match
+                elif cur_lang_code == "kn":
                     reply = f"ಧನ್ಯವಾದಗಳು! ನೀವು **'{user_query}'** ಬಗ್ಗೆ ಕೇಳಿದ್ದೀರಿ.\n\nನಾನು ಡಾ. ಬೋವೈನ್ AI ಚಾಟ್‌ಬಾಟ್ & ಚಾರ್ಟ್ ಬಾಟ್. ನೀವು:\n- **ರೋಗದ ಲಕ್ಷಣಗಳು & ಚಿಕಿತ್ಸೆ**\n- **ತುರ್ತು ಸಹಾಯವಾಣಿ (1962)**\n- **ನಿಖರತೆ, ನಷ್ಟ, ವಾಹಕಗಳ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆಗಳು (Charts)** ಬಗ್ಗೆ ಕೇಳಬಹುದು."
                 elif cur_lang_code == "hi":
                     reply = f"धन्यवाद! आपने **'{user_query}'** के बारे में पूछा।\n\nमैं डॉ. बोवाइन AI चैटबॉट एवं चार्ट बॉट हूँ। आप मुझसे:\n- **रोग के लक्षण एवं उपचार**\n- **आपातकालीन हेल्पलाइन (1962)**\n- **सटीकता, लॉस और प्रसार के इंटरैक्टिव चार्ट** के बारे में पूछ सकते हैं।"
@@ -2484,10 +2487,6 @@ with tab_papers:
                     for i, img_p in enumerate(images[:4]):
                         with cols[i]:
                             st.image(img_p)
-
-# ----------------- MODULE 2: OFFLINE LSD INFORMATION ASSISTANT -----------------
-st.divider()
-render_lsd_chatbot()
 
 st.markdown("---")
 st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detection Of Lumpy Skin Disease Using Deep Learning Techniques | Multilingual AI Platform (English • ಕನ್ನಡ • हिन्दी)</center>", unsafe_allow_html=True)
