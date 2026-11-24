@@ -107,6 +107,15 @@ export function DashboardPage() {
     navigate('/')
   }
 
+  // Detect Kannada script or common Kannada transliteration
+  const isKannadaText = (text: string) => {
+    if (!text) return false
+    if (/[\u0C80-\u0CFF]/.test(text)) return true
+    const knKeywords = ['kannada', 'hasu', 'hasuvige', 'chikitshe', 'lakshana', 'gantu', 'jvara', 'lasike', 'haradu', 'hege', 'enu', 'yenu', 'yaake']
+    const tokens = text.toLowerCase().split(/\s+/)
+    return tokens.some(t => knKeywords.includes(t))
+  }
+
   const handleSendMessage = async (textToSend?: string, forceChart?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd') => {
     const query = textToSend || inputMsg
     if (!query.trim() && !forceChart) return
@@ -123,19 +132,27 @@ export function DashboardPage() {
     if (!textToSend) setInputMsg('')
     setIsTyping(true)
 
+    // Auto-detect Kannada language from user's input
+    const userWantsKannada = (lang === 'kn') || isKannadaText(query)
+    const activeLang: Language = userWantsKannada ? 'kn' : lang
+    if (userWantsKannada && lang !== 'kn') {
+      setLang('kn')
+      localStorage.setItem('app_lang', 'kn')
+    }
+
     const qLower = query.toLowerCase()
     let detectedChart: 'models' | 'vectors' | 'loss' | 'severity' | 'herd' | undefined = forceChart
 
     if (!detectedChart) {
-      if (qLower.includes('vector') || qLower.includes('spread') || qLower.includes('fly') || qLower.includes('mosquito') || qLower.includes('tick') || qLower.includes('stomoxys') || qLower.includes('ವಾಹಕ') || qLower.includes('ಪ್ರಸಾರ') || qLower.includes('वाहक')) {
+      if (qLower.includes('vector') || qLower.includes('spread') || qLower.includes('fly') || qLower.includes('mosquito') || qLower.includes('tick') || qLower.includes('stomoxys') || qLower.includes('ವಾಹಕ') || qLower.includes('ಪ್ರಸಾರ') || qLower.includes('ನೊಣ') || qLower.includes('ಸೊಳ್ಳೆ') || qLower.includes('वाहक')) {
         detectedChart = 'vectors'
-      } else if (qLower.includes('sever') || qLower.includes('grade') || qLower.includes('stage') || qLower.includes('fao') || qLower.includes('burden') || qLower.includes('ಗಂಭೀರತೆ') || qLower.includes('ತೀವ್ರತೆ') || qLower.includes('गंभीरता') || qLower.includes('ग्रेड')) {
+      } else if (qLower.includes('sever') || qLower.includes('grade') || qLower.includes('stage') || qLower.includes('fao') || qLower.includes('burden') || qLower.includes('ಗಂಭೀರತೆ') || qLower.includes('ತೀವ್ರತೆ') || qLower.includes('ಶ್ರೇಣಿ') || qLower.includes('गंभीरता') || qLower.includes('ग्रेड')) {
         detectedChart = 'severity'
-      } else if (qLower.includes('herd') || qLower.includes('plan') || qLower.includes('attack') || qLower.includes('cordon') || qLower.includes('biosecurity') || qLower.includes('ಮಂದೆ') || qLower.includes('ಯೋಜನೆ') || qLower.includes('झुंड') || qLower.includes('योजना')) {
+      } else if (qLower.includes('herd') || qLower.includes('plan') || qLower.includes('attack') || qLower.includes('cordon') || qLower.includes('biosecurity') || qLower.includes('ಮಂದೆ') || qLower.includes('ಯೋಜನೆ') || qLower.includes('ರಕ್ಷಣೆ') || qLower.includes('झुंड') || qLower.includes('योजना')) {
         detectedChart = 'herd'
       } else if (qLower.includes('loss') || qLower.includes('ನಷ್ಟ') || qLower.includes('लॉस')) {
         detectedChart = 'loss'
-      } else if (qLower.includes('chart') || qLower.includes('graph') || qLower.includes('plot') || qLower.includes('accuracy') || qLower.includes('benchmark') || qLower.includes('cnn') || qLower.includes('model') || qLower.includes('ನಕ್ಷೆ') || qLower.includes('ಗ್ರಾಫ್') || qLower.includes('ಚಾಟ್') || qLower.includes('चार्ट') || qLower.includes('सटीकता')) {
+      } else if (qLower.includes('chart') || qLower.includes('graph') || qLower.includes('plot') || qLower.includes('accuracy') || qLower.includes('benchmark') || qLower.includes('cnn') || qLower.includes('model') || qLower.includes('ನಕ್ಷೆ') || qLower.includes('ಗ್ರಾಫ್') || qLower.includes('ಚಾಟ್') || qLower.includes('ನಿಖರತೆ') || qLower.includes('चार्ट') || qLower.includes('सटीकता')) {
         detectedChart = 'models'
       }
     }
@@ -146,7 +163,17 @@ export function DashboardPage() {
     // 1. Try local Ollama LLM if connected and not manually set to offline
     if (ollamaStatus === 'connected' && selectedModel !== 'offline') {
       try {
-        const systemPrompt = `You are Dr. Bovine AI, an expert veterinary clinical assistant and epidemiological chart specialist for cattle and bovine Lumpy Skin Disease (LSD, Capripoxvirus, Neethling strain).
+        const systemPrompt = activeLang === 'kn'
+          ? `ನೀವು ಡಾ. ಬೋವೈನ್ AI (Dr. Bovine AI), ಕರ್ನಾಟಕದ ಹೈನುಗಾರರು ಮತ್ತು ಪಶುವೈದ್ಯರಿಗಾಗಿ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಕುರಿತ ಪರಿಣಿತ AI ಸಹಾಯಕ.
+ಕಡ್ಡಾಯ ಭಾಷಾ ನಿಯಮ: ನೀವು ಸಂಪೂರ್ಣವಾಗಿ ಶುದ್ಧ ಕನ್ನಡದಲ್ಲೇ (ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿ) ಉತ್ತರಿಸಬೇಕು. ಯಾವುದೇ ಕಾರಣಕ್ಕೂ ಇಂಗ್ಲಿಷ್ ವಾಕ್ಯಗಳನ್ನು ಬಳಸಬೇಡಿ.
+ಮುಖ್ಯ ಪಶುವೈದ್ಯಕೀಯ ಸತ್ಯಗಳು:
+- LSD ಕ್ಯಾಪ್ರಿಪಾಕ್ಸ್ ವೈರಸ್‌ನಿಂದ ಹರಡುತ್ತದೆ; ಕಚ್ಚುವ ನೊಣಗಳು (ಶೇ. 52), ಸೊಳ್ಳೆಗಳು (ಶೇ. 28), ಉಣ್ಣೆಗಳು (ಶೇ. 14) ಪ್ರಮುಖ ವಾಹಕಗಳು.
+- ಮುಖ್ಯ ಲಕ್ಷಣ: 104°F ಜ್ವರ, ಚರ್ಮದ ಮೇಲೆ 2-5 ಸೆಂ.ಮೀ ದುಂಡಗಿನ ಗಂಟುಗಳು, ಹಾಲಿನ ಇಳುವರಿ ಕುಸಿತ.
+- ಚಿಕಿತ್ಸೆ: ಸೋಂಕಿತ ಹಸುವನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ, ಜ್ವರಕ್ಕೆ ಮೆಲೋಕ್ಸಿಕಾಮ್, ಗಾಯಗಳಿಗೆ ಪೊವಿಡೋನ್ ಅಯೋಡಿನ್.
+- ಲಸಿಕೆ: ಗೋಟ್ ಪಾಕ್ಸ್ ಲಸಿಕೆ ಅಥವಾ ಲುಂಪಿ-ಪ್ರೊವ್ಯಾಕ್‌ಇಂಡ್.
+- ತುರ್ತು ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್: 1962 (ಉಚಿತ ಟೋಲ್-ಫ್ರೀ).
+ಸಂಕ್ಷಿಪ್ತವಾಗಿ, 2 ರಿಂದ 3 ಸ್ಪಷ್ಟ ಕನ್ನಡ ವಾಕ್ಯಗಳಲ್ಲಿ ಉತ್ತರಿಸಿ.`
+          : `You are Dr. Bovine AI, an expert veterinary clinical assistant and epidemiological chart specialist for cattle and bovine Lumpy Skin Disease (LSD, Capripoxvirus, Neethling strain).
 Always provide clinically accurate, structured, helpful guidance for field veterinarians and dairy farmers.
 Key clinical facts:
 - LSD is caused by Capripoxvirus and transmitted mechanically by stable flies (Stomoxys calcitrans 52%), mosquitoes (Aedes/Culex 28%), and ticks (14%).
@@ -155,37 +182,43 @@ Key clinical facts:
 - Severity stages: Grade 0 (Negative), Grade 1 Mild (<12% dermis, 21-day quarantine), Grade 2 Moderate (12-28% dermis, 28-day quarantine), Grade 3 Severe (>28% dermis, 42-day quarantine).
 - 24/7 National Emergency Livestock Ambulance: 1962 (Toll-Free).
 When the user asks for charts, acknowledge that the visual chart is rendered below your response.
-Respond in ${lang === 'kn' ? 'Kannada (ಕನ್ನಡ)' : lang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Keep your response concise, structured, and helpful.`
+Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Keep your response concise, structured, and helpful.`
+
+        const promptToSend = activeLang === 'kn'
+          ? `${query} (ದಯವಿಟ್ಟು ಸಂಪೂರ್ಣವಾಗಿ ಕನ್ನಡದಲ್ಲೇ ಸಂಕ್ಷಿಪ್ತವಾಗಿ ಉತ್ತರಿಸಿ)`
+          : query
 
         const conversation = [
           { role: 'system', content: systemPrompt },
-          ...messages.slice(-4).map(m => ({
+          ...messages.slice(-3).map(m => ({
             role: m.role === 'user' ? 'user' : 'assistant',
             content: m.text
           })),
-          { role: 'user', content: query }
+          { role: 'user', content: promptToSend }
         ]
+
+        const reqBody = {
+          model: selectedModel,
+          messages: conversation,
+          options: {
+            num_predict: 250,
+            temperature: 0.25
+          },
+          stream: false
+        }
 
         let response: Response | null = null
         try {
           response = await fetch('/ollama/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model: selectedModel,
-              messages: conversation,
-              stream: false
-            })
+            body: JSON.stringify(reqBody)
           })
         } catch {
           response = await fetch('http://127.0.0.1:11434/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model: selectedModel,
-              messages: conversation,
-              stream: false
-            })
+            body: JSON.stringify(reqBody)
           })
         }
 
