@@ -59,18 +59,18 @@ The platform integrates fine-tuned Convolutional Neural Networks (**MobileNetV2*
 
 ## 🌟 Comprehensive Website & System Features
 
-The web platform is structured into **6 specialized interactive modules (Tabs)** designed for field veterinarians, animal husbandry officers, dairy farmers, and academic researchers:
+The web platform is structured into **5 specialized interactive modules (Tabs)** designed for field veterinarians, animal husbandry officers, dairy farmers, and academic researchers:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                        BOVINE LSD AI DIAGNOSTIC & EPIDEMIC PLATFORM                    │
-├───────────────┬────────────────┬───────────────┬───────────────┬───────────────┬───────┤
-│ 🔬 Tab 1:     │ 🤖 Tab 2:      │ 🗺️ Tab 3:     │ 🏥 Tab 4:     │ 📊 Tab 5:     │ 📚    │
-│ Interactive   │ Dr. Bovine AI  │ GIS Outbreak  │ Nearest Vet   │ Model         │ Papers│
-│ Diagnosis,    │ Chatbot &      │ Surveillance  │ Hospitals &   │ Benchmarks &  │ & Ref.│
-│ Offline Edge  │ Chart Studio   │ Map & KPIs    │ 1962 Locator  │ Compression   │ Docs  │
-│ & Grad-CAM    │                │               │               │               │       │
-└───────────────┴────────────────┴───────────────┴───────────────┴───────────────┴───────┘
+├───────────────┬───────────────┬───────────────┬───────────────┬────────────────────────┤
+│ 🔬 Tab 1:     │ 🗺️ Tab 2:     │ 🏥 Tab 3:     │ 📊 Tab 4:     │ 📚 Tab 5:              │
+│ Interactive   │ GIS Outbreak  │ Nearest Vet   │ Model         │ Research               │
+│ Diagnosis,    │ Surveillance  │ Hospitals &   │ Benchmarks &  │ Papers &               │
+│ Offline Edge  │ Map & KPIs    │ 1962 Locator  │ Compression   │ Reference Docs         │
+│ & Grad-CAM    │               │               │               │                        │
+└───────────────┴───────────────┴───────────────┴───────────────┴────────────────────────┘
 ```
 
 ---
@@ -145,48 +145,11 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 
 ---
 
-### 🤖 Tab 2: Dr. Bovine AI Veterinary Chatbot & Interactive Chart Studio
 
-- **Trilingual Conversational Assistant:**
-  - Native communication in **English**, **ಕನ್ನಡ (Kannada)**, and **हिन्दी (Hindi)**.
-  - Answers complex questions on symptoms, viral incubation periods, Neethling strain goat pox vaccinations, secondary bacterial prevention, quarantine measures, and **offline mobile edge deployment**.
-- **⚡ Split-Screen Layout (AI Chatbot on Left + Compact Chart Box on Right):**
-  - **Left Section (60%):** Houses the conversational veterinary assistant, quick knowledge pills (`Symptoms`, `Transmission`, `Treatment`, `AI Models`, `1962 Helpline`), bounded scrollable message container (460px height), and chat input.
-  - **Right Section (40%):** Features a dedicated **Interactive Chart Box** that displays live Plotly figures synchronized with the chat conversation, including a 9-chart dropdown selector, instant switch pills, and edge benchmark telemetry.
-- **Interactive Chart Box & Chart Studio:**
-  - Dynamically renders interactive Plotly figures in the right-side Chart Box or full-width Studio:
-    1. 📊 *CNN Architectures Benchmark Comparison*
-    2. 📉 *Training & Test Cross-Entropy Loss Convergence*
-    3. 🥧 *LSD Mechanical Transmission Vectors Breakdown (Stomoxys calcitrans, Aedes, Ticks)*
-    4. 🔵 *Accuracy vs. Parameter Efficiency Frontier*
-    5. 🗺️ *GIS Cattle Disease Outbreak Hotspots Map*
-    6. ⚡ *Mobile Edge Model Compression & Latency Frontier (Offline TFLite / ONNX)*
-    7. 🩺 *FAO / WOAH Clinical Severity & Quarantine Matrix (Stage 1 to 3)*
-    8. 🔬 *FAO / WOAH Bovine Dermatological Differential Biomarker Radar*
-    9. 🐄 *FAO / WOAH 30-Day Herd Outbreak Projection Curve (Mitigated vs Unmitigated)*
-- **🩺 Interactive 5-Question Clinical Triage Calculator:**
-  - Farmers and vets answer 5 standard clinical questions (High fever >104°F, Circumscribed cutaneous nodules, Swollen prescapular lymph nodes, Lacrimation & salivation, Sudden drop in milk yield).
-  - Computes a weighted **Clinical Triage Risk Score** (`Low`, `Moderate`, `Severe Alert`) with actionable emergency advice.
-- **💬 Standalone Offline LSD Information Assistant (`chatbot.py`):**
-  - **Module 2: 100% Offline Retrieval Assistant:** Powered by a deterministic offline veterinary knowledge base requiring zero OpenAI/cloud API keys.
-  - Answers core questions on:
-    - **What is LSD:** Etiology, Capripoxvirus taxonomy, systemic impacts.
-    - **Clinical Symptoms:** Pyrexia (>40°C), firm cutaneous nodules (2-5cm), lymphadenopathy, milk drop.
-    - **Transmission & Vectors:** Stable flies (*Stomoxys*), mosquitoes (*Aedes*), ticks, shared needles.
-    - **Prevention & Biosecurity:** Quarantine cordons, pyrethroid vector sprays, shed hygiene.
-    - **Vaccination Protocols:** Homologous *Lumpi-ProVacInd* / Neethling strain vs. heterologous Goat Pox vaccine.
-    - **AI Detection System:** Explains MobileNetV2 architecture, 94.16% test accuracy, Grad-CAM heatmaps, and INT8 edge quantization.
-    - **Supportive Care & Helplines:** NSAIDs, wound dressing, national 24x7 emergency helpline **1962**.
-  - **Step 6: Future Roadmap & Improvements:**
-    1. *Local Quantized Small Language Models (SLMs):* Run Llama-3.2-1B-Instruct or Gemma-2-2B offline via ONNX Runtime GenAI for natural language dialogue.
-    2. *Offline Vector RAG:* Local ChromaDB / FAISS indexed with FAO, WOAH, and ICAR field manuals.
-    3. *Multilingual Speech Recognition:* Whisper + Piper offline voice pipeline for regional farmers.
-    4. *Unified Image-to-Chat Triage:* Ingest cattle lesion images directly inside the conversational feed for real-time Grad-CAM discussion.
-    5. *Offline Telemetry Sync:* Local SQLite queue syncing with district veterinary polyclinics upon reconnecting.
 
 ---
 
-### 🗺️ Tab 3: GIS Outbreak Surveillance & Epidemic Tracking (`gis_outbreak.py`)
+### 🗺️ Tab 2: GIS Outbreak Surveillance & Epidemic Tracking (`gis_outbreak.py`)
 
 - **Interactive Geo-Spatial Mapping:**
   - Real-time epidemiological telemetry across Karnataka dairy belts (Haveri, Dharwad, Belagavi, Mysuru, Shivamogga, Ballari, etc.) and national transmission corridors (Gujarat, Rajasthan, Maharashtra, Punjab).
@@ -204,7 +167,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 
 ---
 
-### 🏥 Tab 4: Nearest Veterinary Hospitals & Emergency Locator (`vet_hospitals.py`)
+### 🏥 Tab 3: Nearest Veterinary Hospitals & Emergency Locator (`vet_hospitals.py`)
 
 - **GPS & Telemetry-Powered Facility Locator:**
   - Preloaded with premier veterinary hospitals, district polyclinics, and university research clinics across Karnataka (Haveri, Dharwad, Belagavi, Mysuru, Shivamogga, KVAFSU Hebbal Bengaluru) and inter-state corridors.
@@ -221,7 +184,7 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 
 ---
 
-### 📊 Tab 5: Model Benchmarks & Edge Compression Analysis
+### 📊 Tab 4: Model Benchmarks & Edge Compression Analysis
 
 - **CNN Architectures Benchmark:**
   - Rigorous comparative analysis of **6 leading Convolutional Neural Network architectures** fine-tuned on clinical LSD datasets.
@@ -238,13 +201,31 @@ The web platform is structured into **6 specialized interactive modules (Tabs)**
 
 ---
 
-### 📚 Tab 6: Scientific Literature & Reference Context
+### 📚 Tab 5: Scientific Literature & Reference Context
 
 - Interactive repository of foundational research papers, clinical citations, and epidemiological methodology:
   - CFSPH Iowa State University Clinical Image Archives.
   - Kumar & Shastri Mendeley LSD Dataset (2022).
   - Afshari Safavi machine learning geospatial forecasting study (*Trop Anim Health Prod*, 2022).
   - Shah et al. deep learning benchmark literature.
+
+---
+
+### 💬 Standalone Module 2: Offline LSD Information Assistant (`chatbot.py`)
+
+- **100% Offline Retrieval Assistant:** Powered by a deterministic offline veterinary knowledge base requiring zero OpenAI/cloud API keys.
+- **Standalone Execution:** Run independently on any machine or field device:
+  ```bash
+  streamlit run chatbot.py
+  ```
+- **Knowledge Base Coverage:**
+  - **What is LSD:** Etiology, Capripoxvirus taxonomy, systemic impacts.
+  - **Clinical Symptoms:** Pyrexia (>40°C), firm cutaneous nodules (2-5cm), lymphadenopathy, milk drop.
+  - **Transmission & Vectors:** Stable flies (*Stomoxys*), mosquitoes (*Aedes*), ticks, shared needles.
+  - **Prevention & Biosecurity:** Quarantine cordons, pyrethroid vector sprays, shed hygiene.
+  - **Vaccination Protocols:** Homologous *Lumpi-ProVacInd* / Neethling strain vs. heterologous Goat Pox vaccine.
+  - **AI Detection System:** Explains MobileNetV2 architecture, 94.16% test accuracy, Grad-CAM heatmaps, and INT8 edge quantization.
+  - **Supportive Care & Helplines:** NSAIDs, wound dressing, national 24x7 emergency helpline **1962**.
 
 ---
 
