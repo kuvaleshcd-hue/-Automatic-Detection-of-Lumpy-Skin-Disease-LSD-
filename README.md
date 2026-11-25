@@ -15,7 +15,7 @@
 
 An end-to-end deep learning diagnostic suite, epidemiological surveillance system, and interactive web platform for the automatic detection, explainable clinical triage, and geo-spatial tracking of **Lumpy Skin Disease (LSD)** in cattle (*Bos taurus* / *Bos indicus*).
 
-The platform integrates fine-tuned Convolutional Neural Networks (**MobileNetV2** reaching **94.16% diagnostic accuracy**), **Offline Edge AI Model Compression (TensorFlow Lite INT8 Quantization down to 2.73 MB & ONNX Runtime)**, **Grad-CAM visual heatmaps (Explainable AI)**, automated **PDF Clinical Diagnostic Reports**, a trilingual **Dr. Bovine AI Chatbot & Chart Studio**, a live **GIS Outbreak Surveillance Heatmap**, a GPS-powered **Nearest Veterinary Hospital Locator**, and a modern **React 18 + Vite dashboard**.
+The platform integrates fine-tuned Convolutional Neural Networks (**MobileNetV2** reaching **94.16% diagnostic accuracy**), **Offline Edge AI Model Compression (TensorFlow Lite INT8 Quantization down to 2.73 MB & ONNX Runtime)**, **Grad-CAM visual heatmaps (Explainable AI)**, automated **PDF Clinical Diagnostic Reports**, a trilingual **Dr. Bovine AI Chatbot & Chart Studio**, a live **GIS Outbreak Surveillance Heatmap**, a GPS-powered **Nearest Veterinary Hospital Locator**, and a modern **React 18 + Vite dashboard. 
 
 ---
 
