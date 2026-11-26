@@ -19,7 +19,7 @@ The platform integrates fine-tuned Convolutional Neural Networks (**MobileNetV2*
 
 ---
 
-## 🏗️ End-to-End System Architecture
+## 🏗️ End-to-End System Architecture..
 
 ```
                                   [ Cattle Dermis Image Input ]
