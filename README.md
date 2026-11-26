@@ -11,7 +11,7 @@
 [![ReportLab](https://img.shields.io/badge/ReportLab-PDF%20Certificates-D13838?style=flat&logo=adobeacrobatreader&logoColor=white)](https://www.reportlab.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-![LSD Cover](assets/Lumpy-Skin-Disease.jpg)
+![LSD Cover](assets/Lumpy-Skin-Disease.jpg). 
 
 An end-to-end deep learning diagnostic suite, epidemiological surveillance system, and interactive web platform for the automatic detection, explainable clinical triage, and geo-spatial tracking of **Lumpy Skin Disease (LSD)** in cattle (*Bos taurus* / *Bos indicus*).
 
