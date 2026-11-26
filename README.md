@@ -149,7 +149,7 @@ The web platform is structured into **5 specialized interactive modules (Tabs)**
 
 ---
 
-### 🗺️ Tab 2: GIS Outbreak Surveillance & Epidemic Tracking (`gis_outbreak.py`)
+### 🗺️ Tab 2: GIS Outbreak Surveillance & Epidemic Tracking (`gis_outbreak.py`)..
 
 - **Interactive Geo-Spatial Mapping:**
   - Real-time epidemiological telemetry across Karnataka dairy belts (Haveri, Dharwad, Belagavi, Mysuru, Shivamogga, Ballari, etc.) and national transmission corridors (Gujarat, Rajasthan, Maharashtra, Punjab).
