@@ -75,7 +75,7 @@ The web platform is structured into **5 specialized interactive modules (Tabs)**
 
 ---
 
-### 🔬 Tab 1: Interactive Diagnosis, Explainable AI & Offline Field Engine
+### 🔬 Tab 1: Interactive Diagnosis, Explainable AI & Offline Field Engine..
 
 - **Dual Image Input Modes:**
   - 📁 **Direct Image Upload:** Upload high-resolution photographs (`.jpg`, `.jpeg`, `.png`, `.webp`) of cattle dermis lesions.
