@@ -1,9 +1,11 @@
 .venv/
 __pycache__/
 *.pyc
-.streamlit/
+.streamlit/secrets.toml
 .DS_Store
 *.swp
 test_user_cow*.jpg
 frontend/node_modules/
 frontend/dist/
+frontend/.env
+frontend/.env.local

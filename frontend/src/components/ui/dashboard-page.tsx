@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, Send, Bot, Sparkles, BarChart2, PieChart, Activity, RefreshCw, Mic, MicOff, Plus } from 'lucide-react'
+import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, Send, Bot, Sparkles, BarChart2, PieChart, Activity, RefreshCw, Mic, MicOff, Plus, Settings2 } from 'lucide-react'
+import { getEnvStreamlitUrl, getStreamlitEmbedUrl, getStreamlitUrl, isLocalHost, saveStreamlitUrl } from '@/config'
 
 type Language = 'en' | 'kn' | 'hi'
 
@@ -34,6 +35,25 @@ export function DashboardPage() {
   const [ollamaModels, setOllamaModels] = useState<string[]>([])
   const [selectedModel, setSelectedModel] = useState<string>('llama3.2:latest')
 
+  // Streamlit backend URL resolution (VITE_STREAMLIT_URL in prod, localhost:8501 locally)
+  const [streamlitUrl, setStreamlitUrl] = useState<string>(() => getStreamlitUrl())
+  const [streamlitInput, setStreamlitInput] = useState<string>(() => getStreamlitUrl())
+  const [editingBackend, setEditingBackend] = useState(false)
+  const envStreamlitConfigured = Boolean(getEnvStreamlitUrl())
+  const streamlitEmbedUrl = getStreamlitEmbedUrl(streamlitUrl)
+
+  const handleSaveStreamlitUrl = (e: React.FormEvent) => {
+    e.preventDefault()
+    const cleaned = streamlitInput.trim()
+    if (!cleaned || (!cleaned.startsWith('https://') && !cleaned.startsWith('http://'))) {
+      return
+    }
+    const saved = saveStreamlitUrl(cleaned)
+    setStreamlitUrl(saved)
+    setStreamlitInput(saved)
+    setEditingBackend(false)
+  }
+
   useEffect(() => {
     const raw = localStorage.getItem('auth_user')
     if (raw) {
@@ -47,18 +67,32 @@ export function DashboardPage() {
     }
   }, [])
 
-  // Discover local Ollama models on mount
+  // Discover local Ollama models on mount (only in local/HTTP environments)
   const checkOllama = async () => {
+    if (!import.meta.env.DEV && !isLocalHost() && window.location.protocol === 'https:') {
+      setOllamaStatus('offline')
+      return
+    }
     setOllamaStatus('checking')
     try {
       let res: Response | null = null
-      try {
-        res = await fetch('/ollama/api/tags')
-      } catch {
+      if (import.meta.env.DEV) {
+        try {
+          res = await fetch('/ollama/api/tags')
+        } catch {
+          res = null
+        }
+      }
+      if (!res || !res.ok) {
         res = await fetch('http://127.0.0.1:11434/api/tags')
       }
 
       if (res && res.ok) {
+        const contentType = res.headers.get('content-type') || ''
+        if (!contentType.includes('application/json')) {
+          setOllamaStatus('offline')
+          return
+        }
         const data = await res.json()
         const models = (data.models || []).map((m: any) => m.name)
         if (models.length > 0) {
@@ -275,13 +309,18 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
         }
 
         let response: Response | null = null
-        try {
-          response = await fetch('/ollama/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(reqBody)
-          })
-        } catch {
+        if (import.meta.env.DEV) {
+          try {
+            response = await fetch('/ollama/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(reqBody)
+            })
+          } catch {
+            response = null
+          }
+        }
+        if (!response || !response.ok) {
           response = await fetch('http://127.0.0.1:11434/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -392,12 +431,27 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
           <span className="text-slate-400 hidden md:inline">
             Logged in as: <strong className="text-slate-200">{user?.name || user?.email || 'Kuvalesh CD'}</strong>
           </span>
-          <a
-            href="http://localhost:8501"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-medium transition"
-          >
-            Direct Window <ExternalLink className="w-3 h-3" />
-          </a>
+          {!envStreamlitConfigured && streamlitUrl && (
+            <button
+              type="button"
+              onClick={() => setEditingBackend(!editingBackend)}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
+              title="Configure Streamlit Backend URL"
+            >
+              <Settings2 className="w-3 h-3" />
+              <span className="hidden sm:inline">Backend URL</span>
+            </button>
+          )}
+          {streamlitUrl && (
+            <a
+              href={streamlitUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-medium transition"
+            >
+              Direct Window <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
           <button
             onClick={handleLogout}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition cursor-pointer"
@@ -408,14 +462,59 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
         </div>
       </div>
 
-      {/* Embedded Streamlit Application */}
+      {/* Embedded Streamlit Application or Backend URL Setup */}
       <div className="flex-1 w-full h-[calc(100vh-2.5rem)] relative">
-        <iframe
-          src="http://localhost:8501/?embed=true"
-          title="Lumpy Skin Disease Detection"
-          className="w-full h-full border-0"
-          allow="camera; microphone; clipboard-write; display-capture"
-        />
+        {streamlitEmbedUrl && !editingBackend ? (
+          <iframe
+            src={streamlitEmbedUrl}
+            title="Lumpy Skin Disease Detection"
+            className="w-full h-full border-0"
+            allow="camera; microphone; clipboard-write; display-capture"
+          />
+        ) : (
+          <div className="h-full w-full flex items-center justify-center bg-slate-50 p-6">
+            <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+              <div className="flex items-center gap-2 text-blue-700 font-bold text-base">
+                <Settings2 className="w-5 h-5" />
+                <span>Connect Streamlit Diagnostic Engine</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Enter your deployed Streamlit Community Cloud URL (for example{' '}
+                <code className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800">
+                  https://your-app.streamlit.app
+                </code>
+                ), or set <code className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800">VITE_STREAMLIT_URL</code> in Vercel Environment Variables and redeploy.
+              </p>
+              <form onSubmit={handleSaveStreamlitUrl} className="space-y-3">
+                <input
+                  type="url"
+                  required
+                  value={streamlitInput}
+                  onChange={(e) => setStreamlitInput(e.target.value)}
+                  placeholder="https://your-app.streamlit.app"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                />
+                <div className="flex items-center gap-2">
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer"
+                  >
+                    Connect Backend
+                  </button>
+                  {streamlitUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingBackend(false)}
+                      className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Floating Chatbot Bubble Trigger in Bottom-Right Corner */}

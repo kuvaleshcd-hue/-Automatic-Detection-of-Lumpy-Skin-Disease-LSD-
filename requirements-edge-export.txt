@@ -1,0 +1,4 @@
+# Optional model export dependencies used only by edge_converter.py
+# (Kept separate from requirements.txt so cloud builds do not hit tf2onnx/protobuf conflicts)
+onnx>=1.15.0
+tf2onnx @ git+https://github.com/onnx/tensorflow-onnx.git

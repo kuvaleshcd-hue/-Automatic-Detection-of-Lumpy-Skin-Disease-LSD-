@@ -207,7 +207,7 @@ I18N = {
         "btn_chart_loss": "📉 Model Loss Curve",
         "btn_chart_eff": "⚡ Efficiency Frontier",
         "session_label": "👤 Authenticated Session",
-        "switch_account": "🔒 Auth Portal / Sign In (Port 5173)",
+        "switch_account": "🔒 Auth Portal / Sign In",
         "gradcam_header": "🔥 Explainable AI (XAI): Grad-CAM Lesion Activation Map",
         "gradcam_desc": "Visualizes the deep neural network's visual attention (Grad-CAM) to verify which cutaneous nodules and dermis regions determined the clinical diagnosis.",
         "gradcam_original": "1. Original Cattle Image",
@@ -387,7 +387,7 @@ I18N = {
         "btn_chart_loss": "📉 ನಷ್ಟ (Loss) ಗ್ರಾಫ್",
         "btn_chart_eff": "⚡ ದಕ್ಷತೆ ನಕ್ಷೆ",
         "session_label": "👤 ದೃಢೀಕರಿಸಿದ ಬಳಕೆದಾರ",
-        "switch_account": "🔒 ಲಾಗಿನ್ ಪೋರ್ಟಲ್ (Port 5173)",
+        "switch_account": "🔒 ಲಾಗಿನ್ ಪೋರ್ಟಲ್",
         "gradcam_header": "🔥 ವಿವರಿಸಬಹುದಾದ AI: Grad-CAM ಗಾಯಗಳ ಶಾಖ ನಕ್ಷೆ",
         "gradcam_desc": "AI ಮಾದರಿಯು ರೋಗನಿರ್ಣಯ ಮಾಡಲು ಚರ್ಮದ ಯಾವ ಗಂಟುಗಳು ಮತ್ತು ಭಾಗಗಳನ್ನು ಗಮನಿಸಿದೆ ಎಂಬುದನ್ನು ತೋರಿಸುವ ದೃಶ್ಯ ವಿಶ್ಲೇಷಣೆ (Grad-CAM).",
         "gradcam_original": "1. ಮೂಲ ಹಸುವಿನ ಚಿತ್ರ",
@@ -567,7 +567,7 @@ I18N = {
         "btn_chart_loss": "📉 लॉस कर्व",
         "btn_chart_eff": "⚡ दक्षता चार्ट",
         "session_label": "👤 सत्यापित उपयोगकर्ता",
-        "switch_account": "🔒 लॉगिन पोर्टल (Port 5173)",
+        "switch_account": "🔒 लॉगिन पोर्टल",
         "gradcam_header": "🔥 एक्सप्लेनेबल AI: Grad-CAM घाव पहचान हीटमैप",
         "gradcam_desc": "यह विज़ुअलाइज़ेशन (Grad-CAM) दिखाता है कि AI मॉडल ने त्वचा की किन गांठों और हिस्सों पर ध्यान केंद्रित करके यह क्लिनिकल निदान किया है।",
         "gradcam_original": "1. मूल मवेशी छवि",
@@ -688,6 +688,39 @@ I18N = {
     }
 }
 
+def _resolve_frontend_url() -> str | None:
+    """Resolves the React portal URL from env/secrets, or localhost only when running locally."""
+    env_url = os.environ.get("FRONTEND_URL", "").strip()
+    if env_url:
+        return env_url.rstrip("/")
+    try:
+        secret_url = st.secrets.get("FRONTEND_URL", "")
+        if isinstance(secret_url, str) and secret_url.strip():
+            return secret_url.strip().rstrip("/")
+    except Exception:
+        pass
+    try:
+        host = st.context.headers.get("Host", "")
+        if "localhost" in host or "127.0.0.1" in host:
+            return "http://localhost:5173"
+    except Exception:
+        pass
+    return None
+
+
+def _is_embedded_view() -> bool:
+    """Returns True when rendered inside the React dashboard iframe (?embed=true)."""
+    if st.query_params.get("embed"):
+        return True
+    try:
+        return bool(st.context.is_embedded)
+    except Exception:
+        return False
+
+
+is_embedded_view = _is_embedded_view()
+frontend_portal_url = None if is_embedded_view else _resolve_frontend_url()
+
 # Sidebar: Language Selection at the very top
 with st.sidebar:
     selected_lang = st.selectbox(
@@ -696,13 +729,14 @@ with st.sidebar:
         index=0
     )
     t = I18N[selected_lang]
-    
-    st.markdown(f"""
-    <div style="padding: 8px 12px; background: #F1F5F9; border-radius: 8px; margin-bottom: 12px; border: 1px solid #CBD5E1;">
-        <span style="font-size: 0.8rem; color: #475569;">{t['session_label']}</span><br/>
-        <a href="http://localhost:5173" target="_self" style="font-size: 0.8rem; color: #2563EB; text-decoration: none; font-weight: 600;">{t['switch_account']}</a>
-    </div>
-    """, unsafe_allow_html=True)
+
+    if frontend_portal_url:
+        st.markdown(f"""
+        <div style="padding: 8px 12px; background: #F1F5F9; border-radius: 8px; margin-bottom: 12px; border: 1px solid #CBD5E1;">
+            <span style="font-size: 0.8rem; color: #475569;">{t['session_label']}</span><br/>
+            <a href="{frontend_portal_url}" target="_self" style="font-size: 0.8rem; color: #2563EB; text-decoration: none; font-weight: 600;">{t['switch_account']}</a>
+        </div>
+        """, unsafe_allow_html=True)
 
     if os.path.exists("assets/Lumpy-Skin-Disease.jpg"):
         st.image("assets/Lumpy-Skin-Disease.jpg", caption=t['sidebar_title'])
@@ -1869,6 +1903,6 @@ st.markdown("---")
 st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detection Of Lumpy Skin Disease Using Deep Learning Techniques | Multilingual AI Platform (English • ಕನ್ನಡ • हिन्दी)</center>", unsafe_allow_html=True)
 
 # ----------------- FLOATING DR. BOVINE AI CHATBOT (OLLAMA) IN BOTTOM-RIGHT CORNER -----------------
-if not st.query_params.get("embed"):
+if not is_embedded_view:
     render_floating_corner_chatbot(key_prefix="floating_corner_app", lang=t["lang_code"])
 

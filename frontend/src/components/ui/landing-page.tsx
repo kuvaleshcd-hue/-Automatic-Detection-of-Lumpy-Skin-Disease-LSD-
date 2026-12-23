@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getStreamlitUrl } from '@/config'
 import {
   Activity,
   Award,
@@ -22,6 +23,7 @@ import {
 
 export function LandingPage() {
   const [activeTab, setActiveTab] = useState<'overview' | 'benchmarks' | 'architecture' | 'innovations'>('overview')
+  const streamlitUrl = getStreamlitUrl()
 
   const benchmarks = [
     {
@@ -148,14 +150,16 @@ export function LandingPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <a
-              href="http://localhost:8501"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:border-slate-400 text-xs font-semibold text-slate-700 bg-white shadow-sm hover:bg-slate-50 transition"
-            >
-              Direct Streamlit (8501) <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-            </a>
+            {streamlitUrl && (
+              <a
+                href={streamlitUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:border-slate-400 text-xs font-semibold text-slate-700 bg-white shadow-sm hover:bg-slate-50 transition"
+              >
+                Direct Streamlit <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+              </a>
+            )}
 
             <Link
               to="/dashboard"
@@ -557,17 +561,19 @@ export function LandingPage() {
               to="/dashboard"
               className="px-6 py-3.5 rounded-xl bg-white text-blue-700 font-extrabold text-sm shadow-xl hover:bg-blue-50 transition transform hover:-translate-y-0.5 cursor-pointer"
             >
-              Open Live Dashboard (Port 5173)
+              Open Live Dashboard
             </Link>
 
-            <a
-              href="http://localhost:8501"
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3.5 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-white border border-white/20 font-bold text-sm transition"
-            >
-              Direct Streamlit Engine (Port 8501) ↗
-            </a>
+            {streamlitUrl && (
+              <a
+                href={streamlitUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-6 py-3.5 rounded-xl bg-blue-900/60 hover:bg-blue-900 text-white border border-white/20 font-bold text-sm transition"
+              >
+                Direct Streamlit Engine ↗
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -600,7 +606,9 @@ export function LandingPage() {
               <h4 className="font-bold text-slate-800 mb-2">Quick Navigation</h4>
               <div className="flex flex-col space-y-1.5 font-medium text-slate-600">
                 <Link to="/dashboard" className="hover:text-blue-600">→ Live Diagnostic Dashboard</Link>
-                <a href="http://localhost:8501" target="_blank" rel="noreferrer" className="hover:text-blue-600">→ Direct Streamlit App</a>
+                {streamlitUrl && (
+                  <a href={streamlitUrl} target="_blank" rel="noreferrer" className="hover:text-blue-600">→ Direct Streamlit App</a>
+                )}
                 <Link to="/login" className="hover:text-blue-600">→ Authentication & Security Portal</Link>
                 <a href="https://github.com/kuvaleshcd-hue/-Automatic-Detection-of-Lumpy-Skin-Disease-LSD-" target="_blank" rel="noreferrer" className="hover:text-blue-600">→ GitHub Source Repository ↗</a>
               </div>
