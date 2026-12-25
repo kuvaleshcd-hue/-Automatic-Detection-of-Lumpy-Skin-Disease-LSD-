@@ -3,8 +3,8 @@
 Offline Bovine (Cow-Only) Species Validator for Lumpy Skin Disease (LSD) Detection.
 Prevents false predictions on human portraits, other animal species (dogs, cats, goats,
 sheep, horses, pigs, birds, buffaloes, wildlife), or inanimate objects/scenes.
-Runs 100% offline using a quantized/FP16 MobileCLIP-S0 ONNX vision encoder and
-precomputed normalized class text embeddings.
+Runs 100% offline using TensorFlow Lite (MobileCLIP-S0 Vision FP16, no onnxruntime required)
+and precomputed normalized class text embeddings.
 """
 
 import os
@@ -17,6 +17,7 @@ os.environ["ORT_LOG_LEVEL"] = "3"
 import numpy as np
 from PIL import Image
 
+VISION_TFLITE_PATH = "models_weights/species_gate_vision.tflite"
 VISION_ONNX_PATH = "models_weights/species_gate_vision.onnx"
 EMBEDDINGS_NPZ_PATH = "models_weights/species_gate_embeddings.npz"
 FALLBACK_IMAGENET_H5 = "models_weights/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224.h5"
@@ -98,7 +99,8 @@ SPECIES_LABELS = {
     },
 }
 
-_VISION_SESSION = None
+_TFLITE_INTERPRETER = None
+_ONNX_SESSION = None
 _EMBED_DATA = None
 _FALLBACK_IMAGENET = None
 
@@ -116,9 +118,9 @@ def _load_pil_image(image_input) -> Image.Image:
     raise ValueError(f"Unsupported image input type: {type(image_input)}")
 
 
-def _preprocess_two_view(img: Image.Image) -> np.ndarray:
+def _preprocess_two_view_nhwc(img: Image.Image) -> np.ndarray:
     """
-    Produces a 2-view batch [center_crop_256, aspect_padded_256] in NCHW float32 [0, 1],
+    Produces a 2-view batch [center_crop_256, aspect_padded_256] in NHWC float32 [0, 1],
     matching MobileCLIP-S0 preprocessing while handling wide/off-center cattle photos.
     """
     w, h = img.size
@@ -138,35 +140,89 @@ def _preprocess_two_view(img: Image.Image) -> np.ndarray:
     canvas = Image.new("RGB", (256, 256), (128, 128, 128))
     canvas.paste(padded_resized, ((256 - pw) // 2, (256 - ph) // 2))
 
-    arr1 = np.transpose(np.array(center_crop, dtype=np.float32) / 255.0, (2, 0, 1))
-    arr2 = np.transpose(np.array(canvas, dtype=np.float32) / 255.0, (2, 0, 1))
+    arr1 = np.array(center_crop, dtype=np.float32) / 255.0
+    arr2 = np.array(canvas, dtype=np.float32) / 255.0
     return np.stack([arr1, arr2], axis=0)
 
 
-def _get_onnx_gate():
-    """Loads and caches the ONNX vision session and precomputed class text embeddings."""
-    global _VISION_SESSION, _EMBED_DATA
-    if _VISION_SESSION is None:
-        if not os.path.exists(VISION_ONNX_PATH) or not os.path.exists(EMBEDDINGS_NPZ_PATH):
-            return None, None
-        import onnxruntime as ort
-        _VISION_SESSION = ort.InferenceSession(VISION_ONNX_PATH)
+def _get_embeddings():
+    """Loads and caches precomputed normalized text embeddings."""
+    global _EMBED_DATA
     if _EMBED_DATA is None:
+        if not os.path.exists(EMBEDDINGS_NPZ_PATH):
+            return None
         npz = np.load(EMBEDDINGS_NPZ_PATH, allow_pickle=False)
         _EMBED_DATA = (
             [str(k) for k in npz["class_keys"]],
             npz["embeddings"].astype(np.float32),
         )
-    return _VISION_SESSION, _EMBED_DATA
+    return _EMBED_DATA
+
+
+def _get_tflite_gate():
+    """Loads and caches the TFLite species-gate interpreter (no onnxruntime needed)."""
+    global _TFLITE_INTERPRETER
+    if _TFLITE_INTERPRETER is None and os.path.exists(VISION_TFLITE_PATH):
+        try:
+            import tensorflow as tf
+            interp = tf.lite.Interpreter(model_path=VISION_TFLITE_PATH)
+            interp.allocate_tensors()
+            _TFLITE_INTERPRETER = interp
+        except Exception:
+            _TFLITE_INTERPRETER = None
+    return _TFLITE_INTERPRETER
+
+
+def _get_onnx_gate():
+    """Optional ONNX Runtime gate when onnxruntime is installed and .onnx exists."""
+    global _ONNX_SESSION
+    if _ONNX_SESSION is None and os.path.exists(VISION_ONNX_PATH):
+        try:
+            import onnxruntime as ort
+            _ONNX_SESSION = ort.InferenceSession(VISION_ONNX_PATH)
+        except Exception:
+            _ONNX_SESSION = None
+    return _ONNX_SESSION
+
+
+def _encode_two_views(batch_nhwc: np.ndarray) -> tuple[np.ndarray | None, float]:
+    """Encodes the 2-view NHWC batch into L2-normalized embeddings via TFLite or ONNX."""
+    interp = _get_tflite_gate()
+    if interp is not None:
+        in_idx = interp.get_input_details()[0]["index"]
+        out_idx = interp.get_output_details()[0]["index"]
+        t0 = time.time()
+        embs = []
+        for i in range(batch_nhwc.shape[0]):
+            interp.set_tensor(in_idx, batch_nhwc[i : i + 1])
+            interp.invoke()
+            embs.append(interp.get_tensor(out_idx)[0].copy())
+        latency_ms = round((time.time() - t0) * 1000, 1)
+        return np.stack(embs, axis=0), latency_ms
+
+    session = _get_onnx_gate()
+    if session is not None:
+        batch_nchw = np.transpose(batch_nhwc, (0, 3, 1, 2))
+        in_name = session.get_inputs()[0].name
+        out_name = session.get_outputs()[0].name
+        t0 = time.time()
+        vis_embeds = session.run([out_name], {in_name: batch_nchw})[0]
+        latency_ms = round((time.time() - t0) * 1000, 1)
+        return vis_embeds, latency_ms
+
+    return None, 0.0
 
 
 def _fallback_imagenet_check(img: Image.Image) -> dict:
-    """Fallback species check using local ImageNet MobileNetV2 if ONNX gate is absent."""
+    """Fallback species check using local ImageNet MobileNetV2 if gate weights are absent."""
     global _FALLBACK_IMAGENET
     t0 = time.time()
     if _FALLBACK_IMAGENET is None and os.path.exists(FALLBACK_IMAGENET_H5):
-        from tensorflow.keras.applications.mobilenet_v2 import MobileNetV2
-        _FALLBACK_IMAGENET = MobileNetV2(weights=FALLBACK_IMAGENET_H5)
+        try:
+            from tensorflow.keras.applications.mobilenet_v2 import MobileNetV2
+            _FALLBACK_IMAGENET = MobileNetV2(weights=FALLBACK_IMAGENET_H5)
+        except Exception:
+            _FALLBACK_IMAGENET = None
 
     if _FALLBACK_IMAGENET is None:
         return {
@@ -244,18 +300,16 @@ def validate_cow_image(image_input) -> dict:
     bovine skin lesions) and rejects humans, other animal species, or invalid objects/scenes.
     """
     img = _load_pil_image(image_input)
-    session, embed_data = _get_onnx_gate()
-    if session is None or embed_data is None:
+    embed_data = _get_embeddings()
+    if embed_data is None:
+        return _fallback_imagenet_check(img)
+
+    batch_nhwc = _preprocess_two_view_nhwc(img)
+    vis_embeds, latency_ms = _encode_two_views(batch_nhwc)
+    if vis_embeds is None:
         return _fallback_imagenet_check(img)
 
     class_keys, text_embeds = embed_data
-    batch = _preprocess_two_view(img)
-
-    t0 = time.time()
-    in_name = session.get_inputs()[0].name
-    out_name = session.get_outputs()[0].name
-    vis_embeds = session.run([out_name], {in_name: batch})[0]
-    latency_ms = round((time.time() - t0) * 1000, 1)
 
     # L2-normalize per view, average, and re-normalize
     vis_embeds = vis_embeds / np.maximum(np.linalg.norm(vis_embeds, axis=-1, keepdims=True), 1e-8)
