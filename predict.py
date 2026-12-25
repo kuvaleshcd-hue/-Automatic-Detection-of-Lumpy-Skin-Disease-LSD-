@@ -168,6 +168,7 @@ def main():
     parser.add_argument("--vax-pct", type=float, default=20.0, help="Herd vaccination coverage percentage (default: 20.0%)")
     parser.add_argument("--vector-pressure", default="high", choices=["low", "moderate", "high"], help="Mechanical vector (flies/mosquitoes) pressure (default: high)")
     parser.add_argument("--outbreak-proximity", default="near", choices=["immediate", "near", "moderate", "distant"], help="Proximity to nearest active outbreak (default: near)")
+    parser.add_argument("--skip-species-check", action="store_true", help="Skip cow-only species validation check")
     args = parser.parse_args()
 
     if not os.path.exists(args.image):
@@ -179,6 +180,19 @@ def main():
     print("🐄 LUMPY SKIN DISEASE (LSD) DEEP LEARNING DETECTOR")
     print("=" * 65)
     print(f"Selected Architecture : {args.model.upper()}")
+
+    if not args.skip_species_check:
+        import species_validator
+        species_res = species_validator.validate_cow_image(args.image)
+        if not species_res["is_valid_cow"]:
+            print("Species Validation    : 🚫 INVALID PHOTO — NOT A COW")
+            print(f"Detected Category     : {species_res['detected_label_en']} ({species_res['detected_confidence']:.1f}%)")
+            print(f"Cow Match Score       : {species_res['cow_probability']:.1f}%")
+            print("-" * 65)
+            print(f"❌ {species_res['reason_en']}")
+            print("=" * 65)
+            sys.exit(2)
+        print(f"Species Validation    : 🐄 Cow / Cattle ({species_res['cow_probability']:.1f}%, {species_res['latency_ms']} ms)")
 
     if args.tflite:
         import offline_inference

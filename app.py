@@ -141,6 +141,14 @@ st.markdown("""
         font-weight: 600;
         display: inline-block;
     }
+    .status-badge-invalid {
+        background-color: #FEF3C7;
+        color: #92400E;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        display: inline-block;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -324,7 +332,15 @@ I18N = {
         "herd_metric_milk": "Projected Milk Loss",
         "herd_metric_econ": "Estimated Economic Impact",
         "herd_action_plan_title": "🛡️ 4-Phase Time-Bound Biosecurity Action Roadmap",
-        "btn_chart_herd": "🐄 Herd Outbreak Curve"
+        "btn_chart_herd": "🐄 Herd Outbreak Curve",
+        "species_checking": "Verifying bovine species (cow-only validation)...",
+        "species_invalid_badge": "🚫 INVALID PHOTO — NOT A COW",
+        "species_invalid_title": "Invalid Photo: Other Species or Non-Cow Subject Detected",
+        "species_detected_label": "Recognized Category:",
+        "species_cow_score_label": "Cow / Cattle Match Score:",
+        "species_chart_title": "Species & Subject Recognition Breakdown",
+        "species_valid_badge": "🐄 Species Verified: Cow / Cattle",
+        "species_invalid_hint": "⚠️ This diagnostic tool is strictly designed for **cows / cattle only**. The uploaded photo is not valid for Lumpy Skin Disease screening. Please upload or capture a clear photo of a cow or cattle skin."
     },
     "ಕನ್ನಡ (Kannada)": {
         "lang_code": "kn",
@@ -504,7 +520,15 @@ I18N = {
         "herd_metric_milk": "ಅಂದಾಜು ಹಾಲು ಉತ್ಪಾದನೆ ನಷ್ಟ",
         "herd_metric_econ": "ಒಟ್ಟು ಆರ್ಥಿಕ ನಷ್ಟದ ಅಂದಾಜು",
         "herd_action_plan_title": "🛡️ 4-ಹಂತಗಳ ಸಮಯಬದ್ಧ ಜೈವಿಕ ಭದ್ರತಾ ಕ್ರಿಯಾ ಮಾರ್ಗಸೂಚಿ",
-        "btn_chart_herd": "🐄 ಮಂದೆ ಸೋಂಕು ವಕ್ರರೇಖೆ"
+        "btn_chart_herd": "🐄 ಮಂದೆ ಸೋಂಕು ವಕ್ರರೇಖೆ",
+        "species_checking": "ಹಸುವಿನ ಜಾತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+        "species_invalid_badge": "🚫 ಅಮಾನ್ಯ ಫೋಟೋ — ಇದು ಹಸುವಲ್ಲ",
+        "species_invalid_title": "ಈ ಫೋಟೋ ಮಾನ್ಯವಾಗಿಲ್ಲ: ಬೇರೆ ಪ್ರಾಣಿ / ವ್ಯಕ್ತಿ ಪತ್ತೆಯಾಗಿದೆ",
+        "species_detected_label": "ಗುರುತಿಸಲಾದ ವರ್ಗ:",
+        "species_cow_score_label": "ಹಸು ಹೊಂದಾಣಿಕೆ ಅಂಕ:",
+        "species_chart_title": "ಜಾತಿ ಮತ್ತು ವಿಷಯ ಗುರುತಿಸುವಿಕೆ ವಿವರ",
+        "species_valid_badge": "🐄 ದೃಢೀಕೃತ ಜಾತಿ: ಹಸು / ಜಾನುವಾರು",
+        "species_invalid_hint": "⚠️ ಈ ರೋಗನಿರ್ಣಯ ವ್ಯವಸ್ಥೆಯು **ಕೇವಲ ಹಸುಗಳಿಗೆ ಮಾತ್ರ** ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಫೋಟೋ ಮಾನ್ಯವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಹಸುವಿನ ಸ್ಪಷ್ಟ ಫೋಟೋವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ."
     },
     "हिन्दी (Hindi)": {
         "lang_code": "hi",
@@ -684,7 +708,15 @@ I18N = {
         "herd_metric_milk": "दूध उत्पादन में संभावित कमी",
         "herd_metric_econ": "अनुमानित आर्थिक प्रभाव",
         "herd_action_plan_title": "🛡️ 4-चरणीय समयबद्ध जैव-सुरक्षा कार्य योजना",
-        "btn_chart_herd": "🐄 झुंड संक्रमण वक्र"
+        "btn_chart_herd": "🐄 झुंड संक्रमण वक्र",
+        "species_checking": "गाय प्रजाति की पुष्टि की जा रही है...",
+        "species_invalid_badge": "🚫 अमान्य फोटो — यह गाय नहीं है",
+        "species_invalid_title": "यह फोटो मान्य नहीं है: अन्य प्रजाति या गैर-गाय छवि पहचानी गई",
+        "species_detected_label": "पहचानी गई श्रेणी:",
+        "species_cow_score_label": "गाय मिलान स्कोर:",
+        "species_chart_title": "प्रजाति और छवि पहचान विवरण",
+        "species_valid_badge": "🐄 सत्यापित प्रजाति: गाय / मवेशी",
+        "species_invalid_hint": "⚠️ यह नैदानिक प्रणाली **केवल गायों / मवेशियों के लिए** बनी है। अपलोड की गई तस्वीर लंपी त्वचा रोग जांच के लिए मान्य नहीं है। कृपया गाय की स्पष्ट तस्वीर अपलोड करें।"
     }
 }
 
@@ -906,6 +938,7 @@ with tab_demo:
                 st.info("Upload an `.h5` checkpoint from a local training run to evaluate with custom model weights.")
                 custom_weights_file = st.file_uploader("Upload model .h5 checkpoint", type=["h5"], key="h5_upload")
 
+    is_valid_cow = False
     with col_results:
         st.subheader(t["diag_eval"])
 
@@ -920,154 +953,198 @@ with tab_demo:
         if input_image is None:
             st.info(t["please_select"])
         else:
-            with st.spinner(t["running_inf"]):
-                import offline_inference
-                t_inf_start = time.time()
-                is_offline = True
+            import species_validator
+            with st.spinner(t["species_checking"]):
+                species_res = species_validator.validate_cow_image(input_image)
+            is_valid_cow = species_res["is_valid_cow"]
 
-                if selected_engine == t["engine_tflite_quant"]:
-                    res = offline_inference.predict_tflite(input_image, quantized=True)
-                    is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
-                    latency_ms = res["latency_ms"]
-                    engine_label = res["engine"]
-                    engine_size_mb = res["model_size_mb"]
-                elif selected_engine == t["engine_tflite_f32"]:
-                    res = offline_inference.predict_tflite(input_image, quantized=False)
-                    is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
-                    latency_ms = res["latency_ms"]
-                    engine_label = res["engine"]
-                    engine_size_mb = res["model_size_mb"]
-                elif selected_engine == t["engine_onnx"]:
-                    res = offline_inference.predict_onnx(input_image)
-                    is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
-                    latency_ms = res["latency_ms"]
-                    engine_label = res["engine"]
-                    engine_size_mb = res["model_size_mb"]
-                else:
-                    is_offline = False
-                    trained_nn = get_deep_learning_model()
-                    if trained_nn is not None:
-                        from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
-                        img_res = input_image.convert("RGB").resize((224, 224))
-                        batch = np.expand_dims(np.array(img_res, dtype=np.float32), 0)
-                        batch = preprocess_input(batch)
-                        preds = trained_nn.predict(batch, verbose=0)[0]
-                        lsd_prob = float(preds[0])
-                        normal_prob = float(preds[1])
+            if not is_valid_cow:
+                det_label = species_res.get(f"detected_label_{t['lang_code']}", species_res["detected_label_en"])
+                det_reason = species_res.get(f"reason_{t['lang_code']}", species_res["reason_en"])
+                st.markdown(f"""
+                <div class="metric-card" style="border-left: 6px solid #D97706; background: #FFFBEB;">
+                    <span class="status-badge-invalid">{t['species_invalid_badge']}</span>
+                    <h3 style="margin-top: 10px; color: #92400E;">{t['species_invalid_title']}</h3>
+                    <p style="font-size: 1.05rem; margin-bottom: 4px; color: #78350F;">{t['species_detected_label']} <b>{det_label}</b> ({species_res['detected_confidence']:.1f}%)</p>
+                    <p style="font-size: 0.95rem; margin-bottom: 4px; color: #78350F;">{t['species_cow_score_label']} <b>{species_res['cow_probability']:.1f}%</b></p>
+                    <small style="color: #92400E;">{det_reason}</small>
+                </div>
+                """, unsafe_allow_html=True)
+
+                st.error(t["species_invalid_hint"])
+
+                breakdown_rows = species_validator.get_species_breakdown_rows(species_res, lang=t["lang_code"], top_k=5)
+                if breakdown_rows:
+                    st.markdown(f"#### {t['species_chart_title']}")
+                    sp_df = pd.DataFrame(breakdown_rows)
+                    fig_sp = px.bar(
+                        sp_df,
+                        x="Match (%)",
+                        y="Category",
+                        orientation="h",
+                        color="IsCow",
+                        color_discrete_map={True: "#10B981", False: "#F59E0B"},
+                        text="Match (%)",
+                        range_x=[0, 105]
+                    )
+                    fig_sp.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
+                    fig_sp.update_layout(
+                        height=240,
+                        margin=dict(l=10, r=20, t=10, b=10),
+                        showlegend=False,
+                        yaxis=dict(autorange="reversed")
+                    )
+                    st.plotly_chart(fig_sp, width="stretch")
+            else:
+                with st.spinner(t["running_inf"]):
+                    import offline_inference
+                    t_inf_start = time.time()
+                    is_offline = True
+
+                    if selected_engine == t["engine_tflite_quant"]:
+                        res = offline_inference.predict_tflite(input_image, quantized=True)
+                        is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
+                        latency_ms = res["latency_ms"]
+                        engine_label = res["engine"]
+                        engine_size_mb = res["model_size_mb"]
+                    elif selected_engine == t["engine_tflite_f32"]:
+                        res = offline_inference.predict_tflite(input_image, quantized=False)
+                        is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
+                        latency_ms = res["latency_ms"]
+                        engine_label = res["engine"]
+                        engine_size_mb = res["model_size_mb"]
+                    elif selected_engine == t["engine_onnx"]:
+                        res = offline_inference.predict_onnx(input_image)
+                        is_lsd, lsd_prob, normal_prob = res["is_lsd"], res["lsd_prob"], res["normal_prob"]
+                        latency_ms = res["latency_ms"]
+                        engine_label = res["engine"]
+                        engine_size_mb = res["model_size_mb"]
                     else:
-                        img_resized = input_image.convert("RGB").resize((256, 256))
-                        img_array = np.array(img_resized, dtype=np.float32) / 255.0
-                        r, g, b = img_array[:, :, 0], img_array[:, :, 1], img_array[:, :, 2]
-                        gray = 0.299 * r + 0.587 * g + 0.114 * b
-                        local_lap = np.abs(4 * gray[1:-1, 1:-1] - gray[:-2, 1:-1] - gray[2:, 1:-1] - gray[1:-1, :-2] - gray[1:-1, 2:])
-                        nodule_85th = float(np.percentile(local_lap, 85))
-                        score = nodule_85th * 4.0
-                        lsd_prob = 1.0 / (1.0 + np.exp(-10.0 * (score - 0.72)))
-                        normal_prob = 1.0 - lsd_prob
-                    latency_ms = round((time.time() - t_inf_start) * 1000, 1)
-                    engine_label = "TensorFlow / Keras (Baseline)"
-                    engine_size_mb = 22.0
+                        is_offline = False
+                        trained_nn = get_deep_learning_model()
+                        if trained_nn is not None:
+                            from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
+                            img_res = input_image.convert("RGB").resize((224, 224))
+                            batch = np.expand_dims(np.array(img_res, dtype=np.float32), 0)
+                            batch = preprocess_input(batch)
+                            preds = trained_nn.predict(batch, verbose=0)[0]
+                            lsd_prob = float(preds[0])
+                            normal_prob = float(preds[1])
+                        else:
+                            img_resized = input_image.convert("RGB").resize((256, 256))
+                            img_array = np.array(img_resized, dtype=np.float32) / 255.0
+                            r, g, b = img_array[:, :, 0], img_array[:, :, 1], img_array[:, :, 2]
+                            gray = 0.299 * r + 0.587 * g + 0.114 * b
+                            local_lap = np.abs(4 * gray[1:-1, 1:-1] - gray[:-2, 1:-1] - gray[2:, 1:-1] - gray[1:-1, :-2] - gray[1:-1, 2:])
+                            nodule_85th = float(np.percentile(local_lap, 85))
+                            score = nodule_85th * 4.0
+                            lsd_prob = 1.0 / (1.0 + np.exp(-10.0 * (score - 0.72)))
+                            normal_prob = 1.0 - lsd_prob
+                        latency_ms = round((time.time() - t_inf_start) * 1000, 1)
+                        engine_label = "TensorFlow / Keras (Baseline)"
+                        engine_size_mb = 22.0
 
-                is_lsd = lsd_prob >= 0.5
-                confidence = max(lsd_prob, normal_prob) * 100.0
+                    is_lsd = lsd_prob >= 0.5
+                    confidence = max(lsd_prob, normal_prob) * 100.0
 
-            # Result Header Card
-            if is_lsd:
-                st.markdown(f"""
-                <div class="metric-card" style="border-left: 6px solid #EF4444;">
-                    <span class="status-badge-positive">{t['lsd_detected']}</span>
-                    <h3 style="margin-top: 10px; color: #991B1B;">{t['pred_lsd']}</h3>
-                    <p style="font-size: 1.1rem; margin-bottom: 4px;">{t['conf_label']} <b>{confidence:.2f}%</b></p>
-                    <small style="color: #64748B;">{t['eval_with']}</small>
-                </div>
-                """, unsafe_allow_html=True)
-            else:
-                st.markdown(f"""
-                <div class="metric-card" style="border-left: 6px solid #10B981;">
-                    <span class="status-badge-negative">{t['normal_detected']}</span>
-                    <h3 style="margin-top: 10px; color: #166534;">{t['pred_normal']}</h3>
-                    <p style="font-size: 1.1rem; margin-bottom: 4px;">{t['conf_label']} <b>{confidence:.2f}%</b></p>
-                    <small style="color: #64748B;">{t['eval_with']}</small>
-                </div>
-                """, unsafe_allow_html=True)
+                # Result Header Card
+                if is_lsd:
+                    st.markdown(f"""
+                    <div class="metric-card" style="border-left: 6px solid #EF4444;">
+                        <span class="status-badge-positive">{t['lsd_detected']}</span>
+                        <h3 style="margin-top: 10px; color: #991B1B;">{t['pred_lsd']}</h3>
+                        <p style="font-size: 1.1rem; margin-bottom: 4px;">{t['conf_label']} <b>{confidence:.2f}%</b></p>
+                        <small style="color: #64748B;">{t['eval_with']}</small>
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.markdown(f"""
+                    <div class="metric-card" style="border-left: 6px solid #10B981;">
+                        <span class="status-badge-negative">{t['normal_detected']}</span>
+                        <h3 style="margin-top: 10px; color: #166534;">{t['pred_normal']}</h3>
+                        <p style="font-size: 1.1rem; margin-bottom: 4px;">{t['conf_label']} <b>{confidence:.2f}%</b></p>
+                        <small style="color: #64748B;">{t['eval_with']}</small>
+                    </div>
+                    """, unsafe_allow_html=True)
 
-            # Offline Telemetry Status Badge
-            if is_offline:
-                st.success(f"📶 **{t['offline_active_badge']}**\n\n• **Engine:** `{engine_label}` ({engine_size_mb} MB) • **Edge Latency:** `{latency_ms} ms` on local CPU")
-            else:
-                st.info(f"🧠 **Server / Cloud Engine:** `{engine_label}` ({engine_size_mb} MB) • **Latency:** `{latency_ms} ms`")
+                # Offline Telemetry & Species Validation Status Badge
+                species_badge_line = f"• **{t['species_valid_badge']}:** `{species_res['cow_probability']:.1f}%` (`{species_res['latency_ms']} ms`)"
+                if is_offline:
+                    st.success(f"📶 **{t['offline_active_badge']}**\n\n• **Engine:** `{engine_label}` ({engine_size_mb} MB) • **Edge Latency:** `{latency_ms} ms` on local CPU\n\n{species_badge_line}")
+                else:
+                    st.info(f"🧠 **Server / Cloud Engine:** `{engine_label}` ({engine_size_mb} MB) • **Latency:** `{latency_ms} ms`\n\n{species_badge_line}")
 
-            # Interactive Probability Distribution
-            st.markdown(f"#### {t['prob_dist']}")
-            prob_df = pd.DataFrame({
-                "Condition": [t["prob_lsd"], t["prob_normal"]],
-                "Probability (%)": [lsd_prob * 100.0, normal_prob * 100.0]
-            })
-            
-            fig = px.bar(
-                prob_df,
-                x="Condition",
-                y="Probability (%)",
-                color="Condition",
-                color_discrete_map={
-                    t["prob_lsd"]: "#EF4444",
-                    t["prob_normal"]: "#10B981"
-                },
-                text="Probability (%)",
-                range_y=[0, 100]
-            )
-            fig.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
-            fig.update_layout(height=240, margin=dict(l=20, r=20, t=20, b=20), showlegend=False)
-            st.plotly_chart(fig, width="stretch")
+                # Interactive Probability Distribution
+                st.markdown(f"#### {t['prob_dist']}")
+                prob_df = pd.DataFrame({
+                    "Condition": [t["prob_lsd"], t["prob_normal"]],
+                    "Probability (%)": [lsd_prob * 100.0, normal_prob * 100.0]
+                })
+                
+                fig = px.bar(
+                    prob_df,
+                    x="Condition",
+                    y="Probability (%)",
+                    color="Condition",
+                    color_discrete_map={
+                        t["prob_lsd"]: "#EF4444",
+                        t["prob_normal"]: "#10B981"
+                    },
+                    text="Probability (%)",
+                    range_y=[0, 100]
+                )
+                fig.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
+                fig.update_layout(height=240, margin=dict(l=20, r=20, t=20, b=20), showlegend=False)
+                st.plotly_chart(fig, width="stretch")
 
-            # Clinical Veterinary Protocols
-            st.markdown(f"#### {t['vet_protocol']}")
-            if is_lsd:
-                st.error(f"""
-                **{t['lsd_steps_title']}**
-                {t['lsd_step_1']}
-                {t['lsd_step_2']}
-                {t['lsd_step_3']}
-                {t['lsd_step_4']}
-                """)
+                # Clinical Veterinary Protocols
+                st.markdown(f"#### {t['vet_protocol']}")
+                if is_lsd:
+                    st.error(f"""
+                    **{t['lsd_steps_title']}**
+                    {t['lsd_step_1']}
+                    {t['lsd_step_2']}
+                    {t['lsd_step_3']}
+                    {t['lsd_step_4']}
+                    """)
 
-                # Immediate Hospital Quick Finder for Emergency Isolation & Inoculation
-                with st.expander(f"🏥 {t['hosp_quick_finder_title']}", expanded=True):
-                    import vet_hospitals
-                    q_col1, q_col2 = st.columns([1.5, 1])
-                    with q_col1:
-                        sel_d = st.selectbox("📍 " + t["hosp_select_district"], vet_hospitals.get_all_districts(), index=0, key="quick_hosp_dist")
-                    with q_col2:
-                        st.markdown(f"**{t['hosp_emergency_dispatch']}**")
-                        st.markdown("[📞 **Call 1962 (Toll-Free)**](tel:1962)")
+                    # Immediate Hospital Quick Finder for Emergency Isolation & Inoculation
+                    with st.expander(f"🏥 {t['hosp_quick_finder_title']}", expanded=True):
+                        import vet_hospitals
+                        q_col1, q_col2 = st.columns([1.5, 1])
+                        with q_col1:
+                            sel_d = st.selectbox("📍 " + t["hosp_select_district"], vet_hospitals.get_all_districts(), index=0, key="quick_hosp_dist")
+                        with q_col2:
+                            st.markdown(f"**{t['hosp_emergency_dispatch']}**")
+                            st.markdown("[📞 **Call 1962 (Toll-Free)**](tel:1962)")
 
-                    nearest_quick = vet_hospitals.find_nearest_hospitals(selected_district=sel_d, max_results=2)
-                    for n_h in nearest_quick:
-                        travel_t = n_h.get(f"travel_time_{t['lang_code']}", n_h["travel_time_en"])
-                        st_badge = n_h["status"].get(f"badge_{t['lang_code']}", n_h["status"]["badge_en"])
-                        badge_247 = "🚨 **24x7 EMERGENCY** | " if n_h["is_emergency_24x7"] else ""
-                        st.markdown(f"""
-                        **{n_h['name']}**  
-                        {badge_247}📍 **{n_h['distance_km']} km** ({travel_t}) | {st_badge}  
-                        🏢 *{n_h['address']}*
-                        """)
-                        qc1, qc2 = st.columns(2)
-                        with qc1:
-                            st.link_button(f"📞 {t['hosp_btn_call_now']} ({n_h['phone']})", n_h["tel_url"], type="secondary", width="stretch")
-                        with qc2:
-                            st.link_button(f"🧭 {t['hosp_btn_directions']}", n_h["gmaps_directions_url"], type="primary", width="stretch")
-                        st.markdown("---")
-                    st.caption(f"ℹ️ {t['tab_hospitals']} — Go to the dedicated tab for the full state-wide interactive GPS map.")
-            else:
-                st.success(f"""
-                **{t['normal_steps_title']}**
-                {t['normal_step_1']}
-                {t['normal_step_2']}
-                {t['normal_step_3']}
-                """)
+                        nearest_quick = vet_hospitals.find_nearest_hospitals(selected_district=sel_d, max_results=2)
+                        for n_h in nearest_quick:
+                            travel_t = n_h.get(f"travel_time_{t['lang_code']}", n_h["travel_time_en"])
+                            st_badge = n_h["status"].get(f"badge_{t['lang_code']}", n_h["status"]["badge_en"])
+                            badge_247 = "🚨 **24x7 EMERGENCY** | " if n_h["is_emergency_24x7"] else ""
+                            st.markdown(f"""
+                            **{n_h['name']}**  
+                            {badge_247}📍 **{n_h['distance_km']} km** ({travel_t}) | {st_badge}  
+                            🏢 *{n_h['address']}*
+                            """)
+                            qc1, qc2 = st.columns(2)
+                            with qc1:
+                                st.link_button(f"📞 {t['hosp_btn_call_now']} ({n_h['phone']})", n_h["tel_url"], type="secondary", width="stretch")
+                            with qc2:
+                                st.link_button(f"🧭 {t['hosp_btn_directions']}", n_h["gmaps_directions_url"], type="primary", width="stretch")
+                            st.markdown("---")
+                        st.caption(f"ℹ️ {t['tab_hospitals']} — Go to the dedicated tab for the full state-wide interactive GPS map.")
+                else:
+                    st.success(f"""
+                    **{t['normal_steps_title']}**
+                    {t['normal_step_1']}
+                    {t['normal_step_2']}
+                    {t['normal_step_3']}
+                    """)
 
     # Full-Width Explainable AI (XAI): Grad-CAM Lesion Heatmap
-    if input_image is not None:
+    if input_image is not None and is_valid_cow:
         st.markdown("---")
         st.markdown(f"### {t['gradcam_header']}")
         st.markdown(t["gradcam_desc"])
