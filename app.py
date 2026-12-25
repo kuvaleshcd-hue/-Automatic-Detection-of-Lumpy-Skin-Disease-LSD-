@@ -164,7 +164,7 @@ I18N = {
         "tab_papers": "📚 Research Papers & Clinical Context",
         "sidebar_title": "LSD Detector AI",
         "sidebar_desc": "Automatic detection and classification of **Lumpy Skin Disease (LSD)** in cattle using deep learning CNN architectures.",
-        "select_arch": "Select Model Architecture:",
+        "active_arch": "Model Architecture:",
         "bench_acc": "Benchmark Test Accuracy:",
         "bench_loss": "Test Loss:",
         "complexity": "Complexity:",
@@ -352,7 +352,7 @@ I18N = {
         "tab_papers": "📚 ಸಂಶೋಧನಾ ಪ್ರಬಂಧಗಳು ಮತ್ತು ಕ್ಲಿನಿಕಲ್ ಮಾಹಿತಿ",
         "sidebar_title": "LSD ಡಿಟೆಕ್ಟರ್ AI",
         "sidebar_desc": "ಡೀಪ್ ಲರ್ನಿಂಗ್ CNN ಆರ್ಕಿಟೆಕ್ಚರ್‌ಗಳನ್ನು ಬಳಸಿಕೊಂಡು ಜಾನುವಾರುಗಳಲ್ಲಿ **ಚರ್ಮ ಗಂಟು ರೋಗ (LSD)** ಸ್ವಯಂಚಾಲಿತ ಪತ್ತೆ ಮತ್ತು ವರ್ಗೀಕರಣ.",
-        "select_arch": "ಮಾದರಿ ಆರ್ಕಿಟೆಕ್ಚರ್ ಆಯ್ಕೆಮಾಡಿ:",
+        "active_arch": "ಮಾದರಿ ಆರ್ಕಿಟೆಕ್ಚರ್:",
         "bench_acc": "ಬೆಂಚ್‌ಮಾರ್ಕ್ ಪರೀಕ್ಷಾ ನಿಖರತೆ:",
         "bench_loss": "ಪರೀಕ್ಷಾ ನಷ್ಟ (Loss):",
         "complexity": "ಸಂಕೀರ್ಣತೆ:",
@@ -540,7 +540,7 @@ I18N = {
         "tab_papers": "📚 शोध पत्र और संदर्भ",
         "sidebar_title": "LSD डिटेक्टर AI",
         "sidebar_desc": "डीप लर्निंग सीएनएन आर्किटेक्चर का उपयोग करके मवेशियों में **लंपी त्वचा रोग (LSD)** की स्वचालित पहचान और वर्गीकरण।",
-        "select_arch": "मॉडल आर्किटेक्चर चुनें:",
+        "active_arch": "मॉडल आर्किटेक्चर:",
         "bench_acc": "बेंचमार्क परीक्षण सटीकता:",
         "bench_loss": "परीक्षण हानि (Loss):",
         "complexity": "जटिलता:",
@@ -868,16 +868,12 @@ PAPERS_DATA = [
     }
 ]
 
-# Sidebar Model Selector
+# Active Model Info (Fixed to MobileNetV2)
+selected_model_name = "MobileNetV2"
+current_model_info = next(m for m in MODEL_BENCHMARKS if m["Architecture"] == selected_model_name)
+
 with st.sidebar:
-    selected_model_name = st.selectbox(
-        t["select_arch"],
-        [m["Architecture"] for m in MODEL_BENCHMARKS],
-        index=0
-    )
-    
-    current_model_info = next(m for m in MODEL_BENCHMARKS if m["Architecture"] == selected_model_name)
-    
+    st.markdown(f"**{t['active_arch']}** `{selected_model_name}`")
     st.markdown(f"**{t['bench_acc']}** `{current_model_info['Test Accuracy']}%`")
     st.markdown(f"**{t['bench_loss']}** `{current_model_info['Test Loss']}`")
     st.markdown(f"**{t['complexity']}** `{current_model_info['Parameters']}`")
