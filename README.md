@@ -239,7 +239,7 @@ In addition to the Streamlit analytical platform, the project includes an enterp
   - *(Note: External OAuth buttons are removed for streamlined security).*
 - **Interactive Clinical Dashboard (`/dashboard`):**
   - Embeds the diagnostic engine, live camera capture preview, and real-time telemetry cards.
-  - Floating **Dr. Bovine AI Chatbot & Chart Generator** widget anchored to the bottom-right corner, powered by local **Ollama** LLMs (e.g. `llama3.2`, `llama3`) with natural language Q&A, interactive in-chat charts, model switching, and offline knowledge base fallback.
+  - Floating **Dr. Bovine AI Chatbot & Chart Generator** widget anchored to the bottom-right corner, powered by **Groq AI** (`llama-3.3-70b-versatile`, `llama-3.1-8b-instant`) with voice input/read-aloud, comprehensive cattle disease Q&A, interactive in-chat charts, model switching, and offline veterinary knowledge base fallback.
   - Production-ready Vite build configuration (`npm run build`).  
 
 ---

@@ -1975,7 +1975,7 @@ with tab_papers:
 st.markdown("---")
 st.markdown("<center style='color: #94A3B8; font-size: 0.85rem;'>Automatic Detection Of Lumpy Skin Disease Using Deep Learning Techniques | Multilingual AI Platform (English • ಕನ್ನಡ • हिन्दी)</center>", unsafe_allow_html=True)
 
-# ----------------- FLOATING DR. BOVINE AI CHATBOT (OLLAMA) IN BOTTOM-RIGHT CORNER -----------------
+# ----------------- FLOATING DR. BOVINE AI CHATBOT (GROQ AI) IN BOTTOM-RIGHT CORNER -----------------
 if not is_embedded_view:
     render_floating_corner_chatbot(key_prefix="floating_corner_app", lang=t["lang_code"])
 

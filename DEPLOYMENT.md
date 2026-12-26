@@ -51,4 +51,4 @@ This adds a link in the standalone Streamlit sidebar back to your Vercel Auth Po
 ## Notes
 
 - **Local development** continues to work seamlessly via `./run.sh` (`localhost:5173` <-> `localhost:8501`).
-- **Dr. Bovine AI Chatbot:** In cloud production, local Ollama (`127.0.0.1:11434`) is unreachable, so the chatbot automatically runs on its built-in trilingual offline veterinary knowledge base (English, Kannada, Hindi).
+- **Dr. Bovine AI Chatbot:** Connects to **Groq AI** when `GROQ_API_KEY` (or `VITE_GROQ_API_KEY`) is configured or entered in the chat widget, and automatically falls back to its built-in trilingual offline veterinary knowledge base (English, Kannada, Hindi) otherwise.

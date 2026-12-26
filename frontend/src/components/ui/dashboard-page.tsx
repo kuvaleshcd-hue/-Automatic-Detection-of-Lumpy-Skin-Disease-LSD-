@@ -1,9 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, Send, Bot, Sparkles, BarChart2, PieChart, Activity, RefreshCw, Mic, MicOff, Plus, Settings2 } from 'lucide-react'
+import { LogOut, ExternalLink, ShieldCheck, MessageSquare, X, ArrowRight, Bot, Sparkles, BarChart2, PieChart, Activity, RefreshCw, Mic, MicOff, Plus, Settings2, Volume2, VolumeX, KeyRound } from 'lucide-react'
 import { getEnvStreamlitUrl, getStreamlitEmbedUrl, getStreamlitUrl, isLocalHost, saveStreamlitUrl } from '@/config'
 
 type Language = 'en' | 'kn' | 'hi'
+
+const GROQ_DEFAULT_MODELS = [
+  'llama-3.3-70b-versatile',
+  'llama-3.1-8b-instant',
+  'openai/gpt-oss-120b',
+  'openai/gpt-oss-20b'
+]
 
 interface ChatMessage {
   id: string
@@ -11,7 +18,7 @@ interface ChatMessage {
   text: string
   time: string
   chartType?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd'
-  modelSource?: 'ollama' | 'offline_kb'
+  modelSource?: 'groq' | 'offline_kb'
 }
 
 export function DashboardPage() {
@@ -26,14 +33,76 @@ export function DashboardPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  // Speech-to-Text (Voice Recognition) state
+  // Speech-to-Text (Voice Recognition) & Text-to-Speech (Read Aloud) state
   const [isListening, setIsListening] = useState(false)
   const recognitionRef = useRef<any>(null)
+  const [autoSpeak, setAutoSpeak] = useState<boolean>(() => {
+    try { return localStorage.getItem('bovine_auto_speak') === '1' } catch { return false }
+  })
+  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null)
+  const handleSendRef = useRef<(textToSend?: string, forceChart?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd', viaVoice?: boolean) => void>(() => {})
 
-  // Local LLM (Ollama) state
-  const [ollamaStatus, setOllamaStatus] = useState<'connected' | 'checking' | 'offline'>('checking')
-  const [ollamaModels, setOllamaModels] = useState<string[]>([])
-  const [selectedModel, setSelectedModel] = useState<string>('llama3.2:latest')
+  const stopSpeaking = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel()
+    }
+    setSpeakingMsgId(null)
+  }
+
+  const speakBotReply = (rawText: string, msgId: string, speechLangOverride?: Language) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+      return
+    }
+    const clean = rawText
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[*_`#>]+/g, ' ')
+      .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (!clean) return
+
+    const targetLang = speechLangOverride || lang
+    const bcp47 = targetLang === 'kn' ? 'kn-IN' : targetLang === 'hi' ? 'hi-IN' : 'en-IN'
+    window.speechSynthesis.cancel()
+    window.setTimeout(() => {
+      const utterance = new window.SpeechSynthesisUtterance(clean)
+      utterance.lang = bcp47
+      const voices = window.speechSynthesis.getVoices() || []
+      const base = bcp47.split('-')[0]
+      const matched = voices.find((v) => v.lang.toLowerCase() === bcp47.toLowerCase()) || voices.find((v) => v.lang.toLowerCase().startsWith(base))
+      if (matched) utterance.voice = matched
+      utterance.onend = () => setSpeakingMsgId((prev) => (prev === msgId ? null : prev))
+      utterance.onerror = () => setSpeakingMsgId((prev) => (prev === msgId ? null : prev))
+      setSpeakingMsgId(msgId)
+      window.speechSynthesis.speak(utterance)
+    }, 30)
+  }
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.getVoices()
+    }
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel()
+      }
+      if (recognitionRef.current) {
+        try { recognitionRef.current.abort() } catch {}
+      }
+    }
+  }, [])
+
+  // Groq AI state
+  const [groqApiKey, setGroqApiKey] = useState<string>(() => {
+    const envKey = (import.meta.env.VITE_GROQ_API_KEY || '').trim()
+    if (envKey) return envKey
+    try { return (localStorage.getItem('groq_api_key') || '').trim() } catch { return '' }
+  })
+  const [keyDraft, setKeyDraft] = useState<string>(groqApiKey)
+  const [showKeyConfig, setShowKeyConfig] = useState<boolean>(false)
+  const [groqStatus, setGroqStatus] = useState<'connected' | 'checking' | 'offline'>('offline')
+  const [groqModels, setGroqModels] = useState<string[]>([])
+  const [selectedModel, setSelectedModel] = useState<string>('llama-3.3-70b-versatile')
 
   // Streamlit backend URL resolution (VITE_STREAMLIT_URL in prod, localhost:8501 locally)
   const [streamlitUrl, setStreamlitUrl] = useState<string>(() => getStreamlitUrl())
@@ -67,62 +136,68 @@ export function DashboardPage() {
     }
   }, [])
 
-  // Discover local Ollama models on mount (only in local/HTTP environments)
-  const checkOllama = async () => {
-    if (!import.meta.env.DEV && !isLocalHost() && window.location.protocol === 'https:') {
-      setOllamaStatus('offline')
+  // Discover active Groq chat models when an API key is configured
+  const checkGroq = async (overrideKey?: string) => {
+    const activeKey = (overrideKey !== undefined ? overrideKey : groqApiKey).trim()
+    if (!activeKey) {
+      setGroqModels([])
+      setGroqStatus('offline')
       return
     }
-    setOllamaStatus('checking')
+    setGroqStatus('checking')
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${activeKey}`,
+      Accept: 'application/json'
+    }
+    const skipTokens = ['whisper', 'playai', 'tts', 'guard', 'safeguard', 'orpheus']
     try {
       let res: Response | null = null
       if (import.meta.env.DEV) {
         try {
-          res = await fetch('/ollama/api/tags')
+          res = await fetch('/groq/openai/v1/models', { headers })
         } catch {
           res = null
         }
       }
       if (!res || !res.ok) {
-        res = await fetch('http://127.0.0.1:11434/api/tags')
+        res = await fetch('https://api.groq.com/openai/v1/models', { headers })
       }
 
       if (res && res.ok) {
-        const contentType = res.headers.get('content-type') || ''
-        if (!contentType.includes('application/json')) {
-          setOllamaStatus('offline')
-          return
-        }
         const data = await res.json()
-        const models = (data.models || []).map((m: any) => m.name)
-        if (models.length > 0) {
-          setOllamaModels(models)
-          setOllamaStatus('connected')
-          if (models.includes('llama3.2:latest')) {
-            setSelectedModel('llama3.2:latest')
-          } else if (models.includes('llama3:latest')) {
-            setSelectedModel('llama3:latest')
-          } else {
-            setSelectedModel(models[0])
-          }
-          return
-        }
+        const fetched: string[] = (data.data || [])
+          .map((m: any) => m?.id)
+          .filter((id: any): id is string => typeof id === 'string' && !skipTokens.some((tok) => id.toLowerCase().includes(tok)))
+        const merged = fetched.length > 0
+          ? [...GROQ_DEFAULT_MODELS.filter((m) => fetched.includes(m)), ...fetched.filter((m) => !GROQ_DEFAULT_MODELS.includes(m))]
+          : [...GROQ_DEFAULT_MODELS]
+        setGroqModels(merged)
+        setGroqStatus('connected')
+        setSelectedModel((prev) => (merged.includes(prev) ? prev : merged[0]))
+        return
       }
-      setOllamaStatus('offline')
+      if (res && (res.status === 401 || res.status === 403)) {
+        setGroqModels([])
+        setGroqStatus('offline')
+        return
+      }
+      setGroqModels([...GROQ_DEFAULT_MODELS])
+      setGroqStatus('connected')
     } catch {
-      setOllamaStatus('offline')
+      setGroqModels([...GROQ_DEFAULT_MODELS])
+      setGroqStatus('connected')
     }
   }
 
   useEffect(() => {
-    checkOllama()
+    checkGroq()
   }, [])
 
   useEffect(() => {
     const initialWelcome: Record<Language, string> = {
-      en: "👋 Hello! I am Dr. Bovine AI, your intelligent veterinary chatbot & chart generator powered by local Ollama. Ask me any question or request visual charts (e.g. 'Show accuracy chart', 'What are LSD symptoms?').",
-      kn: "👋 ನಮಸ್ಕಾರ! ನಾನು ಡಾ. ಬೋವೈನ್ AI, ನಿಮ್ಮ ಪಶುವೈದ್ಯಕೀಯ ಚಾಟ್‌ಬಾಟ್ ಮತ್ತು ನಕ್ಷೆ ಜನರೇಟರ್ (Ollama LLM). ನೀವು ಯಾವುದೇ ಪ್ರಶ್ನೆ ಕೇಳಬಹುದು ಅಥವಾ ನಕ್ಷೆಗಳನ್ನು ವೀಕ್ಷಿಸಬಹುದು!",
-      hi: "👋 नमस्ते! मैं डॉ. बोवाइन AI हूँ, आपका पशु चिकित्सा चैटबॉट एवं चार्ट बॉट (Ollama LLM द्वारा संचालित)। आप मुझसे कोई भी सवाल पूछ सकते हैं या चार्ट मांग सकते हैं!"
+      en: "👋 Hello! I am Dr. Bovine AI powered by Groq AI. Ask me any question about cattle diseases (LSD, FMD, Mastitis, Tick Fever, Bloat, treatments, vaccines) or request visual charts!",
+      kn: "👋 ನಮಸ್ಕಾರ! ನಾನು Groq AI ಆಧಾರಿತ ಡಾ. ಬೋವೈನ್ AI. ಹಸುಗಳ ಯಾವುದೇ ರೋಗಗಳು, ಚಿಕಿತ್ಸೆ, ಲಸಿಕೆಗಳ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ನಕ್ಷೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ!",
+      hi: "👋 नमस्ते! मैं Groq AI द्वारा संचालित डॉ. बोवाइन AI हूँ। गाय व मवेशियों के किसी भी रोग, लक्षण, इलाज या चार्ट के बारे में पूछें!"
     }
     setMessages([
       {
@@ -193,10 +268,22 @@ export function DashboardPage() {
 
       recognition.onresult = (event: any) => {
         let interimTranscript = ''
+        let finalTranscript = ''
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          interimTranscript += event.results[i][0].transcript
+          const piece = event.results[i][0]?.transcript || ''
+          if (event.results[i].isFinal) {
+            finalTranscript += piece
+          } else {
+            interimTranscript += piece
+          }
         }
-        if (interimTranscript) {
+        if (finalTranscript.trim()) {
+          const cleaned = finalTranscript.trim()
+          setInputMsg('')
+          setIsListening(false)
+          try { recognition.stop() } catch {}
+          handleSendRef.current(cleaned, undefined, true)
+        } else if (interimTranscript) {
           setInputMsg(interimTranscript)
         }
       }
@@ -217,7 +304,7 @@ export function DashboardPage() {
     }
   }
 
-  const handleSendMessage = async (textToSend?: string, forceChart?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd') => {
+  const handleSendMessage = async (textToSend?: string, forceChart?: 'models' | 'vectors' | 'loss' | 'severity' | 'herd', viaVoice: boolean = false) => {
     const query = textToSend || inputMsg
     if (!query.trim() && !forceChart) return
 
@@ -259,88 +346,93 @@ export function DashboardPage() {
     }
 
     let replyText = ""
-    let source: 'ollama' | 'offline_kb' = 'offline_kb'
+    let source: 'groq' | 'offline_kb' = 'offline_kb'
 
-    // 1. Try local Ollama LLM if connected and not manually set to offline
-    if (ollamaStatus === 'connected' && selectedModel !== 'offline') {
-      try {
-        const systemPrompt = activeLang === 'kn'
-          ? `ನೀವು ಡಾ. ಬೋವೈನ್ AI (Dr. Bovine AI), ಕರ್ನಾಟಕದ ಹೈನುಗಾರರು ಮತ್ತು ಪಶುವೈದ್ಯರಿಗಾಗಿ ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಕುರಿತ ಪರಿಣಿತ AI ಸಹಾಯಕ.
-ಕಡ್ಡಾಯ ಭಾಷಾ ನಿಯಮ: ನೀವು ಸಂಪೂರ್ಣವಾಗಿ ಶುದ್ಧ ಕನ್ನಡದಲ್ಲೇ (ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿ) ಉತ್ತರಿಸಬೇಕು. ಯಾವುದೇ ಕಾರಣಕ್ಕೂ ಇಂಗ್ಲಿಷ್ ವಾಕ್ಯಗಳನ್ನು ಬಳಸಬೇಡಿ.
-ಮುಖ್ಯ ಪಶುವೈದ್ಯಕೀಯ ಸತ್ಯಗಳು:
-- LSD ಕ್ಯಾಪ್ರಿಪಾಕ್ಸ್ ವೈರಸ್‌ನಿಂದ ಹರಡುತ್ತದೆ; ಕಚ್ಚುವ ನೊಣಗಳು (ಶೇ. 52), ಸೊಳ್ಳೆಗಳು (ಶೇ. 28), ಉಣ್ಣೆಗಳು (ಶೇ. 14) ಪ್ರಮುಖ ವಾಹಕಗಳು.
-- ಮುಖ್ಯ ಲಕ್ಷಣ: 104°F ಜ್ವರ, ಚರ್ಮದ ಮೇಲೆ 2-5 ಸೆಂ.ಮೀ ದುಂಡಗಿನ ಗಂಟುಗಳು, ಹಾಲಿನ ಇಳುವರಿ ಕುಸಿತ.
-- ಚಿಕಿತ್ಸೆ: ಸೋಂಕಿತ ಹಸುವನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ, ಜ್ವರಕ್ಕೆ ಮೆಲೋಕ್ಸಿಕಾಮ್, ಗಾಯಗಳಿಗೆ ಪೊವಿಡೋನ್ ಅಯೋಡಿನ್.
-- ಲಸಿಕೆ: ಗೋಟ್ ಪಾಕ್ಸ್ ಲಸಿಕೆ ಅಥವಾ ಲುಂಪಿ-ಪ್ರೊವ್ಯಾಕ್‌ಇಂಡ್.
-- ತುರ್ತು ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್: 1962 (ಉಚಿತ ಟೋಲ್-ಫ್ರೀ).
-ಸಂಕ್ಷಿಪ್ತವಾಗಿ, 2 ರಿಂದ 3 ಸ್ಪಷ್ಟ ಕನ್ನಡ ವಾಕ್ಯಗಳಲ್ಲಿ ಉತ್ತರಿಸಿ.`
-          : `You are Dr. Bovine AI, an expert veterinary clinical assistant and epidemiological chart specialist for cattle and bovine Lumpy Skin Disease (LSD, Capripoxvirus, Neethling strain).
-Always provide clinically accurate, structured, helpful guidance for field veterinarians and dairy farmers.
-Key clinical facts:
-- LSD is caused by Capripoxvirus and transmitted mechanically by stable flies (Stomoxys calcitrans 52%), mosquitoes (Aedes/Culex 28%), and ticks (14%).
-- Symptoms: acute high fever (>40°C), firm cutaneous nodules (2-5 cm), sitfast necrosis, enlarged prescapular lymph nodes, milk drop.
-- AI Model: MobileNetV2 with 94.16% test accuracy, compressed via INT8 quantization to 2.73 MB (5.5 ms CPU latency) for 100% offline field triage.
-- Severity stages: Grade 0 (Negative), Grade 1 Mild (<12% dermis, 21-day quarantine), Grade 2 Moderate (12-28% dermis, 28-day quarantine), Grade 3 Severe (>28% dermis, 42-day quarantine).
-- 24/7 National Emergency Livestock Ambulance: 1962 (Toll-Free).
-When the user asks for charts, acknowledge that the visual chart is rendered below your response.
-Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Keep your response concise, structured, and helpful.`
+    // 1. Query Groq AI if an API key is available and not switched to Offline KB
+    const activeGroqKey = groqApiKey.trim()
+    if (activeGroqKey && groqStatus === 'connected' && selectedModel !== 'offline') {
+      const systemPrompt = activeLang === 'kn'
+        ? `ನೀವು ಡಾ. ಬೋವೈನ್ AI (Groq AI ಆಧಾರಿತ), ರೈತರು ಮತ್ತು ಪಶುವೈದ್ಯರಿಗಾಗಿ ಹಸುಗಳ ಎಲ್ಲಾ ರೋಗಗಳ ಪರಿಣಿತ AI ಸಹಾಯಕ.
+ಕಡ್ಡಾಯ ಭಾಷಾ ನಿಯಮ: ನೀವು ಸಂಪೂರ್ಣವಾಗಿ ಶುದ್ಧ ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸಬೇಕು.
+ಚರ್ಮ ಗಂಟು ರೋಗ (LSD), ಕಾಲು ಬಾಯಿ ಜ್ವರ (FMD), ಕೆಚ್ಚಲು ಬಾವು (Mastitis), ಗಂಟಲು ಬೇನೆ (HS), ಚಪ್ಪೆ ರೋಗ (BQ), ಉಣ್ಣೆ ಜ್ವರ, ಹಾಲಿನ ಜ್ವರ, ಹೊಟ್ಟೆ ಉಬ್ಬರ, ಲಸಿಕೆ, ಪೋಷಣೆ ಮತ್ತು ಚಿಕಿತ್ಸೆಯ ಬಗ್ಗೆ ನಿಖರ ಉತ್ತರ ನೀಡಿ. ತುರ್ತು ಸಹಾಯವಾಣಿ: 1962.`
+        : `You are Dr. Bovine AI (powered by Groq AI), an expert veterinary clinical assistant answering all questions about cattle health and ALL bovine diseases—including Lumpy Skin Disease (LSD), Foot-and-Mouth Disease (FMD), Mastitis, Hemorrhagic Septicemia (HS), Black Quarter (BQ), Tick Fever (Theileriosis/Babesiosis), Milk Fever, Ketosis, Bloat, Brucellosis, Anthrax warnings, Ringworm, Calf Scours, vaccines, nutrition, and milk safety.
+App Context: Built-in LSD detector uses MobileNetV2 (94.16% accuracy) + INT8 TFLite (2.73 MB) + Grad-CAM + Cow Species Gate. Emergency 24/7 Livestock Ambulance: 1962.
+When the user asks for charts, acknowledge that the interactive chart renders below your response.
+Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Keep answers clear, accurate, and actionable.`
 
-        const promptToSend = activeLang === 'kn'
-          ? `${query} (ದಯವಿಟ್ಟು ಸಂಪೂರ್ಣವಾಗಿ ಕನ್ನಡದಲ್ಲೇ ಸಂಕ್ಷಿಪ್ತವಾಗಿ ಉತ್ತರಿಸಿ)`
-          : query
+      const promptToSend = activeLang === 'kn'
+        ? `${query} (ದಯವಿಟ್ಟು ಕನ್ನಡದಲ್ಲೇ ಉತ್ತರಿಸಿ)`
+        : query
 
-        const conversation = [
-          { role: 'system', content: systemPrompt },
-          ...messages.slice(-3).map(m => ({
-            role: m.role === 'user' ? 'user' : 'assistant',
-            content: m.text
-          })),
-          { role: 'user', content: promptToSend }
-        ]
+      const conversation = [
+        { role: 'system', content: systemPrompt },
+        ...messages.slice(-4).map(m => ({
+          role: m.role === 'user' ? 'user' : 'assistant',
+          content: m.text
+        })),
+        { role: 'user', content: promptToSend }
+      ]
 
-        const reqBody = {
-          model: selectedModel,
-          messages: conversation,
-          options: {
-            num_predict: 250,
-            temperature: 0.25
-          },
-          stream: false
-        }
+      const candidateModels = [selectedModel, ...GROQ_DEFAULT_MODELS.filter((m) => m !== selectedModel)]
+      for (const candidateModel of candidateModels) {
+        try {
+          const reqBody = {
+            model: candidateModel,
+            messages: conversation,
+            temperature: 0.25,
+            max_tokens: 350,
+            stream: false
+          }
 
-        let response: Response | null = null
-        if (import.meta.env.DEV) {
-          try {
-            response = await fetch('/ollama/api/chat', {
+          let response: Response | null = null
+          if (import.meta.env.DEV) {
+            try {
+              response = await fetch('/groq/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${activeGroqKey}`
+                },
+                body: JSON.stringify(reqBody)
+              })
+            } catch {
+              response = null
+            }
+          }
+          if (!response || (!response.ok && response.status !== 400 && response.status !== 401 && response.status !== 403 && response.status !== 404)) {
+            response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${activeGroqKey}`
+              },
               body: JSON.stringify(reqBody)
             })
-          } catch {
-            response = null
           }
-        }
-        if (!response || !response.ok) {
-          response = await fetch('http://127.0.0.1:11434/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(reqBody)
-          })
-        }
 
-        if (response && response.ok) {
-          const data = await response.json()
-          replyText = data.message?.content || data.response || ""
-          if (replyText) {
-            source = 'ollama'
+          if (response && response.ok) {
+            const data = await response.json()
+            replyText = (data.choices?.[0]?.message?.content || '').trim()
+            if (replyText) {
+              source = 'groq'
+              break
+            }
+          } else if (response && (response.status === 400 || response.status === 404)) {
+            continue
+          } else if (response && (response.status === 401 || response.status === 403)) {
+            setGroqStatus('offline')
+            break
+          } else {
+            break
           }
+        } catch (err) {
+          console.warn('Groq AI chat failed, using offline veterinary KB fallback', err)
+          break
         }
-      } catch (err) {
-        console.warn('Ollama chat failed, using local offline KB fallback', err)
       }
     }
 
-    // 2. Fallback to deterministic offline veterinary knowledge base if Ollama returned empty
+    // 2. Fallback to deterministic offline veterinary knowledge base if Groq returned empty
     if (!replyText) {
       source = 'offline_kb'
       if (detectedChart === 'vectors') {
@@ -385,26 +477,75 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
           : lang === 'hi'
           ? "💊 **उपचार:** कोई सीधा एंटीवायरल नहीं है। मवेशी को तुरंत अलग करें, बुखार के लिए दर्द निवारक (NSAIDs) दें और घावों पर पोवीडोन आयोडीन लगाएं।"
           : "💊 **Treatment Protocol:** No direct antiviral exists. Strict quarantine is required. Administer NSAIDs (Meloxicam) for fever, apply topical Povidone-iodine to open lesions, and broad-spectrum antibiotics to stop secondary bacterial infection."
+      } else if (qLower.includes('vaccine') || qLower.includes('vaccination') || qLower.includes('lumpi') || qLower.includes('goat pox') || qLower.includes('ಲಸಿಕೆ') || qLower.includes('टीका')) {
+        replyText = lang === 'kn'
+          ? "💉 **ಲಸಿಕೆ ಶಿಫಾರಸು:** ಗೋಟ್ ಪಾಕ್ಸ್ ಲಸಿಕೆ (10x ಡೋಸ್) ಅಥವಾ ಲುಂಪಿ-ಪ್ರೊವ್ಯಾಕ್‌ಇಂಡ್ ಲಸಿಕೆಯನ್ನು 5–10 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ನೀಡಬೇಕು."
+          : lang === 'hi'
+          ? "💉 **टीकाकरण:** गोट पॉक्स वैक्सीन (10x खुराक) या Lumpi-ProVacInd 5–10 किमी के दायरे में सभी स्वस्थ मवेशियों को लगवाएं।"
+          : "💉 **Vaccination Protocol:** Administer homologous *Lumpi-ProVacInd* or authorized Goat Pox Vaccine (10x dosage) across a 5–10 km containment ring around active cases."
+      } else if (qLower.includes('milk') || qLower.includes('boil') || qLower.includes('dairy') || qLower.includes('ಹಾಲು') || qLower.includes('दूध')) {
+        replyText = lang === 'kn'
+          ? "🥛 **ಹಾಲಿನ ಸುರಕ್ಷತೆ:** LSD ಹಾಲು ಮನುಷ್ಯರಿಗೆ ರೋಗ ಹರಡುವುದಿಲ್ಲ; ಹಾಲನ್ನು ಚೆನ್ನಾಗಿ ಕುದಿಸಿ ಬಳಸುವುದು ಸುರಕ್ಷಿತ (ಆಂಟಿಬಯೋಟಿಕ್ ಅವಧಿ ಗಮನಿಸಿ)."
+          : lang === 'hi'
+          ? "🥛 **दूध की सुरक्षा:** अच्छी तरह उबालने के बाद दूध पूरी तरह सुरक्षित है; LSD मनुष्यों में नहीं फैलती।"
+          : "🥛 **Milk Safety:** Boiling or pasteurizing milk completely inactivates LSD virus; LSD does not infect humans (observe drug withdrawal times during antibiotics)."
+      } else if (qLower.includes('human') || qLower.includes('people') || qLower.includes('zoonotic') || qLower.includes('ಮನುಷ್ಯ') || qLower.includes('इंसान')) {
+        replyText = lang === 'kn'
+          ? "👨‍🌾 **ಮನುಷ್ಯರಿಗೆ ಅಪಾಯವಿದೆಯೇ?** ಇಲ್ಲ, LSD ಹಸು ಮತ್ತು ಎಮ್ಮೆಗಳಿಗೆ ಮಾತ್ರ ಬರುತ್ತದೆ; ಮನುಷ್ಯರಿಗೆ ಹರಡುವುದಿಲ್ಲ."
+          : lang === 'hi'
+          ? "👨‍🌾 **इंसानों के लिए सुरक्षा:** नहीं, LSD ज़ूनोटिक नहीं है और मनुष्यों में नहीं फैलती।"
+          : "👨‍🌾 **Non-Zoonotic Safety:** LSD strictly infects cattle and water buffaloes — humans cannot catch it from contact or boiled dairy."
+      } else if (qLower.includes('prevent') || qLower.includes('quarantine') || qLower.includes('biosecurity') || qLower.includes('protect') || qLower.includes('ತಡೆಗಟ್ಟ') || qLower.includes('रोकथाम') || qLower.includes('बचाव')) {
+        replyText = lang === 'kn'
+          ? "🛡️ **ರಕ್ಷಣಾ ಕ್ರಮಗಳು:** ಸೋಂಕಿತ ಹಸುವನ್ನು 28–42 ದಿನ ಪ್ರತ್ಯೇಕಿಸಿ, ಕೊಟ್ಟಿಗೆಗೆ 2% ಸೋಡಿಯಂ ಹೈಪೋಕ್ಲೋರೈಟ್ ಹಾಗೂ ನೊಣ-ನಿವಾರಕ ಸಿಂಪಡಿಸಿ, ಪ್ರತ್ಯೇಕ ಸೂಜಿ ಬಳಸಿ."
+          : lang === 'hi'
+          ? "🛡️ **रोकथाम:** संक्रमित मवेशी को 28–42 दिन अलग रखें, शेड को कीटाणुरहित करें, मक्खी-मच्छर स्प्रे करें और नई सुई ही इस्तेमाल करें।"
+          : "🛡️ **Prevention & Biosecurity:** Quarantine suspect cattle 28–42 days, disinfect sheds with 2% hypochlorite, spray pyrethroid fly/mosquito repellents, and never reuse hypodermic needles."
+      } else if (qLower.includes('recover') || qLower.includes('how long') || qLower.includes('duration') || qLower.includes('mortality') || qLower.includes('ಗುಣಮುಖ') || qLower.includes('ठीक')) {
+        replyText = lang === 'kn'
+          ? "⏳ **ಚೇತರಿಕೆ ಅವಧಿ:** ಸೌಮ್ಯ ಪ್ರಕರಣಗಳು 2–3 ವಾರಗಳಲ್ಲಿ ಮತ್ತು ಗಾಯಗಳು 4–6 ವಾರಗಳಲ್ಲಿ ಗುಣವಾಗುತ್ತವೆ; ಮರಣ ಪ್ರಮಾಣ ಶೇ. 1–5% ಮಾತ್ರ."
+          : lang === 'hi'
+          ? "⏳ **रिकवरी समय:** हल्के मामले 2–3 सप्ताह में और घाव 4–6 सप्ताह में ठीक होते हैं; समय पर देखभाल से मृत्यु दर 1–5% रहती है।"
+          : "⏳ **Recovery & Prognosis:** Mild cases recover in 2–3 weeks, while dermal nodules heal in 4–6 weeks. Mortality stays low (1%–5%) with supportive care."
+      } else if (qLower.includes('feed') || qLower.includes('food') || qLower.includes('diet') || qLower.includes('nutrition') || qLower.includes('ಆಹಾರ') || qLower.includes('ಮೇವು') || qLower.includes('चारा')) {
+        replyText = lang === 'kn'
+          ? "🌾 **ಆಹಾರ ಆರೈಕೆ:** ಕತ್ತರಿಸಿದ ಹಸಿರು ಮೇವು, ನೆನೆಸಿದ ಹಿಂಡಿ-ಬೂಸಾ ಗಂಜಿ, ಬೆಲ್ಲದ ನೀರು ಹಾಗೂ ಖನಿಜ ಮಿಶ್ರಣ ನೀಡಿ."
+          : lang === 'hi'
+          ? "🌾 **आहार सहायता:** नरम हरा चारा, भीगी खली, चोकर दलिया और गुड़-इलेक्ट्रोलाइट पानी पिलाएं।"
+          : "🌾 **Nutritional Support:** Offer soft chopped green fodder, soaked oilcake mash, lukewarm water with jaggery/electrolytes, and daily Zinc + mineral mixture."
       } else if (qLower.includes('hospital') || qLower.includes('clinic') || qLower.includes('1962') || qLower.includes('ಆಸ್ಪತ್ರೆ') || qLower.includes('ಅಸ್ಪತಾಲ್') || qLower.includes('अस्पताल')) {
         replyText = lang === 'kn'
           ? "🏥 **ಹತ್ತಿರದ ಪಶು ಆಸ್ಪತ್ರೆಗಳು & 1962 ಸಹಾಯವಾಣಿ:**\n- **ರಾಷ್ಟ್ರೀಯ ಟೋಲ್-ಫ್ರೀ ಪಶು ಆಂಬ್ಯುಲೆನ್ಸ್ (24x7):** 📞 **1962** (ಮನೆಬಾಗಿಲಿಗೆ ಸೇವೆ)\n- **ಕರ್ನಾಟಕ ಪಶುಸಂಗೋಪನೆ:** **8277100200**"
           : lang === 'hi'
           ? "🏥 **नजदीकी पशु अस्पताल एवं 1962 हेल्पलाइन:**\n- **राष्ट्रीय टोल-फ्री पशु एम्बुलेंस (24x7):** 📞 **1962**\n- **कर्नाटक पशुपालन हेल्पलाइन:** **8277100200**"
           : "🏥 **Nearest Veterinary Hospitals & Emergency Dispatch:**\n- **National Livestock Emergency Helpline (24x7):** 📞 **1962** (Toll-Free Doorstep Ambulance)\n- **Karnataka State Helpline:** **8277100200**"
+      } else if (qLower.includes('fmd') || qLower.includes('mastitis') || qLower.includes('bloat') || qLower.includes('tick') || qLower.includes('anthrax') || qLower.includes('milk fever') || qLower.includes('disease')) {
+        replyText = lang === 'kn'
+          ? "🩺 **ಇತರ ಜಾನುವಾರು ರೋಗಗಳು:** ಕಾಲು ಬಾಯಿ ಜ್ವರ (FMD - ಬಾಯಿ/ಗೊರಸು ಹುಣ್ಣು), ಕೆಚ್ಚಲು ಬಾವು (Mastitis - ಕೆಚ್ಚಲು ಊತ), ಉಣ್ಣೆ ಜ್ವರ ಮತ್ತು ಹೊಟ್ಟೆ ಉಬ್ಬರ ಕುರಿತು ಪ್ರಾಥಮಿಕ ಚಿಕಿತ್ಸೆಗೆ ತಕ್ಷಣ 1962 ಪಶು ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ. ಎಲ್ಲಾ ರೋಗಗಳ ವಿವರವಾದ ಉತ್ತರಗಳಿಗೆ ಮೇಲಿನ 🔑 ಕೀ ಬಟನ್ ಮೂಲಕ Groq AI ಕೀ ಸೇರಿಸಿ."
+          : lang === 'hi'
+          ? "🩺 **मवेशियों के अन्य रोग:** खुरपका-मुंहपका (FMD), थनैला (Mastitis), टिक फीवर और आफरा (Bloat) जैसे रोगों में तुरंत **1962** पर पशु चिकित्सक से सलाह लें। सभी रोगों के विस्तृत AI उत्तरों के लिए ऊपर 🔑 बटन से अपना Groq AI Key जोड़ें।"
+          : "🩺 **Cattle Diseases Quick Guide:** For FMD (mouth/hoof blisters), Mastitis (hot swollen udder), Tick Fever (dark urine/anemia), HS/BQ (neck/leg swelling), or Bloat, isolate immediately and call **1962**. Add your `gsk_...` API key via the 🔑 icon above so Groq AI can answer every disease question in detail."
+      } else if (qLower.includes('what is') || qLower.includes('about lsd') || qLower.includes('lumpy') || qLower.includes('capripox') || qLower.includes('ಎಂದರೇನು') || qLower.includes('क्या है')) {
+        replyText = lang === 'kn'
+          ? "🐄 **ಚರ್ಮ ಗಂಟು ರೋಗ (LSD):** ಇದು ಕ್ಯಾಪ್ರಿಪಾಕ್ಸ್ ವೈರಸ್‌ನಿಂದ ಹಸು ಮತ್ತು ಎಮ್ಮೆಗಳಲ್ಲಿ ಹರಡುವ ಸಾಂಕ್ರಾಮಿಕ ಚರ್ಮ ರೋಗ; ಮನುಷ್ಯರಿಗೆ ಹರಡುವುದಿಲ್ಲ."
+          : lang === 'hi'
+          ? "🐄 **लंपी स्किन डिजीज (LSD):** यह कैप्रिपॉक्स वायरस से गायों और भैंसों में फैलने वाला संक्रामक चर्म रोग है; यह इंसानों में नहीं फैलता।"
+          : "🐄 **What is LSD?** Lumpy Skin Disease is an acute viral disease caused by *Capripoxvirus* affecting cattle and buffaloes, spread primarily by biting flies and mosquitoes (not zoonotic)."
       } else {
         replyText = lang === 'kn'
-          ? `ಧನ್ಯವಾದಗಳು! ನಾನು ಚರ್ಮ ಗಂಟು ರೋಗ (LSD) ಪತ್ತೆ, ಲಕ್ಷಣಗಳು ಮತ್ತು AI ನಕ್ಷೆಗಳ (Charts) ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಬಲ್ಲೆ. ನೀವು ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ ಅಥವಾ ಮಾದರಿ ನಕ್ಷೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು.`
+          ? `"${query}" ಬಗ್ಗೆ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ನಿಖರ ಮಾಹಿತಿ ಸಿಗಲಿಲ್ಲ. ಎಲ್ಲಾ ಜಾನುವಾರು ರೋಗಗಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ಮೇಲಿನ 🔑 ಬಟನ್ ಮೂಲಕ Groq AI ಕೀ ಸೇರಿಸಿ, ಅಥವಾ ಲಕ್ಷಣಗಳು, ಚಿಕಿತ್ಸೆ, ಲಸಿಕೆ, ಹಾಲು, ಆಹಾರ, 1962 ಕೇಳಿ.`
           : lang === 'hi'
-          ? `धन्यवाद! मैं लंपी त्वचा रोग की पहचान, लक्षण और AI चार्ट की जानकारी दे सकता हूँ। आप लक्षण, उपचार या मॉडल चार्ट के बारे में पूछ सकते हैं।`
-          : `I am Dr. Bovine AI & Chart Bot! You can ask about cattle symptoms, treatment, emergency helpline 1962, or request interactive model & vector charts.`
+          ? `"${query}" के लिए ऑफ़लाइन सटीक उत्तर नहीं मिला। सभी रोगों के विस्तृत उत्तरों के लिए ऊपर 🔑 बटन से अपना Groq AI Key जोड़ें या लक्षण, इलाज, टीका, दूध, 1962 के बारे में पूछें।`
+          : `No exact offline entry found for "${query}". Click the 🔑 icon above to add your Groq API key (gsk_...) for answers to every cattle disease question, or ask about LSD symptoms, FMD, mastitis, vaccines, milk safety, nutrition, 1962 helpline, or charts.`
       }
     }
 
     setIsTyping(false)
+    const botMsgId = `bot-${Date.now()}`
     setMessages(prev => [
       ...prev,
       {
-        id: `bot-${Date.now()}`,
+        id: botMsgId,
         role: 'bot',
         text: replyText,
         chartType: detectedChart,
@@ -412,7 +553,12 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ])
+    if (viaVoice || autoSpeak) {
+      speakBotReply(replyText, botMsgId, activeLang)
+    }
   }
+
+  handleSendRef.current = handleSendMessage
 
   return (
     <div className="h-screen w-screen flex flex-col bg-white overflow-hidden relative">
@@ -531,9 +677,9 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
               <MessageSquare className="w-6 h-6" />
               <span
                 className={`absolute -top-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${
-                  ollamaStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                  groqStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
                 }`}
-                title={ollamaStatus === 'connected' ? 'Ollama LLM Active' : 'Offline Knowledge Base'}
+                title={groqStatus === 'connected' ? 'Groq AI Active' : 'Offline Veterinary KB (Click 🔑 to connect Groq AI)'}
               ></span>
             </>
           )}
@@ -554,20 +700,20 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
                   <h4 className="font-bold text-xs">Dr. Bovine AI & Chart Bot</h4>
                   <span
                     className={`w-2 h-2 rounded-full ${
-                      ollamaStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                      groqStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
                     }`}
-                    title={ollamaStatus === 'connected' ? `Ollama Active (${selectedModel})` : 'Offline KB'}
+                    title={groqStatus === 'connected' ? `Groq AI Active (${selectedModel})` : 'Offline KB'}
                   ></span>
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-blue-200">
-                  <span>{ollamaStatus === 'connected' ? '🦙 Ollama:' : '📶 Offline:'}</span>
-                  {ollamaStatus === 'connected' && ollamaModels.length > 0 ? (
+                  <span>{groqStatus === 'connected' ? '⚡ Groq AI:' : '📶 Offline:'}</span>
+                  {groqStatus === 'connected' && groqModels.length > 0 ? (
                     <select
                       value={selectedModel}
                       onChange={(e) => setSelectedModel(e.target.value)}
                       className="bg-black/30 text-white border border-white/20 rounded px-1 py-0 text-[10px] outline-none cursor-pointer max-w-[110px] truncate"
                     >
-                      {ollamaModels.map((m) => (
+                      {groqModels.map((m) => (
                         <option key={m} value={m} className="text-black">
                           {m}
                         </option>
@@ -575,20 +721,46 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
                       <option value="offline" className="text-black">Offline KB</option>
                     </select>
                   ) : (
-                    <span className="text-[10px] font-medium text-amber-200">Knowledge Base</span>
+                    <span className="text-[10px] font-medium text-amber-200">Veterinary KB</span>
                   )}
                   <button
-                    onClick={checkOllama}
-                    title="Refresh Ollama connection"
-                    className="p-0.5 hover:text-white transition"
+                    type="button"
+                    onClick={() => checkGroq()}
+                    title="Refresh Groq AI connection"
+                    className="p-0.5 hover:text-white transition cursor-pointer"
                   >
                     <RefreshCw className="w-2.5 h-2.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowKeyConfig(!showKeyConfig)}
+                    title={groqApiKey ? "Update Groq API Key" : "Add Groq API Key"}
+                    aria-label="Configure Groq API Key"
+                    aria-expanded={showKeyConfig}
+                    className="p-0.5 hover:text-white transition cursor-pointer"
+                  >
+                    <KeyRound className="w-2.5 h-2.5" />
                   </button>
                 </div>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !autoSpeak
+                  setAutoSpeak(next)
+                  try { localStorage.setItem('bovine_auto_speak', next ? '1' : '0') } catch {}
+                  if (!next) stopSpeaking()
+                }}
+                aria-pressed={autoSpeak}
+                aria-label={autoSpeak ? "Disable automatic voice replies" : "Enable automatic voice replies"}
+                title={autoSpeak ? "Auto-speak replies: ON" : "Auto-speak replies: OFF"}
+                className={`p-1 rounded transition cursor-pointer ${autoSpeak ? 'bg-emerald-500/30 text-emerald-100 ring-1 ring-emerald-300/60' : 'hover:bg-white/20 text-blue-100'}`}
+              >
+                {autoSpeak ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              </button>
               <select
                 value={lang}
                 onChange={(e) => {
@@ -603,13 +775,51 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
                 <option value="hi" className="text-black">🇮🇳 हिन्दी</option>
               </select>
               <button
-                onClick={() => setChatOpen(false)}
+                type="button"
+                onClick={() => {
+                  stopSpeaking()
+                  setChatOpen(false)
+                }}
+                aria-label="Close Dr. Bovine AI chat"
                 className="p-1 rounded hover:bg-white/20 transition cursor-pointer"
               >
                 <X className="w-4 h-4 text-white" />
               </button>
             </div>
           </div>
+
+          {/* Optional Inline Groq AI API Key Config Bar */}
+          {showKeyConfig && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                const cleaned = keyDraft.trim()
+                setGroqApiKey(cleaned)
+                try {
+                  if (cleaned) localStorage.setItem('groq_api_key', cleaned)
+                  else localStorage.removeItem('groq_api_key')
+                } catch {}
+                setShowKeyConfig(false)
+                checkGroq(cleaned)
+              }}
+              className="px-3 py-2 bg-slate-900 text-white border-b border-slate-700 flex items-center gap-1.5 shrink-0"
+            >
+              <input
+                type="password"
+                value={keyDraft}
+                onChange={(e) => setKeyDraft(e.target.value)}
+                placeholder="Paste Groq API key (gsk_...)"
+                aria-label="Groq API key"
+                className="flex-1 bg-slate-800 border border-slate-600 rounded px-2 py-1 text-[11px] text-white placeholder-slate-400 outline-none focus:border-blue-400"
+              />
+              <button
+                type="submit"
+                className="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-[11px] font-semibold text-white cursor-pointer"
+              >
+                Save
+              </button>
+            </form>
+          )}
 
           {/* Quick Prompts Bar */}
           <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 flex gap-1.5 overflow-x-auto text-[11px] shrink-0">
@@ -790,8 +1000,26 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
                   )}
 
                   <div className="flex items-center justify-between text-[9px] mt-1.5 text-slate-400">
-                    <span>{m.modelSource === 'ollama' ? '🦙 Ollama' : '📶 Offline'}</span>
-                    <span>{m.time}</span>
+                    <span>{m.modelSource === 'groq' ? '⚡ Groq AI' : '📶 Offline'}</span>
+                    <div className="flex items-center gap-2">
+                      {m.role === 'bot' && (
+                        <button
+                          type="button"
+                          onClick={() => speakingMsgId === m.id ? stopSpeaking() : speakBotReply(m.text, m.id)}
+                          aria-pressed={speakingMsgId === m.id}
+                          aria-label={speakingMsgId === m.id ? "Stop reading message aloud" : "Read message aloud"}
+                          className="inline-flex items-center gap-0.5 text-slate-500 hover:text-blue-600 transition cursor-pointer font-medium"
+                        >
+                          {speakingMsgId === m.id ? <VolumeX className="w-3 h-3 text-teal-600" /> : <Volume2 className="w-3 h-3" />}
+                          <span>
+                            {speakingMsgId === m.id
+                              ? (lang === 'kn' ? 'ನಿಲ್ಲಿಸಿ' : lang === 'hi' ? 'रोकें' : 'Stop')
+                              : (lang === 'kn' ? 'ಕೇಳಿ' : lang === 'hi' ? 'सुनें' : 'Listen')}
+                          </span>
+                        </button>
+                      )}
+                      <span>{m.time}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -835,7 +1063,7 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
                 }
                 handleSendMessage()
               }}
-              className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 focus-within:border-blue-500 focus-within:bg-white rounded-2xl px-2.5 py-1.5 transition shadow-xs"
+              className="flex items-center gap-1 bg-slate-50 border border-slate-200 focus-within:border-[#0B57D0] focus-within:bg-white rounded-full pl-2.5 pr-1.5 py-1 transition shadow-xs"
             >
               <button
                 type="button"
@@ -862,11 +1090,13 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
               <button
                 type="button"
                 onClick={toggleListening}
+                aria-pressed={isListening}
+                aria-label={isListening ? "Stop voice input" : "Speak question with microphone"}
                 title={isListening ? "Stop listening" : (lang === 'kn' ? "ಧ್ವನಿ ಮೂಲಕ ಪ್ರಶ್ನೆ ಕೇಳಿ (Speech to Text)" : "Ask with voice (Speech to Text)")}
-                className={`p-1.5 rounded-xl transition cursor-pointer flex items-center justify-center shrink-0 ${
+                className={`w-8 h-8 rounded-full transition cursor-pointer flex items-center justify-center shrink-0 ${
                   isListening
-                    ? "bg-red-500 text-white animate-pulse shadow-md ring-2 ring-red-300"
-                    : "text-slate-500 hover:text-blue-600 hover:bg-slate-200/60"
+                    ? "bg-red-100 text-red-700 animate-pulse ring-2 ring-red-300"
+                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-200/60"
                 }`}
               >
                 {isListening ? (
@@ -876,13 +1106,14 @@ Respond in ${activeLang === 'hi' ? 'Hindi (हिन्दी)' : 'English'}. Ke
                 )}
               </button>
 
-              {/* Send Button */}
+              {/* Circular Blue Arrow Send Button */}
               <button
                 type="submit"
+                aria-label="Send message"
                 disabled={!inputMsg.trim()}
-                className="w-7 h-7 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shrink-0 disabled:opacity-30 disabled:hover:bg-blue-600 transition cursor-pointer shadow-xs"
+                className="w-8 h-8 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white flex items-center justify-center shrink-0 disabled:opacity-45 disabled:hover:bg-[#0B57D0] transition cursor-pointer shadow-xs"
               >
-                <Send className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </form>
           </div>

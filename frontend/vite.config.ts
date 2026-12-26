@@ -14,10 +14,10 @@ export default defineConfig({
     port: 5173,
     host: true,
     proxy: {
-      '/ollama': {
-        target: 'http://127.0.0.1:11434',
+      '/groq': {
+        target: 'https://api.groq.com',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/ollama/, '')
+        rewrite: (path) => path.replace(/^\/groq/, '')
       }
     }
   }
